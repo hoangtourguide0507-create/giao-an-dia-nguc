@@ -149,7 +149,7 @@ suggestBase = chưa có lịch sử hoặc mức tự nhập mới hơn → star
 - `dropKgs(ex, base)`: 80/65/50% làm tròn theo nấc, mỗi set < set trước ít nhất 1 nấc; `syncDrops` tính lại set drop chưa tập, chưa sửa (`m`).
 
 ### 4.4 Hồi phục & gợi ý buổi
-- `muscleLoad()`: thời điểm gần nhất mỗi nhóm cơ có ≥ 2 set (gồm drop). `readiness = min(1, giờ đã qua / (72|48))`.
+- `muscleLoad()`: thời điểm gần nhất mỗi nhóm cơ có ≥ 2 set (gồm drop). `readiness = min(1, giờ đã qua / (72|48))`. Mỗi bài/entry tính cho các nhóm `recOf(x)` (PA-61): bài nhóm Lưng có vùng `Lưng dưới` → `HINGE_TO = [Đùi sau, Mông]`.
 - `recommend()`: với mỗi ngày tập, trọng số theo số set mỗi nhóm cơ: `score = 0,6·rd + 0,25·need + 0,15·stale − 0,5·[rd<0,66] − 0,6·pf` (need = phần set còn thiếu so với `setMin` của tuần, stale = min(1, ngày từ lần cuối/7), pf = tỉ lệ set của bài đang đau mức ≥ 2).
 - Nhóm cơ chính của ngày (`dayRd`) = nhóm chiếm ≥ 30% số set.
 
@@ -461,3 +461,10 @@ Bản đồ BR: BR-27.1–27.12 trong [BR.md](BR.md).
 - `BW_OLD` (tên cũ → tên mới, sau `BW_INFO`): `BW_INFO[tên cũ]` trỏ cùng thông tin; `migrateEx` đổi `ex.name` theo `BW_OLD` (chạy trong `loadState`, cả bài thay thế). `loadMode` nhận cả `/không tạ/`. `VI_EN` thêm "không tạ", "không dụng cụ" → bodyweight (giữ "tự trọng").
 - `kgTxt`/`kgHtml` 0 → "Không tạ"; ô *Lần trước* (`wt(last) === 0`), hàng đổi bài, `Lịch sử gần đây` trong bảng sửa bài. `EXDB_EQ_VI['body only']`, `NB_EQ` → "không tạ".
 - Test: `tests/test_khong_ta.mjs` (dò chữ "tự trọng" ngoài chú thích, bảng tên cũ, từ khoá tìm kiếm, regex `loadMode`). `CACHE` gadn-v99.
+
+## Độ hồi phục: bài gập hông, gộp nhóm chân, đoán nhóm cơ (PA-61 · BR-49)
+- `recOf(x)` (x là bài trong giáo án hoặc entry của buổi): nhóm cơ ≠ Lưng → `[x.muscle]`; Lưng → lấy vùng bằng `zoneOf(findEx(exId) || x)`, entry không còn bài trong giáo án thì `guessZone(name)`; vùng `Lưng dưới` → `HINGE_TO`. Dùng trong `muscleLoad`, `primReady` (thẻ ngày, `dayReady`), `recommend` (điểm hồi phục `rd` theo `rper`; phần set còn thiếu `need` vẫn theo `e.muscle` + `weekSetsPerMuscle`), `exPickList` (bài nhiều nhóm lấy nhóm còn lâu nhất). `ent.ms` của `recommend` giờ là nhóm theo `recOf`.
+- `legFold(list)` với `list = [[nhóm, {r, left}]]`: ≥ 2 nhóm trong `LEG_MUS` → thay bằng `['Chân', {r: min r, left: max left}]` ở vị trí nhóm chân đầu tiên. Dùng ở chip tóm tắt thẻ Độ hồi phục (`viewHome`) và `dayWhy`. Hàng chi tiết (`.rrows`) không gộp.
+- `guessMuscle(name)`: khớp tên thư viện → `guessZone(name)` → `ZBIG[vùng]` → luật cũ (chỉ còn khi không đoán được vùng). `ZRULES` Cơ cánh tay: `hammer` → `hammer.*curl` (máy Hammer Strength).
+- `musSuspect(ex)`: `muscle ≠ Khác`, `zone === undefined` (chưa chọn), tên không có trong `LIB`, `guessMuscle(name)` có kết quả và ≠ `muscle`. `musFixList()` = bài nhóm Khác + bài nghi; `otherSheet` liệt kê cả hai. Hành động `set-muscle`: nếu `zone === undefined` thì đặt `zone = guessZone(name)` khi vùng đó thuộc nhóm vừa chọn, ngược lại `zone = null` (đã chọn, hết nghi; `cleanEx` giữ `null` khi đồng bộ). Không có chuyển đổi dữ liệu cũ, gói đồng bộ không đổi định dạng.
+- Test: `tests/test_hoi_phuc.mjs` (node, trong `tests/chay.sh`).
