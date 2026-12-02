@@ -468,3 +468,11 @@ Bản đồ BR: BR-27.1–27.12 trong [BR.md](BR.md).
 - `guessMuscle(name)`: khớp tên thư viện → `guessZone(name)` → `ZBIG[vùng]` → luật cũ (chỉ còn khi không đoán được vùng). `ZRULES` Cơ cánh tay: `hammer` → `hammer.*curl` (máy Hammer Strength).
 - `musSuspect(ex)`: `muscle ≠ Khác`, `zone === undefined` (chưa chọn), tên không có trong `LIB`, `guessMuscle(name)` có kết quả và ≠ `muscle`. `musFixList()` = bài nhóm Khác + bài nghi; `otherSheet` liệt kê cả hai. Hành động `set-muscle`: nếu `zone === undefined` thì đặt `zone = guessZone(name)` khi vùng đó thuộc nhóm vừa chọn, ngược lại `zone = null` (đã chọn, hết nghi; `cleanEx` giữ `null` khi đồng bộ). Không có chuyển đổi dữ liệu cũ, gói đồng bộ không đổi định dạng.
 - Test: `tests/test_hoi_phuc.mjs` (node, trong `tests/chay.sh`).
+
+## Set khởi động: tổng tạ, đếm ngược (PA-62 · BR-50)
+- Trong buổi đang tập, `en.warm[k]` (theo chỉ số nút của `warmSets`) lưu `{kg, reps}` lúc bấm (trước đây `true`); bỏ bấm → `null`. Giá trị `true` cũ không có kg → không tính.
+- `saveSession`: `wu = wuOf(en)` — các ô đã bấm có `reps > 0`; không bấm ô nào thì giữ `en.wu` cũ (buổi mở lại); rỗng → không ghi trường. `warm` vẫn bỏ khi lưu.
+- `sessStats`: `vol += mul(en) × (set chính + drop + wuVol(en))`; `sets` không đổi. Vì `periodStats`, màn chúc mừng, chi tiết buổi, `tonTix` đều dùng `sessStats` nên tổng tạ gồm khởi động. `strengthCompare`, `exHistory`, kỷ lục, `suggest`, `muscleLoad`, `weekSetsPerMuscle` chỉ đọc `en.sets` → không đổi.
+- Hành động `warm`: tính `ws = warmSets(ex, warmBase, warmKind)` để chụp kg × rep; bấm (bật) → `warmRestMsg(en, ws)`; khác `null` thì `startRest(WARM_REST = 60, msg)` + `requestWake()`. `warmRestMsg` trả `null` khi bài đã có set chính ✓.
+- Đồng bộ: hàm làm sạch gói (`sess` trong nhập gói hub) giữ `wu` (≤ 6 phần tử, kg 0–1000, rep 0–500). Máy chưa cập nhật bỏ qua trường lạ → chỉ thiếu phần khởi động trong tổng tạ, không lỗi. Không chuyển đổi dữ liệu cũ.
+- Test: `tests/test_khoi_dong.mjs` (node, trong `tests/chay.sh`).
