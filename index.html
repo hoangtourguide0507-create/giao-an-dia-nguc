@@ -2057,9 +2057,25 @@ function recoveryHint() {
 const BIG_MUSCLES = ['Ngực', 'Lưng', 'Đùi trước', 'Đùi sau', 'Mông'];
 const recHours = m => BIG_MUSCLES.includes(m) ? 72 : 48;
 const NOREC = ['Khác'];
+/* PA-61 · BR-49.1: bài gập hông vùng lưng dưới (deadlift, good morning, duỗi lưng…) dồn sức vào đùi sau + mông;
+   khi tính hồi phục, các bài này giữ Đùi sau và Mông chứ không giữ nhóm Lưng (xô, lưng giữa). Số set tuần vẫn tính theo nhóm cơ của bài. */
+const HINGE_TO = ['Đùi sau', 'Mông'];
+function recOf(x) {
+  if (x.muscle !== 'Lưng') return [x.muscle];
+  const ex = x.exId ? findEx(x.exId) : (x.id ? x : null), z = ex ? zoneOf(ex) : guessZone(x.name);
+  return z === 'Lưng dưới' ? HINGE_TO : [x.muscle];
+}
+/* PA-61 · BR-49.2: các nhóm chân gộp thành một mục "Chân" ở phần tóm tắt, lấy thời gian của nhóm còn lâu nhất */
+const LEG_MUS = ['Đùi trước', 'Đùi sau', 'Đùi trong', 'Mông', 'Bắp chân'];
+function legFold(list) {
+  const legs = list.filter(([m]) => LEG_MUS.includes(m)); if (legs.length < 2) return list;
+  const out = list.filter(([m]) => !LEG_MUS.includes(m)), at = list.findIndex(([m]) => LEG_MUS.includes(m));
+  out.splice(at, 0, ['Chân', { r: Math.min(...legs.map(x => x[1].r)), left: Math.max(...legs.map(x => x[1].left)) }]);
+  return out;
+}
 /* nhóm cơ chính của ngày (chiếm từ 30% số set trở lên) và mức hồi phục của từng nhóm */
 function primReady(d, last) {
-  const per = {}; for (const e of d.exercises) if (!NOREC.includes(e.muscle)) per[e.muscle] = (per[e.muscle] || 0) + e.sets;
+  const per = {}; for (const e of d.exercises) for (const m of recOf(e)) if (!NOREC.includes(m)) per[m] = (per[m] || 0) + e.sets;
   const tot = Object.values(per).reduce((a, b) => a + b, 0); if (!tot) return null;
   const prim = Object.keys(per).filter(m => per[m] >= tot * 0.3);
   return { prim, rs: prim.map(m => readiness(m, last)) };
@@ -2079,7 +2095,7 @@ function muscleLoad() {
   const last = {};
   for (const s of state.sessions) {
     const t = s.finishedAt || s.startedAt; const per = {};
-    for (const en of s.entries) per[en.muscle] = (per[en.muscle] || 0) + en.sets.length + (en.drop ? 1 : 0);
+    for (const en of s.entries) for (const m of recOf(en)) per[m] = (per[m] || 0) + en.sets.length + (en.drop ? 1 : 0);
     for (const [m, n] of Object.entries(per)) if (n >= 2 && !NOREC.includes(m) && (!last[m] || t > last[m])) last[m] = t;
   }
   return last;
@@ -2103,11 +2119,12 @@ function weekSetsPerMuscle() {
 function recommend() {
   const last = muscleLoad(), wk = weekSetsPerMuscle(), lo = state.settings.setMin || 10, today = ymd();
   const list = state.days.filter(d => d.exercises.length).map(d => {
-    const per = {}; d.exercises.forEach(e => { per[e.muscle] = (per[e.muscle] || 0) + e.sets; });
-    const ms = Object.keys(per), tot = Object.values(per).reduce((a, b) => a + b, 0) || 1;
+    const per = {}, rper = {}; d.exercises.forEach(e => { per[e.muscle] = (per[e.muscle] || 0) + e.sets; for (const m of recOf(e)) rper[m] = (rper[m] || 0) + e.sets; });
+    const ms = Object.keys(rper), tot = Object.values(per).reduce((a, b) => a + b, 0) || 1, rtot = Object.values(rper).reduce((a, b) => a + b, 0) || 1;
     let rd = 0, need = 0;
-    for (const m of ms) { rd += readiness(m, last).r * per[m]; need += Math.max(0, lo - (wk[m] || 0)) / lo * per[m]; }
-    rd /= tot; need /= tot;
+    for (const m of ms) rd += readiness(m, last).r * rper[m];
+    for (const m of Object.keys(per)) need += Math.max(0, lo - (wk[m] || 0)) / lo * per[m];
+    rd /= rtot; need /= tot;
     const l = lastSessionOfDay(d.id), stale = l ? Math.min(1, daysBetween(l.date, today) / 7) : 1;
     const pf = d.exercises.filter(e => { const pi = painOf(e); return pi && pi.kind === 'active' && pi.p.level >= 2; }).reduce((a, e) => a + e.sets, 0) / tot;
     return { d, ms, rd, need, pf, score: rd * 0.6 + need * 0.25 + stale * 0.15 - (rd < 0.66 ? 0.5 : 0) - pf * 0.6 };
@@ -2117,7 +2134,7 @@ function recommend() {
 function dayWhy(ent, last) {
   if (!ent) return '';
   const ready = [], wait = [];
-  for (const m of ent.ms.filter(m => !NOREC.includes(m))) { const r = readiness(m, last); (r.r >= 0.95 ? ready : wait).push([m, r]); }
+  for (const [m, r] of legFold(ent.ms.filter(m => !NOREC.includes(m)).map(m => [m, readiness(m, last)]))) (r.r >= 0.95 ? ready : wait).push([m, r]);
   const parts = [];
   if (ready.length) parts.push(`<b>${esc(ready.map(x => x[0]).join(', '))}</b> đã phục hồi`);
   if (wait.length) parts.push(wait.map(([m, r]) => `<b>${esc(m)}</b> còn ${hrsTxt(r.left)}`).join(', '));
@@ -2162,7 +2179,8 @@ function todoItems() {
   if (hubRole() === '' && multi()) out.push(`<div class="banner"><span class="bi">${ICON.users}</span><div><b>Máy này có ${profiles.list.length} hồ sơ</b><p>Quét mã QR HLV để làm HLV và quản lý học viên. Các hồ sơ đã có vẫn được giữ trên máy.</p><div class="row"><button class="btn sm gold" data-act="qr-scan">Quét mã QR</button></div></div></div>`);
   const wp = wpBanner(); if (wp && wp.includes('class="banner')) out.push(wp);
   for (const h of [deloadBanner(), recoveryHint(), bodyPhotoBanner(), packBanner()]) if (h) out.push(h);
-  if (allExFull().some(x => x.ex.muscle === 'Khác')) out.push(`<div class="banner"><span class="bi">?</span><div><b>Có bài đang để nhóm cơ “Khác”</b><p>Các bài này không được tính độ hồi phục. Gán đúng nhóm cơ để gợi ý buổi tập chính xác.</p><button class="btn sm gold" data-act="other-open">Gán nhóm cơ</button></div></div>`);
+  { const L = musFixList(), nO = L.filter(x => x.ex.muscle === 'Khác').length, nS = L.length - nO;   /* BR-49.4 */
+    if (L.length) out.push(`<div class="banner"><span class="bi">?</span><div><b>${nO ? 'Có bài đang để nhóm cơ “Khác”' : `${nS} bài có thể gán nhầm nhóm cơ`}</b><p>${nO ? 'Các bài này không được tính độ hồi phục.' : 'Nhóm cơ sai thì độ hồi phục và gợi ý buổi tập cũng sai.'}${nO && nS ? ` Thêm ${nS} bài có thể gán nhầm nhóm cơ.` : ''} Gán đúng nhóm cơ để gợi ý buổi tập chính xác.</p><button class="btn sm gold" data-act="other-open">${nO ? 'Gán nhóm cơ' : 'Kiểm tra nhóm cơ'}</button></div></div>`); }
   return out;
 }
 function todosHtml(items) {
@@ -2234,7 +2252,7 @@ function viewHome() {
   h += `</div>` + todosHtml(items);
   const muscles = MUSCLES.filter(m => !NOREC.includes(m) && state.days.some(d => d.exercises.some(e => e.muscle === m)));
   if (muscles.length) {
-    const notReady = muscles.map(m => [m, readiness(m, rc.last)]).filter(([, r]) => r.r < 0.95);
+    const notReady = legFold(muscles.map(m => [m, readiness(m, rc.last)])).filter(([, r]) => r.r < 0.95);   /* BR-49.2 */
     h += `<section class="sec"><div class="sec-head"><h2 class="h">Độ hồi phục</h2><button class="link" data-act="pain">Báo đau</button></div><details class="card rdy rdyc"><summary><span class="t">${notReady.length ? `<b>${notReady.length} nhóm đang hồi phục</b>${notReady.map(([m, r]) => `<span class="mchip ${rdState(r).k === 'mid' ? 'high' : 'low'}">${esc(m)} ${hrsTxt(r.left)}</span>`).join('')}` : '<b style="color:var(--up)">Mọi nhóm cơ đã sẵn sàng</b>'}</span>${ICON.chev}</summary><div class="rrows">`;
     for (const m of muscles) { const r = readiness(m, rc.last), st = rdState(r);
       h += `<div class="rrow"><span class="rn">${esc(m)}</span><span class="rbar"><i class="${st.k}" style="width:${Math.round(Math.max(.04, r.r) * 100)}%"></i></span><span class="rs ${st.k}">${r.r >= 0.95 ? 'Sẵn sàng' : 'còn ' + hrsTxt(r.left)}</span></div>`; }
@@ -2246,7 +2264,7 @@ function exPickList(act, selected, exclude) {
   const last = muscleLoad();
   return state.days.map(d => {
     const exs = d.exercises.filter(e => !exclude || !exclude.has(e.id)); if (!exs.length) return '';
-    return `<div class="eyebrow" style="margin:16px 0 8px">${esc(d.name)}</div><div class="list">${exs.map(e => { const st = rdState(readiness(e.muscle, last));
+    return `<div class="eyebrow" style="margin:16px 0 8px">${esc(d.name)}</div><div class="list">${exs.map(e => { const st = rdState(recOf(e).map(m => readiness(m, last)).reduce((a, b) => b.left > a.left ? b : a));
       return `<button type="button" class="li pick" data-act="${act}" data-id="${e.id}" ${selected ? `aria-pressed="${selected.has(e.id)}"` : ''}><span style="min-width:0"><span class="lt">${esc(shortName(e.name))}</span><span class="ls">${esc(e.muscle)} · <span class="rs ${st.k}">${st.t}</span>${(pi => pi ? ` · <span class="rs low">${pi.kind === 'return' ? 'Mới hết đau' : 'Đau'} ${esc(pi.p.area.toLowerCase())}</span>` : '')(painOf(e))}</span></span>${selected ? `<span class="pk">${ICON.check}</span>` : `<span class="addi">${ICON.plus}</span>`}</button>`; }).join('')}</div>`;
   }).join('');
 }
@@ -2331,7 +2349,7 @@ const LIBZ = Object.fromEntries(LIB2.map(x => [x[0], x[1]]));
 const ZRULES = [[/nhún vai|shrug/, 'Cầu vai'], [/khép đùi|inner thigh|adduct|sumo|copenhagen/, 'Đùi trong'], [/dạng đùi|dạng hông|dạng chân|outer thigh|abduct|đi ngang|lateral walk/, 'Đùi ngoài'],
   [/bay vai sau|vai sau|rear delt|reverse fly|reverse pec|face pull|kéo cáp mặt|pull.?apart/, 'Vai sau'], [/nâng vai ngang|lateral raise|upright|dọc thân|vai giữa/, 'Vai giữa'],
   [/nâng vai trước|front raise|đẩy vai|shoulder press|overhead press|military|arnold|vai trước/, 'Vai trước'],
-  [/móc đùi|leg curl|nordic|romanian|rdl|chân thẳng|stiff|đùi sau/, 'Đùi sau'], [/cuốn búa|hammer|cuốn tay ngược|reverse curl/, 'Cơ cánh tay'], [/cổ tay|wrist|farmer|cẳng tay/, 'Cẳng tay'],
+  [/móc đùi|leg curl|nordic|romanian|rdl|chân thẳng|stiff|đùi sau/, 'Đùi sau'], [/cuốn búa|hammer.*curl|cuốn tay ngược|reverse curl/, 'Cơ cánh tay'], [/cổ tay|wrist|farmer|cẳng tay/, 'Cẳng tay'],
   [/skull|((tay sau|tricep|extension|duỗi|kéo cáp).*(qua đầu|overhead))|((qua đầu|overhead).*(tay sau|tricep|extension|duỗi))/, 'Tay sau đầu dài'],
   [/pushdown|đẩy cáp tay|đá tay sau|tay hẹp|close.?grip|chống ghế|bench dip|tricep|thẳng người|tay sau/, 'Tay sau đầu ngoài'], [/cuốn|curl/, 'Bắp tay trước'],
   [/kéo xô|pulldown|hít xà|pull.?up|chin.?up|tay thẳng|straight.?arm|pullover|chèo.*(1 tay|tạ đơn)|one.?arm.*row|dumbbell row|\bxô\b/, 'Xô'], [/chèo|row/, 'Lưng giữa'],
@@ -3618,6 +3636,7 @@ function viewPlan() {
     <p class="note-line">${esc(nm)} · ${state.days.length} ngày tập · ${allX.length} bài · ${nSets} set mỗi vòng${allExFull().length - allX.length ? ` · ${allExFull().length - allX.length} bài thay thế` : ''}</p></div>` + wpBanner();
   const nOther = allExFull().filter(x => x.ex.muscle === 'Khác').length;
   if (nOther) h += `<div class="banner"><span class="bi">?</span><div><b>${nOther} bài chưa có nhóm cơ (đang để “Khác”)</b><p>App không tính được độ hồi phục cho các bài này. Gán nhóm cơ để gợi ý buổi tập chính xác hơn.</p><button class="btn sm gold" data-act="other-open">Gán nhóm cơ</button></div></div>`;
+  else { const nSus = musFixList().length; if (nSus) h += `<div class="banner"><span class="bi">?</span><div><b>${nSus} bài có thể gán nhầm nhóm cơ</b><p>Bài tự đặt tên mà nhóm cơ đang gán khác với nhóm app đoán ra. Nhóm cơ sai thì độ hồi phục và gợi ý buổi tập cũng sai.</p><button class="btn sm gold" data-act="other-open">Kiểm tra nhóm cơ</button></div></div>`; }   /* BR-49.4 */
   if (dueN) h += `<div class="banner"><span class="bi">⟳</span><div><b>${dueN} ô bài đã giữ bài chính hơn 6 tuần</b><p>Nên đổi sang bài thay thế lâu chưa tập để cơ có kích thích mới. Tuần deload là lúc đổi hợp lý nhất.</p><button class="btn sm gold" data-act="rot-open">Xem gợi ý đổi bài</button></div></div>`;
   if (dbPending.length) h += `<div class="banner"><span class="bi">${ICON.swap}</span><div><b>${dbPending.length} bài tạ đơn: đang ghi tổng hay mỗi tay?</b><p>Ví dụ cầm 2 quả 12,5 kg: ghi 12,5 (mỗi tay) dễ hiểu hơn 25 (tổng). Chọn một lần, app đổi luôn số cũ cho đúng.</p><button class="btn sm gold" data-act="db-setup">Thiết lập tạ đơn</button></div></div>`;
   h += negCard();   /* BR-40 */
@@ -3702,17 +3721,23 @@ function swapSheet(i) {
 }
 function guessMuscle(name) {
   const n = String(name || '').toLowerCase(), lib = LIB.find(l => l[0].toLowerCase() === n); if (lib) return lib[1];
-  const R = [[/khép đùi|inner thigh|adduct|đùi trong/, 'Đùi trong'], [/dạng đùi|outer thigh|abduct/, 'Mông'], [/ngực|bench|chest|pec|fly|ép ngực|xà kép|dips/, 'Ngực'], [/xô|chèo|row|lat|pull|hít xà|lưng|deadlift|kéo dọc|kéo ngang|kéo/, 'Lưng'], [/vai|shoulder|lateral|raise|face pull|delt/, 'Vai'],
+  /* PA-61 · BR-49.3: đoán theo vùng cơ trước (bộ luật đã xếp từ cụ thể → chung: leg curl trước curl, calf raise trước raise…) */
+  const z = guessZone(name); if (z && ZBIG[z]) return ZBIG[z];
+  const R =[[/khép đùi|inner thigh|adduct|đùi trong/, 'Đùi trong'], [/dạng đùi|outer thigh|abduct/, 'Mông'], [/ngực|bench|chest|pec|fly|ép ngực|xà kép|dips/, 'Ngực'], [/xô|chèo|row|lat|pull|hít xà|lưng|deadlift|kéo dọc|kéo ngang|kéo/, 'Lưng'], [/vai|shoulder|lateral|raise|face pull|delt/, 'Vai'],
     [/tay sau|tricep|pushdown|skull|duỗi tay/, 'Tay sau'], [/cuốn|curl|tay trước|bicep/, 'Tay trước'], [/bắp chân|calf|nhón/, 'Bắp chân'], [/mông|hip|glute|dạng hông|kickback/, 'Mông'],
     [/móc đùi|leg curl|romanian|rdl|đùi sau/, 'Đùi sau'], [/squat|đạp đùi|leg press|đá đùi|extension|lunge|chùng|đùi/, 'Đùi trước'], [/bụng|crunch|plank|abs|gập bụng/, 'Bụng'], [/cổ tay|cẳng tay|wrist/, 'Cẳng tay']];
   for (const [re, m] of R) if (re.test(n)) return m; return '';
 }
+/* PA-61 · BR-49.4: bài tự đặt tên, chưa chọn vùng cơ, mà nhóm cơ đang gán khác nhóm app đoán lại → nghi gán nhầm.
+   App không tự đổi; anh chọn lại (hoặc chạm nhóm đang gán để giữ nguyên) thì bài hết bị nghi. */
+const musSuspect = ex => ex.muscle !== 'Khác' && ex.zone === undefined && !LIB.some(l => l[0].toLowerCase() === String(ex.name || '').toLowerCase()) && (g => !!g && g !== ex.muscle)(guessMuscle(ex.name));
+const musFixList = () => allExFull().filter(x => x.ex.muscle === 'Khác' || musSuspect(x.ex));
 function otherSheet() {
-  const L = allExFull().filter(x => x.ex.muscle === 'Khác');
-  openSheet(`<h3 class="sh-title">Gán nhóm cơ cho ${L.length} bài</h3><p class="sh-text">Bài để nhóm “Khác” không được tính vào độ hồi phục và số set mỗi nhóm cơ. Chọn đúng nhóm cơ để app gợi ý buổi tập chính xác hơn. Lịch sử cũ của bài cũng được cập nhật theo.</p>
-    ${L.map(({ ex, dayName }) => { const g = guessMuscle(ex.name);
-      return `<div class="dbrow"><div><b>${esc(ex.name)}</b> <span class="muted small">· ${esc(dayName)}</span>${g ? ` <span class="badge almost">gợi ý: ${esc(g)}</span>` : ''}</div>
-      <div class="qpick" style="margin-top:4px">${MUSCLES.filter(m => m !== 'Khác').map(m => `<button type="button" data-act="set-muscle" data-id="${ex.id}" data-m="${esc(m)}" style="${m === g ? 'border-color:var(--gold);color:var(--gold)' : ''}">${esc(m)}</button>`).join('')}</div></div>`; }).join('') || '<div class="empty">Không còn bài nào để nhóm “Khác”.</div>'}
+  const L = musFixList(), nSus = L.filter(x => x.ex.muscle !== 'Khác').length;
+  openSheet(`<h3 class="sh-title">${nSus ? 'Kiểm tra nhóm cơ' : 'Gán nhóm cơ'} cho ${L.length} bài</h3><p class="sh-text">Bài để nhóm “Khác” không được tính vào độ hồi phục và số set mỗi nhóm cơ.${nSus ? ' Bài ghi “có thể nhầm” là bài tự đặt tên mà app đoán ra nhóm cơ khác với nhóm đang gán — chạm nhóm đúng; nếu nhóm đang gán là đúng thì chạm lại chính nhóm đó để giữ.' : ''} Lịch sử cũ của bài cũng được cập nhật theo.</p>
+    ${L.map(({ ex, dayName }) => { const g = guessMuscle(ex.name), cur = ex.muscle !== 'Khác' ? ex.muscle : '';
+      return `<div class="dbrow"><div><b>${esc(ex.name)}</b> <span class="muted small">· ${esc(dayName)}</span>${cur ? ` <span class="badge down">có thể nhầm · đang gán ${esc(cur)}</span>` : ''}${g ? ` <span class="badge almost">gợi ý: ${esc(g)}</span>` : ''}</div>
+      <div class="qpick" style="margin-top:4px">${MUSCLES.filter(m => m !== 'Khác').map(m => `<button type="button" data-act="set-muscle" data-id="${ex.id}" data-m="${esc(m)}" aria-pressed="${m === cur}" style="${m === g ? 'border-color:var(--gold);color:var(--gold)' : ''}">${esc(m)}</button>`).join('')}</div></div>`; }).join('') || '<div class="empty">Nhóm cơ của các bài đều ổn.</div>'}
     <div class="sh-actions"><button class="btn ghost" data-act="close-sheet">Xong</button></div>`);
 }
 function rotSheet() {
@@ -6056,6 +6081,7 @@ const handlers = {
   'rot-open': () => rotSheet(),
   'other-open': () => otherSheet(),
   'set-muscle': t => { const ex = findEx(t.dataset.id); if (!ex) return; const m = t.dataset.m; ex.muscle = m;
+    if (ex.zone === undefined) { const z = guessZone(ex.name); ex.zone = z && ZBIG[z] === m ? z : null; }   /* BR-49.4: anh đã chọn → hết nghi */
     for (const x of state.sessions) for (const en of x.entries) if (en.exId === ex.id) en.muscle = m;
     if (state.active) for (const en of state.active.entries) if (en.exId === ex.id) en.muscle = m;
     save(); render(true); const y = $('#sheet-body').scrollTop; otherSheet(); $('#sheet-body').scrollTop = y; toast(`${shortName(ex.name)} → ${m}`); },
