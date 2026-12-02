@@ -19,4 +19,5 @@ node tests/test_tai_nha.mjs >/dev/null 2>&1 && echo "✓ giáo án tại nhà (B
 node tests/test_tu_trong.mjs >/dev/null 2>&1 && echo "✓ không tạ / trợ lực / tính giây (BR-46)" || { echo "✗ không tạ / trợ lực / tính giây (BR-46)"; FAIL=1; }
 node tests/test_khong_ta.mjs >/dev/null 2>&1 && echo "✓ bỏ chữ \"tự trọng\" → \"Không tạ\" (BR-48)" || { echo "✗ bỏ chữ \"tự trọng\" (BR-48)"; FAIL=1; }
 node tests/test_hoi_phuc.mjs >/dev/null 2>&1 && echo "✓ độ hồi phục nhóm cơ (BR-49)" || { echo "✗ độ hồi phục nhóm cơ (BR-49)"; FAIL=1; }
+node tests/test_khoi_dong.mjs >/dev/null 2>&1 && echo "✓ set khởi động: tổng tạ + đếm ngược (BR-50)" || { echo "✗ set khởi động: tổng tạ + đếm ngược (BR-50)"; FAIL=1; }
 exit $FAIL

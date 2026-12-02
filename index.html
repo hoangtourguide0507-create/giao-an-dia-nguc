@@ -3016,6 +3016,21 @@ function warmKind(en, i) {
   return state.active.entries.slice(0, i).some(o => o.muscle === en.muscle) ? 'feel' : 'full';
 }
 const needsWarm = (en, i) => !!warmKind(en, i);
+/* PA-62 · BR-50: set khởi động đã bấm lưu vào buổi (en.wu) và tính vào tổng tạ — không tính là set, kỷ lục, gợi ý tăng tạ, hồi phục */
+const WARM_REST = 60;
+const wuVol = en => (en.wu || []).reduce((a, w) => a + (w.kg || 0) * (w.reps || 0), 0);
+function wuOf(en) {
+  const t = (en.warm || []).filter(w => w && typeof w === 'object' && w.reps > 0).map(w => ({ kg: w.kg || 0, reps: w.reps }));
+  return t.length ? t : (en.wu || []);
+}
+/* BR-50.2: sau set khởi động đếm ngược WARM_REST giây — còn bậc chưa bấm thì nhắc bậc đó, hết thì nhắc vào set chính */
+function warmRestMsg(en, ws) {
+  if (en.sets.some(z => z.done)) return null;
+  const w = en.warm || [], k = ws.findIndex((_, j) => !w[j]), nm = String(en.name).replace(/\s*\(.*\)\s*$/, '');
+  if (k >= 0) return { body: `Vào set khởi động tiếp: ${ws[k].light ? 'nhẹ nhất' : fmt(ws[k].kg) + ' kg'} × ${ws[k].reps}`, btn: 'Vào set khởi động', label: 'vào set khởi động', exId: null };
+  const s1 = en.sets[0] || {};
+  return { body: `Vào set chính: ${nm} · set 1${s1.kg != null && s1.kg !== '' && s1.reps ? ` · ${fmt(s1.kg)} kg × ${s1.reps}` : ''}`, btn: 'Vào set chính', label: 'vào set chính', exId: null };
+}
 function camInput(exId) { return `<input type="file" accept="image/*" capture="environment" id="cap-${exId}" data-cap="${exId}" hidden>`; }
 /* ảnh lớn của bài đang tập: ảnh máy đã chụp, hoặc hình minh hoạ, hoặc nút chụp */
 function exHero(ex, i, n) {
@@ -3049,7 +3064,7 @@ function entryCard(en, i) {
   h += `<div class="ex-body"><div class="ex-head">${thumb}<div class="mid"><div class="ex-name">${esc(ex.name)}</div><div class="ex-sub">${esc(ex.muscle)} · ${ex.sets}×${ex.repTarget || 10} · nghỉ ${fmtDur(restOf(ex) * 1000)}</div>${ex.hlvNote ? `<div class="ex-sub">HLV: ${esc(ex.hlvNote)}</div>` : ''}${ex.ghost ? '' : `<button type="button" class="gbtn" data-act="guide" data-id="${ex.id}">${GUIDE_ICO} Hướng dẫn & nhóm cơ</button>`}</div></div>${formCueHtml(ex, en, 'l' + i)}
     <div class="target"><div><div class="tl">${last ? 'Lần trước · ' + dm(last.date) : 'Lần trước'}</div><div class="tv shine">${last ? `${wt(last) === 0 ? 'Không tạ<small>' : `${fmt(wt(last))}<small>${U(ex)}`} × ${last.sets.filter(x => !x.dr).map(s => s.reps).join('·')}${effList(last.sets).length ? ` <span class="effl">· ${effList(last.sets).join('·')}</span>` : ''}</small>` : '<small>Chưa tập · tự chọn mức tạ</small>'}</div>${sugChip(ex, sg)}</div></div>`;
   if (ex.setup) h += `<details class="setup"><summary>${isBw(ex) ? 'Cách đặt người' : 'Cách chỉnh máy'} ›</summary><p>${esc(ex.setup)}</p></details>`;
-  if (needsWarm(en, i)) h += `<div class="warm"><div class="warm-h">${ICON.flame} ${warmKind(en, i) === 'feel' ? 'Set làm quen máy' : 'Set khởi động'}<span>không tính vào khối lượng</span></div><div class="warm-sets" id="warm-${i}">${warmInner(en, i)}</div></div>`;
+  if (needsWarm(en, i)) h += `<div class="warm"><div class="warm-h">${ICON.flame} ${warmKind(en, i) === 'feel' ? 'Set làm quen máy' : 'Set khởi động'}<span>tính vào tổng tạ · bấm xong nghỉ 1 phút</span></div><div class="warm-sets" id="warm-${i}">${warmInner(en, i)}</div></div>`;
   h += `<div class="sets"><div class="sethead"><span></span><span>${kgHead(ex)}</span><span>${TIMED.test(ex.name || '') ? 'Giây' : 'Rep'}</span><span></span></div>`;
   let wn = 0; const fin = entryDone(en);
   if (fin) { const W = workSets(en).filter(x => x.done); h += `<div class="donebar"><span class="stamp${ui.stampEx === en.exId ? ' in' : ''}">XONG</span><span class="ds"><b>${W.length}/${workSets(en).length} set</b> · ${W.map(x => fmt(x.kg || 0) + '×' + x.reps).join(' · ')}</span></div>`; }
@@ -3343,7 +3358,7 @@ function finishFx(s, prs) {
   const hero = k ? `${FLAME}<div class="kc pop" id="fin-kc">${intTxt(k.kcal)}</div><div class="kcl">kcal vận động ${k.watch ? '· từ đồng hồ' : 'đã đốt'}</div>${k.watch ? '' : `<div class="kcs">Ước tính: ${fmt(k.kg)} kg × ${k.min} phút × MET ${fmt(k.met, 1)}</div>`}`
     : `<div class="kc pop" id="fin-kc">${intTxt(st.vol)}</div><div class="kcl">kg tạ đã nâng</div><div class="kcs">Nhập cân nặng ở tab <b>Cơ thể</b> để xem kcal đã đốt.</div>`;
   openSheet(`<div class="fin">${embers}<div class="fin-tag rise">Hoàn thành buổi tập</div><h3 class="fin-day rise" style="--d:.05s">${esc(s.dayName)}</h3>${hero}
-    <div class="fstats">${k ? `<div class="fkg rise" style="--d:.45s"><b id="fin-kg">${intTxt(st.vol)} kg</b><span>tổng tạ đã nâng${s.entries.some(e => e.each) ? ' · tạ đơn tính 2 tay' : ''}</span></div>` : ''}
+    <div class="fstats">${k ? `<div class="fkg rise" style="--d:.45s"><b id="fin-kg">${intTxt(st.vol)} kg</b><span>tổng tạ đã nâng${s.entries.some(e => e.wu && e.wu.length) ? ' · gồm set khởi động' : ''}${s.entries.some(e => e.each) ? ' · tạ đơn tính 2 tay' : ''}</span></div>` : ''}
       <div class="rise" style="--d:.55s"><b>${st.sets}</b><span>set</span></div><div class="rise" style="--d:.65s"><b>${nEx}</b><span>bài</span></div><div class="rise" style="--d:.75s"><b>${mins}</b><span>phút</span></div></div>
     ${prs && prs.length ? `<div class="fprs rise" style="--d:.85s"><b>Kỷ lục mới</b> ${prs.slice(0, 3).map(p => esc(shortName(p.name)) + ' ' + fmt(p.best) + ' kg').join(' · ')}${prs.length > 3 ? ` +${prs.length - 3}` : ''}</div>` : ''}
     <button type="button" class="btn gold big rise fin-ok" style="--d:.95s" data-act="close-sheet">Xong</button></div>`);
@@ -3426,7 +3441,7 @@ function saveSession() {
   const a = state.active;
   a.finishedAt = Date.now();
   a.entries = a.entries.map(en => ({ ...en, sets: en.sets.filter(s => s.done && s.reps > 0).map(s => ({ kg: s.kg ?? 0, reps: s.reps, ...(s.dr ? { dr: s.dr } : {}), ...(s.ef && !s.dr ? { ef: s.ef } : {}) })),
-    drop: en.drop && en.drop.done && en.drop.reps > 0 ? { kg: en.drop.kg ?? 0, reps: en.drop.reps } : null, warm: undefined })).filter(en => en.sets.length || en.drop);
+    drop: en.drop && en.drop.done && en.drop.reps > 0 ? { kg: en.drop.kg ?? 0, reps: en.drop.reps } : null, wu: (w => w.length ? w : undefined)(wuOf(en)), warm: undefined })).filter(en => en.sets.length || en.drop);
   state.sessions.push(a);
   if (!a.deload) for (const en of a.entries) { const ex = findEx(en.exId); if (ex && en.sets.length) { ex.currentKg = Math.max(...en.sets.map(s => s.kg || 0)); ex.kgSetAt = null; } }
   state.active = null; ui.focusEx = null;
@@ -3901,7 +3916,7 @@ async function hydratePhotos(root) {
 /* ---------- TAB: TIẾN ĐỘ ---------- */
 function sessStats(x) {
   let sets = 0, vol = 0;
-  for (const en of x.entries) { sets += en.sets.length + (en.drop ? 1 : 0); vol += mul(en) * (en.sets.reduce((a, y) => a + (y.kg || 0) * y.reps, 0) + (en.drop ? (en.drop.kg || 0) * (en.drop.reps || 0) : 0)); }
+  for (const en of x.entries) { sets += en.sets.length + (en.drop ? 1 : 0); vol += mul(en) * (en.sets.reduce((a, y) => a + (y.kg || 0) * y.reps, 0) + (en.drop ? (en.drop.kg || 0) * (en.drop.reps || 0) : 0) + wuVol(en)); }   /* BR-50.1: tổng tạ gồm set khởi động */
   return { sets, vol };
 }
 function sessQuality(x) {
@@ -4132,7 +4147,7 @@ function sessionSheet(id) {
     <div class="kpis"><div class="kpi"><div class="k">${s.finishedAt ? fmtDur(durOf(s)) : '–'}</div><div class="l">thời gian</div></div><div class="kpi"><div class="k">${st.sets}</div><div class="l">set</div></div><div class="kpi"><div class="k">${fmt(st.vol / 1000, 2)}</div><div class="l">tấn tạ</div></div></div>
     ${q && isHlv() ? `<div class="cmpline"><b>Chất lượng: ${q.label}</b> · Hoàn thành ${q.done}/${q.plan} set (${Math.round(q.comp * 100)}%)${q.done ? ` · Đủ rep ${q.repOk}/${q.done} set` : ''}${Object.values(q.eff).some(Boolean) ? ' · Cảm giác: ' + Object.entries(q.eff).filter(([, n]) => n).map(([k, n]) => `${EFF[k].t} ${n}`).join(' · ') : ''}</div>` : ''}
     ${kcalBox(s)}<div class="cmpline">${pv ? `So với lần trước (${dm(pv.date)}): <b>${tons(pst.vol)}</b> → <b>${tons(st.vol)}</b> ${deltaHtml(st.vol, pst.vol)}` : 'Đây là lần đầu tập buổi này.'}</div><div class="tbl-wrap" style="margin-top:12px"><table class="tbl"><thead><tr><th>Bài</th><th>Các set</th></tr></thead><tbody>`;
-  for (const en of s.entries) { const pe = findEx(en.exId), nDone = en.sets.filter(z => !z.dr).length; h += `<tr><td>${esc(shortName(en.name))}${en.note ? `<div class="small muted">${esc(en.note)}</div>` : ''}<div class="small muted">${pe ? `Kế hoạch ${pe.sets}×${pe.repTarget} · làm ${nDone}/${pe.sets} set` : 'Kế hoạch —'}</div></td><td class="tn">${setsStr(en.sets)}${en.drop ? ` · D ${fmt(en.drop.kg)}×${en.drop.reps}` : ''}</td></tr>`; }
+  for (const en of s.entries) { const pe = findEx(en.exId), nDone = en.sets.filter(z => !z.dr).length; h += `<tr><td>${esc(shortName(en.name))}${en.note ? `<div class="small muted">${esc(en.note)}</div>` : ''}<div class="small muted">${pe ? `Kế hoạch ${pe.sets}×${pe.repTarget} · làm ${nDone}/${pe.sets} set` : 'Kế hoạch —'}</div></td><td class="tn">${setsStr(en.sets)}${en.drop ? ` · D ${fmt(en.drop.kg)}×${en.drop.reps}` : ''}${en.wu && en.wu.length ? `<div class="small muted">Khởi động ${setsStr(en.wu)}</div>` : ''}</td></tr>`; }
   h += `</tbody></table></div><div class="sh-actions">${canReopen(s) ? `<button class="btn" data-act="reopen-session" data-id="${s.id}">${ICON.play} Mở lại để tập tiếp</button>` : ''}${isHlv() ? '' : `<button class="btn" data-act="share-open" data-d="${s.date}" data-id="${s.id}">${ICON.share} Chia sẻ với PT</button>`}<button class="btn ghost" data-act="close-sheet">Đóng</button><button class="btn ghost danger" data-act="del-session" data-id="${s.id}">Xoá buổi này</button></div>`;
   openSheet(h);
 }
@@ -4821,7 +4836,8 @@ function cleanPkg(raw) {
     id: cStr(s.id, 40), date: /^\d{4}-\d\d-\d\d$/.test(s.date || '') ? s.date : ymd(), startedAt: cNum(s.startedAt, 0, 9e15, Date.now()), finishedAt: s.finishedAt ? cNum(s.finishedAt, 0, 9e15, null) : null,
     paused: cNum(s.paused, 0, 9e9, 0), dayName: cStr(s.dayName || 'Buổi tập', 40), deload: !!s.deload, focus: cStr(s.focus, 60), reopened: cNum(s.reopened, 0, 99, 0), ...(s.est != null ? { est: cNum(s.est, 0, 600, 0) } : {}), ...(s.kcalW > 0 ? { kcalW: cNum(s.kcalW, 0, 5000, 0) } : {}),
     entries: (Array.isArray(s.entries) ? s.entries : []).slice(0, 60).map(en => ({ k: (Array.isArray(en.k) ? en.k : []).map(v => cStr(v, 40)).filter(Boolean).slice(0, 12), name: cStr(en.name || 'Bài tập', 80), muscle: MUSCLES.includes(en.muscle) ? en.muscle : 'Khác',
-      note: cStr(en.note, 300), each: !!en.each, sets: sets(en.sets), drop: en.drop ? { kg: cNum(en.drop.kg, 0, 1000, 0), reps: cNum(en.drop.reps, 0, 500, 0) } : null })) })).filter(s => s.id);
+      note: cStr(en.note, 300), each: !!en.each, sets: sets(en.sets), drop: en.drop ? { kg: cNum(en.drop.kg, 0, 1000, 0), reps: cNum(en.drop.reps, 0, 500, 0) } : null,
+      ...(Array.isArray(en.wu) && en.wu.length ? { wu: en.wu.slice(0, 6).map(w => ({ kg: cNum(w && w.kg, 0, 1000, 0), reps: cNum(w && w.reps, 0, 500, 0) })) } : {}) })) })).filter(s => s.id);   /* BR-50.1 */
   const del = { s: {}, e: {} }; for (const k of ['s', 'e']) for (const [id, t] of Object.entries((raw.del || {})[k] || {}).slice(0, 5000)) { const key = k === 'e' ? shKey(cStr(id, 40)) : cStr(id, 40); del[k][key] = cNum(t, 0, 9e15, 0); }
   const photos = {}; for (const [h, v] of Object.entries(raw.photos || {}).slice(0, 300)) if (okPhoto(v)) photos[cStr(normHash(h), 30)] = v;
   return { role: raw.role, link: { pk: cStr((raw.link || {}).pk, 40), cn: cStr((raw.link || {}).cn, 40) }, name: cStr(raw.name || 'Người tập', 30), at: cNum(raw.at, 0, 9e15, 0),
@@ -5929,7 +5945,11 @@ const handlers = {
     sfx('step'); vibe(6);
     save();
   },
-  'warm': t => { const en = state.active.entries[+t.dataset.e]; en.warm = en.warm || []; const k = +t.dataset.w; en.warm[k] = !en.warm[k]; t.setAttribute('aria-pressed', !!en.warm[k]); sfx(en.warm[k] ? 'check' : 'uncheck'); vibe(10); save(); },
+  'warm': t => { initAudio(); const i = +t.dataset.e, en = state.active.entries[i]; en.warm = en.warm || []; const k = +t.dataset.w;
+    const ex = exOrSnap(en), ws = warmSets(ex, warmBase(en, ex), warmKind(en, i)), w = ws[k];
+    en.warm[k] = en.warm[k] ? null : w ? { kg: w.kg, reps: w.reps } : true; t.setAttribute('aria-pressed', !!en.warm[k]); sfx(en.warm[k] ? 'check' : 'uncheck'); vibe(10);
+    if (en.warm[k]) { const m = warmRestMsg(en, ws); if (m) { startRest(WARM_REST, m); requestWake(); } }   /* BR-50.2 */
+    save(); },
   'set-done': t => {
     initAudio();
     const { e, s } = t.dataset; const set = getSet(+e, s); if (!set) return;
