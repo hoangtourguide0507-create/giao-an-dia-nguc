@@ -23,4 +23,5 @@ node tests/test_khoi_dong.mjs >/dev/null 2>&1 && echo "✓ set khởi động: t
 node tests/test_vai_khoa_giao_an.mjs >/dev/null 2>&1 && echo "✓ khoá giáo án theo vai (giao-an.vai)" || { echo "✗ khoá giáo án theo vai (giao-an.vai)"; FAIL=1; }
 node tests/test_nhac_giao_an.mjs >/dev/null 2>&1 && echo "✓ học viên nhắc HLV gửi giáo án (xin@hv)" || { echo "✗ học viên nhắc HLV gửi giáo án (xin@hv)"; FAIL=1; }
 node tests/test_nhom_co_phu.mjs >/dev/null 2>&1 && echo "✓ nhóm cơ chính và phụ (giao-an.nhom-co)" || { echo "✗ nhóm cơ chính và phụ (giao-an.nhom-co)"; FAIL=1; }
+node tests/test_quy_tac_giao_an.mjs >/dev/null 2>&1 && echo "✓ gợi ý giáo án theo ngày (giao-an.goi-y)" || { echo "✗ gợi ý giáo án theo ngày (giao-an.goi-y)"; FAIL=1; }
 exit $FAIL

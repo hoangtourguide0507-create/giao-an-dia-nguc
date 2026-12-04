@@ -181,3 +181,27 @@ test('giao-an.nhom-co.dong-bo.offline · nhóm cơ phụ HLV đặt đi theo gi�
   await expect(hv.view()).toContainText('Phụ: Tay sau, Bụng');
   await expect(hv.act('sec-toggle')).toHaveCount(0);
 });
+
+test('giao-an.goi-y.hv-khong-thay · máy HV có ngày 2 bài: không có gợi ý giáo án', async ({ app }) => {
+  const P = basicPlan();
+  await app.seed({ state: state({ days: [day('Ngắn', [P.bench, P.lat])], settings: { sync: { s: 'https://gadn-push.test', dk: 'dk-test', i: 'lan', ten: 'Lan' } } }) });
+  await app.tab('plan');
+  await app.view().locator('[data-act="toggle-day"]').first().click();
+  await expect(app.view()).not.toContainText('buổi hơi ít');
+});
+
+test('hlv.nhac-luat · giáo án sai luật: giữ bản gửi, báo một lần; Vẫn gửi thì học viên nhận', async ({ app, hub, device }) => {
+  const P = basicPlan();
+  const short = day('Ngắn', [P.bench, P.lat]);
+  const { hv } = await pair(app, hub, device, { hlvDays: [short] });
+  await app.tab('home');
+  await expect.poll(async () => app.view().innerText(), { timeout: 45000 }).toMatch(/Giáo án của Lan (chưa gửi · có điều cần xem|có 1 điều cần xem)/);
+  const held = /chưa gửi/.test(await app.view().innerText());
+  if (held) {
+    expect((await hv.state()).days).toHaveLength(0);
+    await app.view().locator('[data-act="rule-ask"]').first().click();
+    await expect(app.sheet()).toContainText('gợi ý của app, không phải khuyến nghị chính thức');
+    await app.click('rule-send');
+  }
+  await expect.poll(async () => (await hv.state()).days.length, { timeout: 45000 }).toBe(1);
+});

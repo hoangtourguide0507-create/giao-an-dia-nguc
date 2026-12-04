@@ -2391,7 +2391,9 @@ const NB_EQ = [['máy Smith', 2.5], ['tạ đòn', 2.5], ['tạ đơn', 2], ['c�
 function nbName() { const n = ui.nb || {}; if (!n.mv) return ''; return n.mv + (n.va ? ' ' + n.va : '') + (n.eq ? ' ' + n.eq : ''); }
 function nbHtml() {
   const n = ui.nb || {}, ch = (k, arr) => `<div class="qpick">${arr.map(v => `<button type="button" data-act="nb" data-k="${k}" data-v="${esc(v)}" aria-pressed="${n[k] === v}">${esc(v)}</button>`).join('')}</div>`;
-  let h = `<div class="nbl">1 · Vùng cơ</div><div class="zpick">${ZONES.map(([b, zs]) => `<div class="zrow"><span class="zb">${b}</span><div class="qpick">${zs.map(([z]) => `<button type="button" data-act="nbz" data-v="${esc(z)}" aria-pressed="${n.z === z}">${esc(ZSHORT(b, z))}</button>`).join('')}</div></div>`).join('')}</div>`;
+  const am = ui.draft && ui.draft.altOf ? findEx(ui.draft.altOf) : null, mainB = am ? (ZBIG[zoneOf(am)] || am.muscle) : null;
+  const ZS = mainB ? [...ZONES.filter(([b]) => b === mainB), ...ZONES.filter(([b]) => b !== mainB)] : ZONES;   /* bài thay thế: cùng nhóm cơ chính xếp trước */
+  let h = `${am ? `<p class="fhint">Bài thay thế nên cùng nhóm cơ chính (${esc(mainB)}). Nhóm khác vẫn chọn được.</p>` : ''}<div class="nbl">1 · Vùng cơ</div><div class="zpick">${ZS.map(([b, zs]) => `<div class="zrow"><span class="zb">${b}</span><div class="qpick">${zs.map(([z]) => `<button type="button" data-act="nbz" data-v="${esc(z)}" aria-pressed="${n.z === z}">${esc(ZSHORT(b, z))}</button>`).join('')}</div></div>`).join('')}</div>`;
   if (!n.z) return h + `<p class="fhint">Chọn vùng cơ để xem các bài có sẵn.</p>`;
   const L = LIB2.filter(x => x[1] === n.z), dd = ui.draft && ui.draft.isNew && !ui.draft.altOf ? findDay(ui.draft.dayId) : null;   /* BR-39.8: dụng cụ đang có trong ngày xếp trước */
   const eqs = new Set(dd ? dd.exercises.map(e => eqOf(e.name)).filter(Boolean) : []), inDay = new Set(dd ? dd.exercises.flatMap(e => [e.name, ...(e.alts || []).map(a => a.name)]) : []);
@@ -2508,6 +2510,21 @@ function missingZones(day, days) {   /* BR-39.8: vùng chính còn trống của
 }
 const ALTF = { press: ['fly', 'cfly', 'tri'], fly: ['press', 'cfly'], cfly: ['fly', 'press'], pull: ['sap'], sap: ['pull'], ohp: ['front'], front: ['ohp'], row: ['rear'] };
 const AXO = { 'Góc': 0, 'Dụng cụ': 1, 'Động tác': 2, 'Tay cầm': 3, 'Biến thể': 4 };
+/* gợi ý giáo án theo ngày (nhắc mềm, không chặn). Ngưỡng là suy luận từ khối lượng set, độ tin cậy thấp đến trung bình: ghi rõ là gợi ý của app */
+const RULE_MIN = 3, RULE_MAX = 8, RULE_SAME = 4;
+function planRules(day) {
+  const ex = (day && day.exercises) || [], n = ex.length, out = [];
+  if (!n) return out;
+  if (n < RULE_MIN) out.push({ kind: 'it', dayId: day.id, n });
+  if (n > RULE_MAX) out.push({ kind: 'nhieu', dayId: day.id, n });
+  const by = {}; for (const e of ex) by[e.muscle] = (by[e.muscle] || 0) + 1;
+  for (const m of Object.keys(by).sort()) if (m !== 'Khác' && by[m] >= RULE_SAME) out.push({ kind: 'don-nhom', dayId: day.id, muscle: m, n: by[m] });
+  return out;
+}
+const ruleSig = days => (days || []).flatMap(d => planRules(d).map(r => `${r.dayId}:${r.kind}${r.muscle ? ':' + r.muscle : ''}`)).sort().join('|');
+const ruleText = (r, day) => r.kind === 'it' ? [`Ngày ${day.name}: ${r.n} bài, buổi hơi ít`, `Thường từ ${RULE_MIN} bài trở lên là vừa một buổi.`]
+  : r.kind === 'nhieu' ? [`Ngày ${day.name}: ${r.n} bài, buổi dài và khó giữ chất lượng`, `Thường không quá ${RULE_MAX} bài một buổi; cân nhắc chia sang ngày khác.`]
+  : [`Ngày ${day.name}: ${r.n} bài cùng nhóm ${r.muscle}`, 'Dồn nhiều bài vào một nhóm cơ trong một ngày; cân nhắc chia bớt sang ngày khác.'];
 function variantsOf(ex, day, days) {   /* BR-39.9: cùng động tác, đổi góc / dụng cụ / tay cầm; hoặc đổi kiểu động tác cùng vùng */
   const f = famOf(ex), z0 = zoneOf(ex), eq = eqOf(ex.name), all = (day && day.exercises) || [];
   const miss = new Set(day ? missingZones(day, days).filter(m => !m.elsewhere).map(m => m.zone) : []);
@@ -3569,6 +3586,11 @@ function balHtml(d) {
   if (W.length > 2) h += `<p class="bal-more">+${W.length - 2} cảnh báo khác</p>`;
   return h + `<button type="button" class="bal-lnk bal-ack" data-act="bal-ack" data-day="${d.id}">Đã hiểu, ẩn cảnh báo của ngày này</button>`;
 }
+function rulesHtml(d) {
+  if (planLocked()) return '';
+  const R = planRules(d); if (!R.length) return '';
+  return R.map(r => { const [t, p] = ruleText(r, d); return `<div class="bal-w bw-rule"><span class="wi">i</span><div><b>${esc(t)}</b><p>${esc(p)} Đây là gợi ý của app, không phải khuyến nghị chính thức.</p></div></div>`; }).join('');
+}
 function angTagHtml(ex) { const os = angOpts(ex); if (!os.length) return ''; const o = os.find(a => a[0] === angleOf(ex)); return o ? `<span class="angm">${esc(o[1])} → ${esc(zoneOf(ex) || o[2])}</span>` : ''; }
 function angBoxHtml(d) {
   const os = angOpts(d); if (!os.length) return ''; const cur = angleOf(d);
@@ -3676,12 +3698,12 @@ function viewPlan() {
       <span class="pnum">${String(pos + 1).padStart(2, '0')}</span>
       <span class="t"><b>${esc(d.name)}</b><span class="pmeta">${d.exercises.length} bài · ${d.exercises.reduce((a, e) => a + e.sets + (e.dropSet ? 3 : 0), 0)} set · ${minTxt(dayEst(d.exercises))}</span>
         ${ms.length ? `<span class="pmus">${ms.slice(0, 4).map(m => `<i>${esc(m)}</i>`).join('')}</span>` : ''}</span>
-      <span class="pside">${balWarnN(d) ? `<span class="balb">${balWarnN(d)} cảnh báo</span>` : ''}${isBest ? '<span class="ptag">Gợi ý</span>' : ''}${st ? `<span class="rs ${st.k}">${st.t}</span>` : ''}${nUp ? `<span class="upb">▲ ${nUp} lên tạ</span>` : ''}<span class="last">${ls ? ago(ls.date) : 'Chưa tập'}</span></span>${ICON.chev}</button>`;
+      <span class="pside">${balWarnN(d) ? `<span class="balb">${balWarnN(d)} cảnh báo</span>` : ''}${!planLocked() && planRules(d).length ? `<span class="balb">${planRules(d).length} gợi ý</span>` : ''}${isBest ? '<span class="ptag">Gợi ý</span>' : ''}${st ? `<span class="rs ${st.k}">${st.t}</span>` : ''}${nUp ? `<span class="upb">▲ ${nUp} lên tạ</span>` : ''}<span class="last">${ls ? ago(ls.date) : 'Chưa tập'}</span></span>${ICON.chev}</button>`;
     if (!open && d.exercises.length) h += `<div class="segbar" aria-hidden="true">${sgs.map((g, j) => `<i class="${g.kind}" style="--j:${j}"></i>`).join('')}</div>`;
     if (open) {
       const mus = ms.filter(m => !NOREC.includes(m));
       if (mus.length) h += `<div class="mpain"><span class="mpain-h">Cơ chưa hồi phục? Chạm để báo, chạm lại để bỏ</span><div class="mpain-l">${mus.map(m => { const on = musclePainOf(m); return `<button type="button" class="mp ${on ? 'on' : ''}" data-act="mpain" data-m="${esc(m)}" aria-pressed="${!!on}">${esc(m)}${on ? ` · chưa phục hồi · ${hrsAgo(on.at)}` : ''}</button>`; }).join('')}</div></div>`;
-      h += balHtml(d);   /* BR-39.4–39.6 */
+      h += balHtml(d) + rulesHtml(d);   /* BR-39.4–39.6; gợi ý giáo án */
       h += `<ol class="exl">`;
       d.exercises.forEach((ex, j) => {
         const b = baseKg(ex), sg = sgs[j], alts = ex.alts || [], openA = !!(ui.altOpen || {})[ex.id], due = rotDue(ex), pick = due ? rotPick(ex) : null;
@@ -4552,7 +4574,7 @@ function coachData(st) {
     const B = [...(state.body || [])].filter(e => e.weight != null).sort((a, b) => a.date.localeCompare(b.date));
     return { n7: w7.length, sets7, vol7, nMonth: mo.length, total: S.length, last, lastSt: last ? sessStats(last) : null, lastQ: last ? sessQuality(last) : null,gap: last ? daysBetween(last.date, today) : null, active: !!state.active,
       ups: sg.filter(x => x.sg.kind === 'up'), almost: sg.filter(x => x.sg.kind === 'almost'), downs: sg.filter(x => x.sg.kind === 'down'),
-      pains: activePains(), nDays: state.days.length, ask: state.planAsk ? state.planAsk.t : 0, w: B.length ? B[B.length - 1] : null };
+      pains: activePains(), nDays: state.days.length, ask: state.planAsk ? state.planAsk.t : 0, rsig: ruleSig(state.days), rseen: (state.settings.ruleSeen || []), w: B.length ? B[B.length - 1] : null };
   });
 }
 async function coachSheet() {
@@ -4619,13 +4641,16 @@ function viewTeam() {
     if (c.active) todo.push(['up', '▶', `${nm} đang tập`, 'Mở để ghi set cùng học viên', r.p.id]);
     if (c.gap == null && c.nDays) todo.push(['gold', '!', `${nm} chưa tập buổi nào`, 'Đưa thẻ QR để học viên nối máy và nhận giáo án', r.p.id, 'share']);
     else if (c.gap >= 4) todo.push(['red', c.gap, `Nhắc ${nm}: ${c.gap} ngày chưa tập`, c.last ? `Lần cuối ${esc(c.last.dayName)} · ${dm(c.last.date)}` : '', r.p.id]);
+    { const hv = hvOfPid(r.p.id), held = !!(hv && ((state.settings.sync || {}).planHold || {})[hv]);
+      if (held) todo.push(['gold', '!', `Giáo án của ${nm} chưa gửi · có điều cần xem`, 'Chạm để xem và chọn Vẫn gửi', r.p.id, 'rule-ask']);
+      else if (c.rsig && !c.rseen.includes(c.rsig)) todo.push(['gold', 'i', `Giáo án của ${nm} có ${c.rsig.split('|').length} điều cần xem`, 'Gợi ý của app về số bài mỗi ngày và nhóm cơ', r.p.id, 'rule']); }
     if (planAskOpen(r.p.id, c)) todo.push(['gold', '✉', `${nm} đang chờ giáo án`, 'Học viên đã nhắc · mở hồ sơ để soạn và gửi giáo án', r.p.id]);   /* xin@hv */
     if (c.pains.length) todo.push(['red', '⚠', `${nm} đang đau ${c.pains.map(x => esc(x.area.toLowerCase())).join(', ')}`, 'App đã tự giảm tạ / bỏ bài liên quan', r.p.id]);
     if (c.rot) todo.push(['gold', '⟳', `${nm}: ${c.rot} ô bài nên đổi`, 'Đã giữ bài chính hơn 6 tuần', r.p.id]);
     if (!c.wpOk && c.nDays && c.total) todo.push(['gold', '✎', `Duyệt kế hoạch tuần cho ${nm}`, 'Chọn trọng tâm và mức tạ tuần này', r.p.id, 'plan']);
   }
   h += `<div class="sec-head" style="margin-top:6px"><h3 class="h">Việc cần làm</h3><span class="chip">${todo.length}</span></div>`;
-  h += todo.length ? todo.slice(0, 8).map(([k, ic, t, sub, id, act]) => `<button type="button" class="todo" data-act="${act === 'plan' ? 'coach-plan' : 'switch-profile'}" data-id="${id}"><span class="ti ${k}">${ic}</span><span style="min-width:0"><b>${t}</b><span class="s">${sub}</span></span><span class="go">›</span></button>`).join('')
+  h += todo.length ? todo.slice(0, 8).map(([k, ic, t, sub, id, act]) => `<button type="button" class="todo" data-act="${act === 'plan' ? 'coach-plan' : act === 'rule' ? 'rule-open' : act === 'rule-ask' ? 'rule-ask' : 'switch-profile'}" data-id="${id}"><span class="ti ${k}">${ic}</span><span style="min-width:0"><b>${t}</b><span class="s">${sub}</span></span><span class="go">›</span></button>`).join('')
     : '<div class="empty" style="padding:16px">Không có gì cần xử lý. Đội đang tập tốt.</div>';
   // bảng xếp hạng
   const lb = ui.lb || 'vol', val = c => lb === 'n7' ? c.n7 : lb === 'vol' ? c.vol7 : c.up28;
@@ -5528,6 +5553,7 @@ async function hubApplyAsk(pid, rec) {
   if (isHlv() && ui.tab === 'home' && !ui.coachLoading) loadCoach();
 }
 /* mục "đang chờ giáo án" ở Phòng HLV: có lời nhắc mà giáo án chưa có ngày hoặc chưa gửi lại sau lời nhắc */
+const hvOfPid = pid => { const e = Object.entries((state.settings.sync || {}).map || {}).find(([, p]) => p === pid); return e ? e[0] : ''; };
 function planAskOpen(pid, c) {
   if (!c || !c.ask) return false;
   const sy = state.settings.sync || {}, e = Object.entries(sy.map || {}).find(([, p]) => p === pid), at = e && sy.planAt ? sy.planAt[e[0]] || 0 : 0;
@@ -5672,8 +5698,24 @@ async function hubCtPush() {
   } catch (e) { sy.lastErr = Date.now(); /* mất mạng: lần sau */ } finally { ctBusy = false; }
 }
 function hubPlanSoon() { clearTimeout(hubPlanT); hubPlanT = setTimeout(hubPushPlans, 1500); }
+/* báo gợi ý giáo án một lần cho mỗi bộ gợi ý (chữ ký) của từng hồ sơ */
+async function ruleMarkSeen(pid, st, sig) {
+  st.settings = st.settings || {}; st.settings.ruleSeen = [...(st.settings.ruleSeen || []).filter(x => x !== sig), sig].slice(-20);
+  if (pid === profiles.active) { save(); return; }
+  st.updatedAt = Date.now(); await LDB.put('kv', stateKey(pid), clone(st));
+}
+async function ruleSheet(pid, hvId, auto) {
+  const st = await profState(pid); if (!st) return; const p = profiles.list.find(x => x.id === pid), nm = p ? p.name : 'học viên';
+  const items = st.days.flatMap(d => planRules(d).map(r => ruleText(r, d)));
+  if (!items.length) return;
+  if (auto && !$('#sheet').hidden) { toast(`Giáo án của ${nm} chưa gửi · có điều cần xem`); return; }
+  openSheet(`<h3 class="sh-title">Giáo án của ${esc(nm)} có ${items.length} điều cần xem</h3>
+    <div class="todo-sheet">${items.map(([t, q]) => `<div class="banner"><span class="bi">i</span><div><b>${esc(t)}</b><p>${esc(q)}</p></div></div>`).join('')}</div>
+    <p class="sh-text">Đây là gợi ý của app, không phải khuyến nghị chính thức. Bạn vẫn gửi được giáo án như hiện tại.</p>
+    <div class="sh-actions"><button class="btn gold big" data-act="rule-send" data-id="${esc(pid)}" data-hv="${esc(hvId)}">Vẫn gửi</button><button class="btn" data-act="rule-open" data-id="${esc(pid)}">Xem giáo án</button><button class="btn ghost" data-act="close-sheet">Đóng</button></div>`);
+}
 /* quiet: gửi giáo án lần đầu khi chuyển học viên, không báo */
-async function hubPushPlans(quiet) {
+async function hubPushPlans(quiet, force) {
   if (hubRole() !== 'hlv') return;
   const sy = state.settings.sync, H = sy.planH || {};
   /* mất mạng hoặc máy chủ lỗi: không báo lỗi, bản chưa gửi giữ lại để lần lưu sau thử tiếp */
@@ -5683,9 +5725,14 @@ async function hubPushPlans(quiet) {
       const plan = await serPlan(st, false, {}), h = planKey(plan);
       if (H[hvId] === h) continue;
       if (!plan.length && H[hvId] === undefined) { H[hvId] = h; sy.planH = H; continue; }   /* chưa từng đồng bộ mà trống: không gửi giáo án trống đè bản trên máy chủ */
+      if (!quiet && force !== hvId && !hvId.startsWith('sl:')) {   /* gợi ý giáo án chưa báo: giữ bản gửi, báo HLV một lần */
+        if (sy.planHold && sy.planHold[hvId] === h) continue;   /* đang giữ đúng bản này: chờ HLV chọn Vẫn gửi hoặc sửa giáo án */
+        const sig = ruleSig(st.days);
+        if (sig && !((st.settings && st.settings.ruleSeen) || []).includes(sig)) { await ruleMarkSeen(pid, st, sig); sy.planHold = { ...(sy.planHold || {}), [hvId]: h }; save(); ruleSheet(pid, hvId, true); continue; }
+      }
       const ev = quiet ? null : { title: 'HLV vừa cập nhật giáo án', body: 'Mở app để xem bản mới', tag: 'plan' };
       const r = await hubCall('/s/ghi', { hv: hvId, recs: [{ k: 'plan@hlv', id: 'plan', t: Date.now(), vai: 'hlv', d: JSON.stringify({ plan }) }], ev, backfill: !!quiet });
-      if (r.s === 200) { H[hvId] = h; sy.planH = H; sy.planAt = { ...(sy.planAt || {}), [hvId]: Date.now() }; save(); if (ui.tab === 'plan') render(true); }
+      if (r.s === 200) { H[hvId] = h; sy.planH = H; if (sy.planHold) { delete sy.planHold[hvId]; } sy.planAt = { ...(sy.planAt || {}), [hvId]: Date.now() }; save(); if (ui.tab === 'plan') render(true); }
     }
   } catch (e) { /* giáo án vẫn còn trên máy */ }
 }
@@ -5956,6 +6003,9 @@ const handlers = {
       onOk: () => { const k = state.active && state.active.entries.indexOf(en); if (k == null || k < 0) return; state.active.entries.splice(k, 1); save(); closeSheet(); render(true); toast('Đã bỏ ' + shortName(en.name) + ' khỏi buổi này'); } }); },
   'profiles': () => profilesSheet(),
   'switch-profile': async t => { await switchProfile(t.dataset.id); },
+  'rule-open': async t => { const pid = t.dataset.id, st = await profState(pid); if (st) await ruleMarkSeen(pid, st, ruleSig(st.days)); closeSheet(); await switchProfile(pid); ui.tab = 'plan'; render(); },
+  'rule-ask': t => { const pid = t.dataset.id; ruleSheet(pid, hvOfPid(pid), false); },
+  'rule-send': async t => { closeSheet(); await hubPushPlans(false, t.dataset.hv); toast('Đã gửi giáo án'); },
   'prof-add': () => profAddSheet(),
   'qpick-p': t => { $('#f-pname').value = t.dataset.v; },
   'prof-create': async t => {
@@ -6185,7 +6235,8 @@ const handlers = {
     if (d.altOf) { const m = findEx(d.altOf); m.alts = m.alts || []; if (d.isNew) m.alts.push(ex); else { const k = m.alts.findIndex(a => a.id === d.id); m.alts[k] = ex; } ui.altOpen = { ...(ui.altOpen || {}), [m.id]: true }; }
     else if (d.isNew) day.exercises.push(ex); else { const i = day.exercises.findIndex(e => e.id === d.id); day.exercises[i] = ex; }
     syncActive(d.isNew && !d.altOf ? { add: ex.id } : null);
-    ui.openDay = day.id; ui.draft = null; save(); closeSheet(); render(true); toast('Đã lưu bài tập');
+    ui.openDay = day.id; ui.draft = null; save(); closeSheet(); render(true);
+    { const am = d.altOf ? findEx(d.altOf) : null; toast(am && am.muscle !== ex.muscle ? 'Đã lưu · Bài thay thế khác nhóm cơ chính' : 'Đã lưu bài tập'); }
     if (!d.isNew && !!d.each !== !!d.eachOrig && exHistory(d.id).length) eachConvSheet(ex, !!d.eachOrig);
   },
   'sec-toggle': t => {

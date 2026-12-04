@@ -378,3 +378,30 @@ test('giao-an.nhom-co.hlv-sua-phu · HLV bỏ Vai, thêm Bụng vào nhóm phụ
   expect(ex.sec).toEqual(['Tay sau', 'Bụng']);
   await expect(app.view()).toContainText('Chính: Ngực · Phụ: Tay sau, Bụng');
 });
+
+test('giao-an.goi-y.it-bai · máy HLV: ngày 2 bài có gợi ý "buổi hơi ít", vẫn thêm bài được', async ({ app }) => {
+  const P = basicPlan();
+  await app.seed({ state: state({ days: [day('Ngắn', [P.bench, P.lat])] }) });
+  await app.tab('plan');
+  await app.view().locator('[data-act="toggle-day"]').first().click();
+  await expect(app.view()).toContainText('buổi hơi ít');
+  await expect(app.view()).toContainText('gợi ý của app, không phải khuyến nghị chính thức');
+});
+
+test('giao-an.thay-the.goi-y-cung-nhom · bài thay thế: nhóm cơ chính xếp trước; khác nhóm vẫn lưu kèm lời nhắc', async ({ app, page }) => {
+  const P = basicPlan();
+  await app.seed({ state: state({ days: P.days }) });
+  await app.tab('plan');
+  await app.view().locator(`[data-act="toggle-day"][data-id="${P.chest.id}"]`).click();
+  await app.view().locator(`[data-act="alts-toggle"][data-id="${P.bench.id}"]`).click();
+  await app.view().locator(`[data-act="add-alt"][data-id="${P.bench.id}"]`).click();
+  await expect(app.sheet()).toContainText('Bài thay thế nên cùng nhóm cơ chính (Ngực)');
+  const rows = await app.sheet().locator('.zpick .zb').allInnerTexts();
+  expect(rows[0]).toBe('Ngực');
+  await page.fill('#f-name', 'Kéo xô lạ');
+  await page.selectOption('#f-zone', 'Xô');
+  await app.click('save-ex');
+  await expect(app.toast()).toContainText('Bài thay thế khác nhóm cơ chính');
+  const alt = (await app.state()).days.find(d => d.id === P.chest.id).exercises.find(e => e.id === P.bench.id).alts[0];
+  expect(alt.name).toBe('Kéo xô lạ');
+});
