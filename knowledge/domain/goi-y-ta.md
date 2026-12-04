@@ -1,0 +1,23 @@
+---
+type: Domain Concept
+title: Gợi ý mức tạ
+description: Cách app chọn mức kg (và nhãn) cho từng bài mỗi buổi từ lịch sử, chu kỳ, đau, kế hoạch tuần và khoá HLV.
+tags: [domain, goi-y-ta]
+status: draft
+generated: { by: claude-opus-5-5, at: 2026-12-04T04:30:00Z }
+sources:
+  - id: spec-goi-y-ta
+    resource: /openspec/specs/goi-y-ta/spec.md
+---
+
+# Gợi ý mức tạ
+
+Chuỗi tính: `suggest(ex)` = áp kế hoạch tuần đã duyệt ( thêm "kg/tay" ( `suggestP` ) ); `suggestP` = điều chỉnh theo [đau](/domain/dau.md) ( `suggestBase` ); `suggestBase` chọn: chưa có lịch sử / mức sửa tay mới hơn → BẮT ĐẦU/BUỔI ĐẦU; tuần deload → 90% W; bài không tạ → `suggestBw`; máy trợ lực → `suggestAssist`; còn lại → `suggestLinear` (tăng theo tuần) hoặc `suggestDouble` (chỉ dữ liệu cũ). Khoá HLV (`holdOf`) đổi "tăng" thành "giữ" và bỏ qua kế hoạch tuần.
+
+- **W** = kg cao nhất buổi gần nhất không deload.
+- **Đạt** = đủ số set ở ≥ W với rep ≥ mục tiêu; cổng 6 ngày tính từ buổi đầu tiên ở W.
+- **Mức tăng** `incFor(ex, W)` theo 2-for-2 NSCA: thân trên +2,5; tạ đơn +2/tay; thân dưới +5 (≥ 40 kg) hoặc +2,5; cô lập +2 (≥ 20 kg) hoặc +1; trần 10% làm tròn xuống theo nấc, tối thiểu 1 nấc.
+- `label` trong kết quả giữ chữ in hoa cũ (TĂNG TẠ, GIỮ…) cho tương thích; giao diện dùng nhãn ngắn `sgShort`.
+- Lộ trình `roadmap`: mô phỏng ≤ 156 tuần, deload mỗi 6 tuần.
+
+Hành vi kiểm thử được: `openspec/specs/goi-y-ta/spec.md`.
