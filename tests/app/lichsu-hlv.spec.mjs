@@ -1,4 +1,4 @@
-// PA-45 · Hạng mục 2 (BR-33): HLV xem lịch sử học viên, không ghi lịch sử; giáo án HLV chỉnh về máy học viên.
+// BR-33: HLV xem lịch sử học viên, không ghi lịch sử; giáo án HLV chỉnh về máy học viên.
 import crypto from 'node:crypto';
 import { test, expect, fakeCamera } from '../helpers/fixtures.mjs';
 import { state, basicPlan, session, TODAY } from '../helpers/data.mjs';

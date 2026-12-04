@@ -9,7 +9,7 @@ npm run -s test:sw >/dev/null 2>&1 && echo "✓ service worker" || { echo "✗ s
 node tests/test_push_server.mjs | grep -q FAIL && { echo "✗ push-server"; FAIL=1; } || echo "✓ push-server"
 node tests/test_hub_sync.mjs 2>/dev/null | grep -q FAIL && { echo "✗ hub-sync (máy chủ đồng bộ)"; FAIL=1; } || echo "✓ hub-sync (máy chủ đồng bộ)"
 node tests/test_dedupe_plan.mjs | grep -q FAIL && { echo "✗ dedupe giáo án"; FAIL=1; } || echo "✓ dedupe giáo án"
-node tests/test_hub_pa33b.mjs 2>/dev/null | grep -q FAIL && { echo "✗ hub-passkey-anh"; FAIL=1; } || echo "✓ hub-passkey-anh"
+node tests/test_hub_anh_passkey.mjs 2>/dev/null | grep -q FAIL && { echo "✗ hub-passkey-anh"; FAIL=1; } || echo "✓ hub-passkey-anh"
 node tests/test_can_vung_co.mjs >/dev/null 2>&1 && echo "✓ cân vùng cơ (BR-39)" || { echo "✗ cân vùng cơ (BR-39)"; FAIL=1; }
 node tests/test_vung_bo_quen.mjs >/dev/null 2>&1 && echo "✓ vùng bị bỏ quên (BR-40)" || { echo "✗ vùng bị bỏ quên (BR-40)"; FAIL=1; }
 node tests/test_kcal.mjs >/dev/null 2>&1 && echo "✓ kcal buổi tập (BR-41)" || { echo "✗ kcal buổi tập (BR-41)"; FAIL=1; }

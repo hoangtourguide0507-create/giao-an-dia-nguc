@@ -1,4 +1,4 @@
-// PA-33b: máy chủ đồng bộ — passkey (WebAuthn) và ảnh máy tập (/s/anh/*), chạy đúng push-server/src/index.js
+// máy chủ đồng bộ — passkey (WebAuthn) và ảnh máy tập (/s/anh/*), chạy đúng push-server/src/index.js
 import { DatabaseSync } from 'node:sqlite';
 import crypto from 'node:crypto';
 import { Hub } from '../push-server/src/index.js';

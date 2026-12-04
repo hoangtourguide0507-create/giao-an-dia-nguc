@@ -1,4 +1,4 @@
-// BR-46 Bài tự trọng / ôm thêm tạ / máy trợ lực / bài tính giây (PA-58). Hàm thuần.
+// BR-46 Bài tự trọng / ôm thêm tạ / máy trợ lực / bài tính giây. Hàm thuần.
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 

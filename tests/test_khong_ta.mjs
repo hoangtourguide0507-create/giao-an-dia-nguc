@@ -1,4 +1,4 @@
-// BR-48 Bỏ chữ "tự trọng": bài 0 kg hiển thị "Không tạ", bài tại nhà đổi tên dễ hiểu, bài cũ tự đổi tên (PA-60). Hàm thuần.
+// BR-48 Bỏ chữ "tự trọng": bài 0 kg hiển thị "Không tạ", bài tại nhà đổi tên dễ hiểu, bài cũ tự đổi tên. Hàm thuần.
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 

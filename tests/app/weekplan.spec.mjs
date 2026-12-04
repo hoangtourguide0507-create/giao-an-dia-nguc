@@ -67,7 +67,7 @@ test('giữ mức cũ hoặc tự chỉnh từng bài, đổi chế độ deload
   const a = (await app.state()).active;
   expect(a.focus).toBe('Lưng');
   expect(a.entries.map(e => e.exId)).toEqual([P.lat.id, P.row.id, pull.id, P.curl.id]);
-  /* PA-29 (VD-05): số set luôn giữ nguyên, và chữ hướng dẫn nói đúng như vậy */
+  /* VD-05: số set luôn giữ nguyên, và chữ hướng dẫn nói đúng như vậy */
   expect(a.entries.map(e => e.sets.length)).toEqual([3, 3, 3, 3]);
   /* mở lại kế hoạch đã duyệt để sửa */
   await app.click('cancel-session'); await app.click('confirm-ok');
@@ -134,7 +134,7 @@ test('tổng kết tuần trước ghi số bài đã lên tạ và bài đang c
   await expect(app.sheet().locator('.wpnote').first()).toContainText('đã lên tạ');
 });
 
-test('PA-29 (VD-05): chữ kế hoạch tuần khớp hành vi — mọi bài giữ nguyên số set, kể cả Ưu tiên và Deload', async ({ app }) => {
+test('VD-05: chữ kế hoạch tuần khớp hành vi — mọi bài giữ nguyên số set, kể cả Ưu tiên và Deload', async ({ app }) => {
   const { P, st } = setup();
   await app.seed({ state: st });
   await expect(app.sheet()).toContainText('Kế hoạch tuần', { timeout: 3000 });
@@ -154,7 +154,7 @@ test('PA-29 (VD-05): chữ kế hoạch tuần khớp hành vi — mọi bài gi
   expect(P.bench.sets).toBe(3);
 });
 
-test('PA-29 (VD-05): gợi ý và banner tuần deload không hứa giảm nửa số set', async ({ app }) => {
+test('VD-05: gợi ý và banner tuần deload không hứa giảm nửa số set', async ({ app }) => {
   const { st } = setup({ settings: { cycleStart: addDays(TODAY, -45) }, wpSkip: MONDAY });
   await app.seed({ state: st });
   await app.tab('home');

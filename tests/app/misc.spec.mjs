@@ -12,7 +12,7 @@ test('mở dữ liệu bản cũ: tự chuyển đổi skin, cách báo, nghỉ 
   await app.seed({ state: legacy });
   const st = await app.state();
   expect(st.settings).toMatchObject({ skin: 'amber', skin22: 1, notify: true, sets3: 1, warmAll: 1 });
-  expect(st.settings).not.toHaveProperty('alertMethod');   /* khoá rác đã gỡ (PA-37) */
+  expect(st.settings).not.toHaveProperty('alertMethod');   /* khoá rác đã gỡ */
   expect(st.settings).not.toHaveProperty('schedule');
   expect(st.bodyPhotos).toEqual([]); expect(st.weekPlans).toEqual({}); expect(st.pains).toEqual([]);
   const [sq, fp] = st.days[0].exercises;

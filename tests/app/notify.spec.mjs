@@ -35,7 +35,7 @@ test('xin quyền → bật báo hết giờ nghỉ → thử thông báo (qua s
   await expect(app.toast()).toHaveText('🔔 Đã bật thông báo');
   expect(await page.evaluate(() => window.__asked)).toBeGreaterThanOrEqual(1);
   expect((await app.state()).settings.notify).toBe(true);
-  /* PA-23: cho phép xong là tự nối máy chủ thông báo dựng sẵn */
+  /* cho phép xong là tự nối máy chủ thông báo dựng sẵn */
   await expect.poll(() => pc.map(c => c.path)).toEqual(expect.arrayContaining(['/vapid', '/sub']));
   /* từ chối quyền */
   await app.more('notif');
@@ -81,7 +81,7 @@ test('kết nối máy chủ thông báo: kiểm tra địa chỉ, xin quyền, 
   const calls = await mockPushServer(page);
   const P = basicPlan();
   await app.seed({ state: state({ days: P.days, settings: { notify: true } }) });
-  /* PA-23: đã cho phép thông báo + có máy chủ dựng sẵn → tự nối khi mở app, không cần dán địa chỉ */
+  /* đã cho phép thông báo + có máy chủ dựng sẵn → tự nối khi mở app, không cần dán địa chỉ */
   await app.more('notif');
   await expect(card(app)).toContainText('Máy này nhận được thông báo đẩy');
   await expect.poll(() => calls.map(c => c.path)).toEqual(expect.arrayContaining(['/vapid', '/sub']));

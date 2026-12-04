@@ -1,4 +1,4 @@
-// BR-45 Giáo án tại nhà không dụng cụ: nấc bài tự trọng, lên/xuống nấc theo rep, mẫu 3 buổi (PA-57). Hàm thuần.
+// BR-45 Giáo án tại nhà không dụng cụ: nấc bài tự trọng, lên/xuống nấc theo rep, mẫu 3 buổi. Hàm thuần.
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 

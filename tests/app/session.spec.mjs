@@ -87,7 +87,7 @@ test('xong hết set của bài: đóng dấu XONG, nút sang bài kế; thanh s
   await expect(app.view().locator('.donebar')).toContainText('3/3 set');
   await expect(app.view().locator('.nextex')).toContainText('Sang bài 2: Ép ngực máy');
   await expect(page.locator('#exnav button').first()).toHaveText('✓1');
-  /* bài vẫn mở cho tới khi bấm “Sang bài” (PA-10 bỏ tự chuyển bài) */
+  /* bài vẫn mở cho tới khi bấm “Sang bài” (đã bỏ tự chuyển bài) */
   await app.page.waitForTimeout(1200);
   await expect(app.view().locator('article.ex.focus')).toHaveAttribute('data-i', '0');
   await app.view().locator('.nextex').click();

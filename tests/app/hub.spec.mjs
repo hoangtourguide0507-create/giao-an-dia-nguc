@@ -1,4 +1,4 @@
-// BR-24.1 · BR-24.2 Máy chủ đồng bộ mới (PA-34.1): HLV đăng ký bằng QR HLV, thêm học viên bằng thẻ QR vĩnh viễn.
+// BR-24.1 · BR-24.2 Máy chủ đồng bộ mới: HLV đăng ký bằng QR HLV, thêm học viên bằng thẻ QR vĩnh viễn.
 import crypto from 'node:crypto';
 import { test, expect, fakeCamera } from '../helpers/fixtures.mjs';
 import { state, basicPlan, session, TODAY } from '../helpers/data.mjs';
@@ -174,7 +174,7 @@ test('BR-24.4 · máy trống không có Face ID: quét lại thẻ học viên 
   await expect.poll(async () => (await fresh.state()).sessions.map(x => x.id), { timeout: 15000 }).toEqual([done.id]);
 });
 
-/* BR-24.17 đã bỏ (PA-41): không còn "Chuyển học viên có sẵn"; học viên có sẵn tự có thẻ (BR-24.19) */
+/* BR-24.17 đã bỏ: không còn "Chuyển học viên có sẵn"; học viên có sẵn tự có thẻ (BR-24.19) */
 test('BR-24.17 · đã bỏ: HLV không còn nút Chuyển học viên có sẵn; hồ sơ học viên có sẵn tự có thẻ QR', async ({ app, hub }) => {
   const P = basicPlan();
   await app.seed({ profiles: { active: 'p1', list: [{ id: 'p1', name: 'Tôi', color: 0 }, { id: 'p2', name: 'Lan', color: 1 }] }, states: { p1: state(), p2: state({ days: P.days }) } });
@@ -185,7 +185,7 @@ test('BR-24.17 · đã bỏ: HLV không còn nút Chuyển học viên có sẵn
   expect(code.startsWith('GAV1.')).toBe(true);
 });
 
-test('BR-24.9 · HLV đổi giáo án → học viên nhận trong vòng 20 giây; không có nút hoàn tác giáo án (PA-41)', async ({ app, hub, device }) => {
+test('BR-24.9 · HLV đổi giáo án → học viên nhận trong vòng 20 giây; không có nút hoàn tác giáo án', async ({ app, hub, device }) => {
   const P = basicPlan();
   await app.seed({ profiles: { active: 'p1', list: [{ id: 'p1', name: 'Tôi', color: 0 }, { id: 'p2', name: 'Lan', color: 1 }] }, states: { p1: state(), p2: state({ days: P.days }) } });
   await registerHlv(app, hub);
@@ -264,7 +264,7 @@ test('BR-24.2 · học viên mới xuất hiện trên máy HLV (sau khi đã đ
 });
 
 /* Hồ sơ HLV (Tài khoản → Hồ sơ HLV): chọn hồ sơ tự tập của HLV */
-/* BR-28.5 (PA-44): hồ sơ HLV cũ đang trống thì xoá khỏi máy khi đổi hồ sơ HLV, không tạo thẻ học viên */
+/* BR-28.5: hồ sơ HLV cũ đang trống thì xoá khỏi máy khi đổi hồ sơ HLV, không tạo thẻ học viên */
 test('Hồ sơ HLV · hồ sơ trống: chọn không cần xác nhận; thẻ của học viên được chọn bị thu hồi; hồ sơ HLV cũ trống bị xoá, không thành học viên', async ({ app, hub }) => {
   await app.seed({ profiles: { active: 'p1', list: [{ id: 'p1', name: 'Tôi', color: 0 }, { id: 'p2', name: 'Lan', color: 1 }] }, states: { p1: state(), p2: state() } });
   await registerHlv(app, hub);
@@ -308,7 +308,7 @@ test('Hồ sơ HLV · hồ sơ đang có dữ liệu: phải quét đúng mã QR
   expect(L.find(p => p.id !== 'sl:tu-tap').name).toBe('Tôi');
 });
 
-/* BR-24.24 (PA-42): máy HLV trống đăng nhập bằng QR HLV thì tự có học viên của HLV */
+/* BR-24.24: máy HLV trống đăng nhập bằng QR HLV thì tự có học viên của HLV */
 test('BR-24.24 · máy HLV trống đăng nhập bằng QR HLV: tự có hồ sơ học viên, giáo án và buổi tập từ máy chủ, không tạo thẻ trùng', async ({ app, hub, device }) => {
   const P = basicPlan(), d = P.days[0];
   const done = session(d, TODAY, [[d.exercises[0], [[40, 8]]]]);
@@ -341,7 +341,7 @@ test('BR-24.24 · máy HLV trống đăng nhập bằng QR HLV: tự có hồ s�
   expect(JSON.parse(planRec.d).plan.map(x => x.n)).toEqual(P.days.map(x => x.name));
 });
 
-// BR-24.25 · PA-43: máy chủ không còn công nhận máy học viên → báo lỗi hỗ trợ, nối lại không mất dữ liệu
+// BR-24.25: máy chủ không còn công nhận máy học viên → báo lỗi hỗ trợ, nối lại không mất dữ liệu
 test('BR-24.25 · máy chủ từ chối máy học viên (thẻ bị thu hồi/máy chủ làm mới) → thẻ đồng bộ báo lỗi và có nút nối lại, không nói “sẽ thử lại tự động”', async ({ app, hub, device }) => {
   const { hv, i } = await lanTrains(app, hub, device);
   const x = await hub.req('/s/tv/xoa', 'POST', { id: i }, hub.auth); expect(x.s).toBe(200);
@@ -368,7 +368,7 @@ test('BR-24.25 · nối lại bằng thẻ mới: báo lỗi mất, dữ liệu 
   expect((await hv.state()).sessions.map(s => s.id)).toEqual([done.id]);
 });
 
-/* BR-28 · PA-44: hồ sơ tập của HLV có một bản duy nhất trên máy chủ (sl:tu-tap), đọc bằng khoá HLV */
+/* BR-28: hồ sơ tập của HLV có một bản duy nhất trên máy chủ (sl:tu-tap), đọc bằng khoá HLV */
 const selfRecs = async (hub, prefix = '') => (await hub.req('/s/doi?hv=sl:tu-tap&since=0', 'GET', null, hub.auth)).j.recs.filter(r => r.k.startsWith(prefix));
 /* đổi tên hồ sơ đang xem bằng giao diện: chạm tên → Đổi tên */
 async function renameActive(app, name) {
@@ -466,7 +466,7 @@ test('BR-28.12 · máy HLV cũ: hồ sơ HLV (sync.self = p2) đổi id thành s
   void card;
 });
 
-/* BR-28.4 (PA-44): đổi hồ sơ HLV khi hồ sơ HLV cũ có dữ liệu → hồ sơ cũ thành học viên có thẻ, buổi tập của nó chuyển lên học viên mới;
+/* BR-28.4: đổi hồ sơ HLV khi hồ sơ HLV cũ có dữ liệu → hồ sơ cũ thành học viên có thẻ, buổi tập của nó chuyển lên học viên mới;
    học viên được chọn mất thẻ và dữ liệu trên máy chủ (BR-24.20); hồ sơ được chọn trở thành hồ sơ tập của HLV và đang mở */
 test('BR-28.4 · đổi hồ sơ HLV có dữ liệu: buổi tập của hồ sơ HLV cũ chuyển lên học viên mới, học viên được chọn bị gỡ khỏi máy chủ', async ({ app, hub }) => {
   const P = basicPlan(), d = P.days[0];
@@ -492,7 +492,7 @@ test('BR-28.4 · đổi hồ sơ HLV có dữ liệu: buổi tập của hồ s�
   expect(await selfRecs(hub, 'buoi:')).toEqual([]);                  // Lan chưa có buổi tập
 });
 
-/* BR-28.5 (PA-44): hồ sơ HLV cũ trống thì xoá khỏi máy khi đổi hồ sơ HLV */
+/* BR-28.5: hồ sơ HLV cũ trống thì xoá khỏi máy khi đổi hồ sơ HLV */
 test('BR-28.5 · đổi hồ sơ HLV khi hồ sơ HLV cũ trống: hồ sơ cũ bị xoá khỏi máy, không tạo thẻ học viên', async ({ app, hub }) => {
   await app.seed({ profiles: { active: 'p1', list: [{ id: 'p1', name: 'Tôi', color: 0 }, { id: 'p2', name: 'Lan', color: 1 }] }, states: { p1: state(), p2: state() } });
   await registerHlv(app, hub);
