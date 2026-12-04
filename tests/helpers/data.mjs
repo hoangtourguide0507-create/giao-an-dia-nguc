@@ -62,3 +62,6 @@ export function jpegWithExif(date /* 'YYYY:MM:DD HH:MM:SS' */, le = true) {
 export const b64u = buf => Buffer.from(buf).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 /* mã giáo án kiểu cũ SOTA1 (không nén) — app vẫn phải đọc được */
 export const sota1 = data => 'SOTA1.' + b64u(JSON.stringify(data));
+
+/* máy HLV đang xem hồ sơ tự tập `sl:tu-tap`: sửa giáo án và ghi buổi tập được (giao-an.vai.hlv-van-sua) */
+export const hlvSelf = (st, extra = {}) => ({ profiles: { active: 'sl:tu-tap', list: [{ id: 'sl:tu-tap', name: 'Tôi', color: 0 }] }, states: { 'sl:tu-tap': st }, ...extra });

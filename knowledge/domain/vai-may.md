@@ -17,11 +17,13 @@ sources:
 | | chưa có vai | HV | HLV |
 |---|---|---|---|
 | Số hồ sơ | 1 | 1 | ≤ 8 |
-| Sửa giáo án | có | không (`planLocked`), chỉ mức tạ | có, cho mọi hồ sơ |
+| Sửa giáo án | không (`planLocked`), chỉ mức tạ; chờ HLV gửi | không (`planLocked`), chỉ mức tạ | có, cho mọi hồ sơ |
 | Phòng HLV, Bảng HLV, thẻ QR | không | không | có |
 | Ghi buổi tập | có | có | chỉ hồ sơ HLV (`histLocked` khi xem học viên) |
 | Sửa số đo/ảnh | có | có | chỉ hồ sơ HLV (`bodyLocked`) |
 | Thư viện hình | tải/xoá | chỉ trạng thái | tải/xoá |
+
+`planLocked()` = `hubRole() !== 'hlv'`: chỉ máy HLV soạn giáo án ([0008](/decisions/0008-may-chua-vai-bam-giao-an-hlv.md)); máy chưa vai cũ có giáo án giữ ở chế độ chỉ đọc.
 
 Vai lấy từ [mã QR](/domain/ma-qr.md); chế độ HLV kiểu công tắc cũ đã bỏ ([PA-38](/product/lich-su-pa.md)).
 

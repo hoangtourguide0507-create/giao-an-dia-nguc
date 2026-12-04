@@ -1,6 +1,10 @@
 // Chuyển đổi dữ liệu bản cũ, sao chép thủ công, phím Esc, các trường hợp rìa.
 import { test, expect, sheetImage } from '../helpers/fixtures.mjs';
-import { state, basicPlan, ex, day, session, addDays, TODAY, PHOTO } from '../helpers/data.mjs';
+import { hlvSelf, state as baseState, basicPlan, ex, day, session, addDays, TODAY, PHOTO } from '../helpers/data.mjs';
+
+/* chỉ máy HLV sửa giáo án (giao-an.vai.hlv-van-sua): các test soạn giáo án chạy trên máy HLV */
+const state = (o = {}) => baseState({ ...o, settings: { ...(o.settings || {}), sync: { s: 'https://gadn-push.test', hk: 'hk-test' } } });
+
 
 test('mở dữ liệu bản cũ: tự chuyển đổi skin, cách báo, nghỉ cũ, số set, khởi động, vùng cơ, tên hồ sơ', async ({ app, page }) => {
   const old = { name: 'Squat', muscle: 'Khác', type: 'lower', sets: 5, step: 2.5, rest: 150, photos: [] };
@@ -56,7 +60,7 @@ test('mở lại buổi đã lưu: thêm set còn thiếu, drop set tính tiếp
 
 test('sửa giáo án khi đang tập: bài mới thêm vào ngày đang tập xuất hiện trong buổi, đổi thứ tự theo giáo án', async ({ app, page }) => {
   const P = basicPlan();
-  await app.seed({ state: state({ days: P.days }) });
+  await app.seed(hlvSelf(state({ days: P.days })));
   await app.view().locator(`[data-act="pick-day"][data-id="${P.chest.id}"]`).click();
   await app.view().locator('.hero [data-act="start-day"]').click();
   await app.tab('plan');
@@ -85,7 +89,7 @@ test('sửa giáo án khi đang tập: bài mới thêm vào ngày đang tập x
 test('khoá màn hình sáng khi tập, quay lại app thì giữ', async ({ app, page }) => {
   await page.addInitScript(() => { window.__wl = 0; Object.defineProperty(navigator, 'wakeLock', { value: { request: async () => { window.__wl++; const t = new EventTarget(); t.release = async () => t.dispatchEvent(new Event('release')); return t; } } }); });
   const P = basicPlan();
-  await app.seed({ state: state({ days: P.days }) });
+  await app.seed(hlvSelf(state({ days: P.days })));
   await app.view().locator('.hero [data-act="start-day"]').click();
   await expect.poll(() => page.evaluate(() => window.__wl)).toBeGreaterThan(0);
   await app.click('cancel-session'); await app.click('confirm-ok');

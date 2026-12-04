@@ -1,9 +1,15 @@
 // BR-01 Khởi đầu: màn chào mừng, giáo án mẫu, tạo ngày tập đầu tiên.
 import { test, expect } from '../helpers/fixtures.mjs';
+import { state } from '../helpers/data.mjs';
 
-test('lần đầu mở app: màn chào mừng, 5 tab, không lỗi', async ({ app, page }) => {
+/* chỉ máy HLV tự tạo giáo án (khoi-dau.chao-mung.hlv) */
+const hlvSeed = app => app.seed({ state: state({ settings: { sync: { s: 'https://gadn-push.test', hk: 'hk-test' } } }) });
+
+test('khoi-dau.chao-mung.lan-dau · máy chưa vai: chỉ có quét QR, không có nút tạo giáo án; 5 tab, không lỗi', async ({ app, page }) => {
   await app.goto();
-  await expect(app.view()).toContainText('Cuốn sổ tạ trong túi bạn');
+  await expect(app.view()).toContainText('Chờ HLV gửi giáo án');
+  await expect(app.act('qr-scan')).toBeVisible();
+  for (const a of ['onb-new', 'onb-sample', 'home-plan']) await expect(app.act(a)).toHaveCount(0);
   await expect(page.locator('#nav-bar button')).toHaveCount(5);
   /* hồ sơ mặc định tên “Tôi” nên lời chào thành “Chào Tôi” (xem docs: điểm chưa ổn) */
   await expect(page.locator('#hello')).toContainText('Chào Tôi');
@@ -11,8 +17,9 @@ test('lần đầu mở app: màn chào mừng, 5 tab, không lỗi', async ({ a
   expect(await app.profiles()).toMatchObject({ active: 'p1', list: [{ id: 'p1', name: 'Tôi' }] });
 });
 
-test('dùng giáo án mẫu 4 ngày: tạo đủ ngày và bài, chuyển sang tab Giáo án', async ({ app }) => {
-  await app.goto();
+test('khoi-dau.chao-mung.hlv · máy HLV dùng giáo án mẫu 4 ngày: tạo đủ ngày và bài, chuyển sang tab Giáo án', async ({ app }) => {
+  await hlvSeed(app);
+  await expect(app.act('onb-new')).toBeVisible();
   await app.click('onb-sample');
   await expect(app.toast()).toContainText('Đã tạo giáo án mẫu');
   const st = await app.state();
@@ -28,8 +35,8 @@ test('dùng giáo án mẫu 4 ngày: tạo đủ ngày và bài, chuyển sang t
   expect((await app.idb('kv', 'state')).days).toHaveLength(4);
 });
 
-test('tạo ngày tập đầu tiên từ màn chào mừng', async ({ app }) => {
-  await app.goto();
+test('khoi-dau.chao-mung.hlv · máy HLV tạo ngày tập đầu tiên từ màn chào mừng', async ({ app }) => {
+  await hlvSeed(app);
   await app.click('onb-new');
   await expect(app.sheet()).toContainText('Ngày tập mới');
   await app.sheet().locator('[data-act="qpick"][data-v="Push"]').click();

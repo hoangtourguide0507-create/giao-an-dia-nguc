@@ -1,6 +1,10 @@
 // Các tình huống phụ của từng nhóm tính năng: dữ liệu cũ, ảnh khi đồng bộ, quét các loại mã khác, báo cáo giảm so với tháng trước.
 import { test, expect, fakeCamera } from '../helpers/fixtures.mjs';
-import { state, basicPlan, ex, day, session, addDays, TODAY, MONDAY, PHOTO, b64u } from '../helpers/data.mjs';
+import { hlvSelf, state as baseState, basicPlan, ex, day, session, addDays, TODAY, MONDAY, PHOTO, b64u } from '../helpers/data.mjs';
+
+/* chỉ máy HLV sửa giáo án (giao-an.vai.hlv-van-sua): các test soạn giáo án chạy trên máy HLV */
+const state = (o = {}) => baseState({ ...o, settings: { ...(o.settings || {}), sync: { s: 'https://gadn-push.test', hk: 'hk-test' } } });
+
 
 const clip = page => page.evaluate(() => navigator.clipboard.readText());
 const setClip = (page, t) => page.evaluate(t => navigator.clipboard.writeText(t), t);
@@ -69,19 +73,19 @@ test('tuần ưu tiên: tạ đơn và bài thay thế dùng kế hoạch; bài 
   expect(plan.kg[P.row.id]).toBeUndefined();
 });
 
-test('chip gợi ý trong buổi: tuần giảm tải, đang đau; thẻ bài chưa tới: tự trọng / chưa có mức tạ', async ({ app }) => {
+test('chip gợi ý trong buổi: tuần giảm tải, đang đau; thẻ bài chưa tới: không tạ / chưa có mức tạ', async ({ app }) => {
   const P = basicPlan();
   const dips = ex('Xà kép (Dips)', { currentKg: 0 }), cable = ex('Ép cáp (Cable fly)', { type: 'iso', currentKg: null });
   P.chest.exercises.push(dips, cable);
   const hist = session(P.chest, addDays(TODAY, -8), [[P.bench, [[40, 10], [40, 10], [40, 10]]], [P.push, [[20, 10], [20, 10], [20, 10]]]]);
   /* -45 ngày: đang ở tuần deload (tuần 7). Quá 1 tuần deload thì app tự sang chu kỳ mới (VD-03) */
-  await app.seed({ state: state({ days: P.days, sessions: [hist], settings: { cycleStart: addDays(TODAY, -45) },
-    pains: [{ id: 'p', area: 'Khuỷu tay', level: 1, since: addDays(TODAY, -1), resolvedAt: null }] }) });
+  await app.seed(hlvSelf(state({ days: P.days, sessions: [hist], settings: { cycleStart: addDays(TODAY, -45) },
+    pains: [{ id: 'p', area: 'Khuỷu tay', level: 1, since: addDays(TODAY, -1), resolvedAt: null }] })));
   await app.view().locator(`[data-act="pick-day"][data-id="${P.chest.id}"]`).click();
   await app.view().locator('.hero [data-act="start-day"]').click();
   expect((await app.state()).active.deload).toBe(true);
   await expect(app.view().locator('article.ex.focus .sugchip')).toHaveText('↓ Gợi ý 35kg · tuần giảm tải');
-  await expect(app.view().locator('article.ex', { hasText: 'Xà kép' })).toContainText('3×10 · tự trọng');
+  await expect(app.view().locator('article.ex', { hasText: 'Xà kép' })).toContainText('3×10 · không tạ');
   await expect(app.view().locator('article.ex', { hasText: 'Ép cáp' })).toContainText('chưa có mức tạ');
   await app.page.locator('#exnav [data-i="2"]').click();
   /* VD-16: deload + đau nhẹ lấy mức giảm thấp hơn (80% của 20 kg = 16 → 15 kg), không nhân dồn (trước đây 12,5 kg) */

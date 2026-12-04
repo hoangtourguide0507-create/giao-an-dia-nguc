@@ -1,6 +1,9 @@
 // BR-02 Giáo án: ngày tập, bài tập, bài thay thế, xoay vòng, kho bài, nhóm cơ, tạ đơn.
 import { test, expect } from '../helpers/fixtures.mjs';
-import { state, basicPlan, ex, day, session, addDays, TODAY, PHOTO } from '../helpers/data.mjs';
+import { state as baseState, basicPlan, ex, day, session, addDays, TODAY, PHOTO } from '../helpers/data.mjs';
+
+/* chỉ máy HLV sửa giáo án (giao-an.vai.hlv-van-sua): mọi test soạn giáo án chạy trên máy HLV */
+const state = (o = {}) => baseState({ ...o, settings: { ...(o.settings || {}), sync: { s: 'https://gadn-push.test', hk: 'hk-test' } } });
 
 test.describe('ngày tập', () => {
   test('thêm, đổi tên, sắp xếp, xoá ngày tập', async ({ app }) => {
@@ -49,7 +52,7 @@ test.describe('ngày tập', () => {
   });
 
   test('giáo án trống: gợi ý tạo ngày hoặc dùng mẫu', async ({ app }) => {
-    await app.goto();
+    await app.seed({ state: state() });
     await app.tab('plan');
     await expect(app.view()).toContainText('Chưa có ngày tập nào');
     await app.view().locator('[data-act="onb-sample"]').click();
