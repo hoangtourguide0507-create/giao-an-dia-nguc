@@ -1,3 +1,5 @@
+> **ĐÃ LƯU TRỮ — CHỈ ĐỌC (04/12/2026).** Xem [README](README.md) của thư mục; thay đổi mới là OpenSpec change.
+
 # Epic YYYY-MM-DD — <tên ngắn của việc trong ngày>
 
 > Mỗi ngày 1 epic. Việc thứ hai trong ngày → thêm "Hạng mục 2" bên dưới, không tạo file mới.

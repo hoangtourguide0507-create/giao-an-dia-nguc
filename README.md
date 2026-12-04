@@ -4,7 +4,7 @@
 
 - Thư mục gốc: app (GitHub Pages dựng từ `main`). Toàn bộ app nằm trong `index.html`, `sw.js` là service worker.
 - Dữ liệu tập luyện lưu trên điện thoại của người dùng, không lưu trong repo này.
-- Tài liệu: [`docs/`](docs/README.md) — quy trình làm việc, yêu cầu nghiệp vụ ([BR](docs/BR.md)), kiến trúc giải pháp ([SA](docs/SA.md)), epic theo ngày, [điểm chưa ổn & chiến lược](docs/VAN-DE-VA-CHIEN-LUOC.md).
+- Tài liệu: [`docs/README.md`](docs/README.md) — quy trình làm việc (OpenSpec change), hành vi hiện tại ở [`openspec/specs/`](openspec/specs/), kho tri thức [`knowledge/`](knowledge/index.md) (kiến trúc, dữ liệu, quyết định, tồn đọng). `docs/BR.md`, `docs/SA.md`, `docs/epics/` đã lưu trữ.
 
 ## Chạy test
 

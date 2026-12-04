@@ -1,3 +1,5 @@
+> **ĐÃ LƯU TRỮ — CHỈ ĐỌC (04/12/2026).** Hành vi hiện tại nay ở [`openspec/specs/`](../openspec/specs/) (mỗi requirement ghi mã BR gốc); thay đổi mới là OpenSpec change trong `openspec/changes/`. BR đã bỏ: [`knowledge/product/ton-dong.md`](../knowledge/product/ton-dong.md). Không sửa file này.
+
 # BR tổng — Yêu cầu nghiệp vụ của Giáo Án Địa Ngục
 
 > Phản ánh hành vi của app trên nhánh `main` sau **PA-22** (bản `gadn-v51`) cộng các thay đổi của **PA-15** (tài liệu, test, dọn mã chết — không đổi hành vi). Cập nhật 22/10/2026 theo các PA đã duyệt từ PA-14 đến PA-22: bỏ báo cáo tháng (PA-14), đồng bộ Google Drive (PA-15/18), thông báo của app + máy chủ Cloudflare (PA-16), chỉ đồng bộ qua Drive và bỏ Phím tắt iPhone (PA-19), tài khoản đăng nhập (PA-21), thiết kế lại giao diện và điều hướng (PA-22).

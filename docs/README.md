@@ -1,97 +1,69 @@
 # Tài liệu & quy trình làm việc — Giáo Án Địa Ngục
 
-Áp dụng **từ 21/10/2026** cho mọi thay đổi trong repo. Quy trình duyệt nhánh (cây phương án `pa-<số>-<tên>`, "Duyệt PA-x", mốc `vN` trong [ADR 0001](adr/0001-bo-nhanh-moc.md)) trong [`CLAUDE.md`](../CLAUDE.md) vẫn giữ nguyên; tài liệu này bổ sung phần **yêu cầu → thiết kế → kiểm thử** cho từng thay đổi.
+Áp dụng **từ 04/12/2026** (change `setup-openspec-okf`). Quy trình cũ (epic theo ngày, `BR.md` /
+`SA.md` phản ánh `main`, nhánh `pa-*` đẩy lên GitHub, xem thử raw.githack) đã thay thế; các file
+cũ giữ lại để tra, **chỉ đọc**. Quy tắc nhánh, gộp, kiểm thử: [`CLAUDE.md`](../CLAUDE.md).
 
 ## 1. Bản đồ tài liệu
 
-| Tài liệu | Nội dung | Ai cập nhật, khi nào |
+| Nơi | Nội dung | Ai cập nhật, khi nào |
 |---|---|---|
-| [`BR.md`](BR.md) | **BR tổng**: toàn bộ yêu cầu nghiệp vụ của app *đang chạy trên `main`*, mỗi yêu cầu có mã `BR-xx.y` và tiêu chí chấp nhận | Mỗi PA làm thay đổi hành vi phải sửa BR.md **trong chính PA đó** |
-| [`SA.md`](SA.md) | **SA tổng**: kiến trúc, mô hình dữ liệu, thuật toán, định dạng mã/file, đồng bộ, offline, kiểm thử | Mỗi PA làm thay đổi kỹ thuật phải sửa SA.md **trong chính PA đó** |
-| [`epics/YYYY-MM-DD.md`](epics/) | **Epic theo ngày**: BR + SA của các thay đổi làm trong ngày đó, kế hoạch test, trạng thái duyệt | Tạo khi bắt đầu việc của ngày, cập nhật suốt ngày |
-| [`epics/_mau-epic.md`](epics/_mau-epic.md) | Mẫu epic | Khi cần đổi mẫu |
-| [`VAN-DE-VA-CHIEN-LUOC.md`](VAN-DE-VA-CHIEN-LUOC.md) | Danh sách điểm chưa ổn (mã `VD-xx`) và chiến lược phát triển tiếp | Khi phát hiện / xử lý xong một vấn đề |
+| [`openspec/specs/`](../openspec/specs/) | **Hành vi hiện tại** của app trên `main`: 23 capability, requirement (ghi mã `BR-xx.y` gốc) + scenario có mã `<capability>.<hành-vi>.<biến-thể>` | Chỉ thay qua archive một change (`openspec archive <id>`) |
+| [`openspec/changes/<id>/`](../openspec/changes/) | Một thay đổi đang làm: `proposal.md` (BR), `design.md` + `ui.md` (SA/EA), `tasks.md`, delta `specs/` | Trong suốt change; xong thì vào `archive/` |
+| [`openspec/config.yaml`](../openspec/config.yaml) | Bối cảnh và luật viết artifact cho dự án | SA |
+| [`knowledge/`](../knowledge/index.md) | Kho tri thức OKF: sản phẩm, kiến trúc hiện tại, tồn đọng (VD-xx), khái niệm, dữ liệu, quyết định, giao diện, playbook | SA, cập nhật tại chỗ; lịch sử ở `knowledge/log.md` |
+| [`adr/0001-bo-nhanh-moc.md`](adr/0001-bo-nhanh-moc.md) | Bảng mốc duyệt `vN` (SHA của `main`) | Mỗi lần duyệt + phát hành |
+| [`.claude/orchestra.md`](../.claude/orchestra.md) | Hồ sơ dự án: lệnh, ràng buộc, nơi ghi artifact, deploy | SA, chủ repo duyệt |
+| `BR.md`, `SA.md`, `epics/`, `VAN-DE-VA-CHIEN-LUOC.md` | **Lưu trữ** (tới PA-62 / v47) | Không sửa |
 
-> **Nguyên tắc vàng:** đọc `BR.md` + `SA.md` là biết app trên `main` đang làm gì và làm thế nào. Tài liệu nào lệch với app là lỗi, phải sửa như sửa code.
-
-## 2. Epic theo ngày
-
-1. **Mọi tính năng mới hoặc thay đổi tính năng cũ đều nằm trong một epic.** Không có thay đổi hành vi nào "ngoài epic".
-2. Epic lưu tại `docs/epics/YYYY-MM-DD.md` (ngày bắt đầu làm, giờ Việt Nam). Ví dụ: `docs/epics/2026-10-21.md`.
-3. **Mỗi ngày tối đa 1 epic.** Yêu cầu thứ hai, thứ ba trong cùng ngày được **thêm vào epic của ngày** thành mục mới (`Hạng mục 2`, `Hạng mục 3`…), không tạo file mới.
-4. Một epic chứa (theo [mẫu](epics/_mau-epic.md)):
-   - **Bối cảnh**: anh yêu cầu gì, nguyên văn hoặc tóm tắt.
-   - **BR của thay đổi**: mã BR mới / sửa / bỏ (`BR-xx.y`), tiêu chí chấp nhận đo được.
-   - **SA của thay đổi**: thiết kế, chỗ sửa trong code, dữ liệu, tương thích dữ liệu cũ, rủi ro.
-   - **Kế hoạch test**: test nào thêm/sửa, test nào phải đỏ trước khi code.
-   - **Trạng thái**: nhánh PA, đã xác nhận chưa, đã duyệt chưa, mốc `moc/v…`.
-5. Epic là **nhật ký**: khi đã duyệt thì không sửa nội dung cũ, chỉ ghi thêm (ví dụ "Duyệt lại v13 ngày …").
-
-## 3. Quy trình cho mỗi yêu cầu: BR → BA → anh xác nhận → test → code
+## 2. Quy trình cho mỗi yêu cầu
 
 ```
  Yêu cầu của anh
       │
- 1. BR   ── viết yêu cầu vào epic ngày: mục tiêu, phạm vi, tiêu chí chấp nhận (BR-xx.y)
-      │
- 2. BA   ── phân tích: ảnh hưởng tới BR/SA hiện có, dữ liệu cũ, đồng bộ, offline,
-      │      các phương án + đề xuất; viết phần SA của thay đổi trong epic
-      │
- 3. ✋ Anh xác nhận ── gửi tóm tắt epic (BR + SA + kế hoạch test). Chưa có "OK"/"Làm đi"
-      │                thì KHÔNG viết code.
-      │
- 4. Test ── viết/sửa test theo tiêu chí chấp nhận; chạy để thấy test mới ĐỎ (đúng lý do)
-      │
- 5. Code ── sửa app tới khi mọi test XANH; cập nhật BR.md + SA.md
-      │      (+ VAN-DE-VA-CHIEN-LUOC.md nếu xử lý xong vấn đề nào)
-      │
- 6. Nhánh pa-<số>-<tên> ── gửi link xem thử; chờ "Duyệt PA-x" rồi mới gộp vào main
+ 1. Proposal ── openspec/changes/pa-<số>-<tên>/proposal.md: vì sao, thay đổi gì, wireframe,
+      │          ảnh hưởng (capability, dữ liệu cũ, offline, vai), ngoài phạm vi, mã BR-51…
+      │  ✋ anh duyệt BR
+ 2. Design   ── design.md (+ ui.md), delta spec; số liệu chuyên môn qua kiem-chung-y-khoa
+      │  ✋ anh duyệt EA
+ 3. Tasks    ── tasks.md (scenario, file, lệnh test, điều kiện xong); validate --strict
+      │  ✋ anh duyệt plan → tài liệu change commit lên main
+ 4. Test → code ── mỗi task một nhánh cục bộ; test đỏ trước (tên chứa mã scenario), code tới xanh;
+      │             bash tests/chay.sh xanh; gộp --no-ff vào main (hook tự chạy chay.sh)
+ 5. Xem thử  ── trên máy: PORT=<cổng> node scripts/serve.mjs
+      │  ✋ "Duyệt PA-x"
+ 6. Phát hành ── push main → GitHub Pages; dòng mốc vN trong ADR 0001; openspec archive <id>
 ```
 
-- **BA** ở đây là bước *phân tích nghiệp vụ & giải pháp*: kết quả của bước này là phần **SA của thay đổi** trong epic.
-- Sửa lỗi nhỏ (typo, chữ hiển thị) vẫn đi đủ các bước nhưng có thể gộp 1–3 thành một tin nhắn ngắn để anh xác nhận.
-- Nếu trong lúc code phát hiện BR/SA đã xác nhận không làm được hoặc phải đổi: dừng, cập nhật epic, xin xác nhận lại.
+Chi tiết: [`knowledge/playbooks/quy-trinh-change.md`](../knowledge/playbooks/quy-trinh-change.md),
+[`knowledge/playbooks/phat-hanh.md`](../knowledge/playbooks/phat-hanh.md).
 
-## 4. Quy tắc kiểm thử
+- Mã change giữ số PA: `pa-63-…`, `pa-64-…` để "Duyệt PA-x" vẫn chỉ đúng một change.
+- Sửa lỗi nhỏ: change `fix-<tên>` chỉ cần `tasks.md` (thêm delta spec nếu thiếu scenario); vẫn chờ duyệt trước khi phát hành.
+- Phát hiện lúc code rằng spec đã duyệt không làm được: dừng, sửa change, xin duyệt lại.
 
-### Chạy test
+## 3. Quy tắc kiểm thử
 
 ```bash
-npm install
-npx playwright install chromium
-npm test
+bash tests/chay.sh                 # cổng bắt buộc, chỉ Node, vài giây
+npm run check                      # cú pháp index.html + sw.js
+npm run test:sw                    # service worker
+npx playwright test <tên-file>     # giao diện, theo file liên quan (cần npm install + npx playwright install chromium)
+openspec validate --specs --strict # main specs
+npm run check:okf                  # knowledge/
 ```
 
-- `npm run test:sw` — test service worker `sw.js` (Node test runner).
-- `npm run test:app` — test toàn bộ app trong Chromium (Playwright, Chromium với khung nhìn iPhone 13 — không cần iPhone/WebKit thật, giờ Việt Nam, ngày cố định **Thứ Tư 21/10/2026 09:00**).
-- `npm run check` — kiểm tra cú pháp script chính trong `index.html` và `sw.js` (thay cho `node --check` thủ công).
-- `npx playwright test <tên-file>` để chạy một nhóm khi đang viết test.
+Một test chỉ giữ lại khi: đi theo đường người dùng thật hoặc gọi hàm thuần với dữ liệu nghiệp vụ
+có nghĩa; có khẳng định về kết quả người dùng thấy hoặc dữ liệu được lưu; không bật nút đang khoá
+hay gọi hàm mà giao diện không cho tới; không viết chỉ để phủ dòng; lỗi đã biết viết `test.fixme`
+kèm mã `VD-xx` (danh sách ở [`knowledge/product/ton-dong.md`](../knowledge/product/ton-dong.md)).
+Playwright không viết/chạy trên cloud (xem [README](../README.md#quy-tắc-cho-ai-test-playwright)).
 
-**Bộ nhẹ (cổng bắt buộc):** `bash tests/chay.sh` chạy `npm run check`, `npm run test:sw`, `tests/test_push_server.mjs`, `tests/test_hub_sync.mjs`, `tests/test_hub_pa33b.mjs`, `tests/test_dedupe_plan.mjs` — chỉ Node, vài giây, phải xanh trước khi commit. Bộ Python/Playwright (`tests/test_pa*.py`) đã xoá từ 24/10/2026; `npm run test:app` chạy khi PA đụng giao diện (file liên quan) hoặc khi chủ repo yêu cầu.
+## 4. Danh sách kiểm tra khi xong một change (Definition of Done)
 
-### Chất lượng test
-
-Một test chỉ giữ lại khi:
-
-1. Đi theo **đường người dùng thật** (bấm nút, nhập ô, chọn file, kéo, quét) hoặc gọi **hàm tính toán thuần** qua `window.__sota` với dữ liệu nghiệp vụ có nghĩa.
-2. Có **khẳng định (expect) về kết quả người dùng thấy hoặc dữ liệu được lưu** — không có test chỉ "chạy cho qua".
-3. Không bật nút đang bị khoá, không gọi trực tiếp hàm xử lý mà giao diện không cho tới, chỉ để chạm dòng code.
-4. **Không viết test chỉ để phủ dòng code**. Code không có đường nào chạm tới là **mã chết → xoá** (git vẫn giữ lịch sử). Test trùng với test khác (cùng đường, cùng khẳng định) thì xoá một cái.
-5. **Lỗi đã biết** viết thành `test.fixme(...)` mô tả hành vi đúng, kèm mã `VD-xx` trong [`VAN-DE-VA-CHIEN-LUOC.md`](VAN-DE-VA-CHIEN-LUOC.md). Khi sửa lỗi thì bỏ `fixme` — test phải xanh.
-6. Test của một tính năng nằm trong file `tests/app/<nhóm>.spec.mjs` tương ứng mã BR ở dòng đầu file.
-
-## 5. Khi sửa app (nhắc lại từ CLAUDE.md, bổ sung)
-
-- App là một file `index.html` (toàn bộ JS trong một IIFE), `sw.js` là service worker.
-- Mỗi lần đổi `index.html` thì **tăng `CACHE` trong `sw.js`** để điện thoại nhận bản mới.
-- Trước khi commit: `bash tests/chay.sh` phải xanh; PA đụng giao diện thì chạy thêm `npx playwright test <file liên quan>`.
-- Giao diện, nội dung, tài liệu và tên test viết bằng **tiếng Việt**.
-- Dữ liệu người dùng phải **tương thích ngược**: mọi thay đổi định dạng dữ liệu cần bước chuyển đổi trong `loadState` / `migrateEx` và có test "mở dữ liệu bản cũ".
-
-## 6. Danh sách kiểm tra khi xong một PA (Definition of Done)
-
-- [ ] Epic ngày có đủ BR, SA, kế hoạch test; anh đã xác nhận trước khi code.
-- [ ] Test mới đã từng đỏ, giờ xanh; `bash tests/chay.sh` và test Playwright liên quan xanh.
-- [ ] `BR.md`, `SA.md` phản ánh đúng hành vi mới; `VAN-DE-VA-CHIEN-LUOC.md` cập nhật nếu có.
-- [ ] `CACHE` trong `sw.js` đã tăng (nếu đổi `index.html`).
-- [ ] Nhánh `pa-<số>-<tên>` đã đẩy, có link xem thử raw.githack; chờ "Duyệt PA-x".
+- [ ] Proposal, design, tasks đã qua cổng của anh trước khi code.
+- [ ] Test mới từng đỏ, giờ xanh; tên test chứa mã scenario; `bash tests/chay.sh` và Playwright liên quan xanh.
+- [ ] `openspec validate <id> --strict`, `openspec validate --specs --strict`, `npm run check:okf` xanh.
+- [ ] `CACHE` trong `sw.js` đã tăng (nếu đổi `index.html`); dữ liệu cũ có bước chuyển + test.
+- [ ] Đã gộp vào `main` bằng `--no-ff`, `.autobuild/status.json` ok; chờ "Duyệt PA-x" rồi mới đẩy `main`.
+- [ ] Sau phát hành: dòng mốc vN, `openspec archive <id>`, `knowledge/log.md`.
