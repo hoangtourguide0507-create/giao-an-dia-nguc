@@ -3,8 +3,10 @@ type: Decision
 title: 0001 Giữ kiến trúc một file, chuẩn hoá quy trình
 description: Giữ index.html một file, sw.js, push-server/ và lưu trữ IndexedDB như hiện có; chấp nhận lệch khỏi stack mặc định của orchestra.
 tags: [decision, stack, override]
-status: draft
+status: stable
 generated: { by: claude-opus-5-5, at: 2026-12-04T04:30:00Z }
+verified:
+  - { by: human:owner, at: 2026-12-04T06:00:00Z }
 ---
 
 # Context

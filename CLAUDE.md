@@ -16,10 +16,10 @@
 
 ## Nhánh, gộp, phát hành
 - `main` là bản chính thức; GitHub Pages dựng app từ `main` / `(root)` (Deploy from a branch, `CNAME` gym.fiddle.vn).
-- **Không commit trực tiếp vào `main`.** Mỗi task là một nhánh/worktree **chỉ ở máy** rẽ từ `main`, gộp bằng `git merge --no-ff`.
+- **Không commit trực tiếp vào `main`.** Hook `.git/hooks/pre-commit` chặn commit trên `main` (trừ lúc đang merge). Mỗi task là một nhánh/worktree **chỉ ở máy** rẽ từ `main`, gộp bằng `git merge --no-ff`.
 - **Chỉ `main` được đẩy lên GitHub** (hook `pre-push` chặn nhánh khác). Xem thử trên máy: `PORT=<cổng> node scripts/serve.mjs` trong worktree.
 - Hook `post-merge` tự chạy `bash tests/chay.sh` sau mỗi lần gộp (kết quả `.autobuild/status.json`). Đỏ thì **không đẩy `main`**; sửa nguyên nhân (không làm yếu test) bằng commit trên nhánh rồi gộp lại.
-- Nhánh task của một change gộp vào `main` **cục bộ** khi review/QA xong; `main` chỉ được **đẩy lên GitHub (phát hành)** khi chủ repo nhắn "Duyệt PA-x" (cổng deploy). Việc khác (tài liệu, sửa lỗi ngoài PA) gộp không cần lệnh duyệt nhưng vẫn qua `bash tests/chay.sh` và chỉ lên GitHub cùng lần đẩy `main` kế tiếp.
+- Nhánh task của một change gộp vào `main` **cục bộ** khi review/QA xong (không chờ duyệt); `main` chỉ được **đẩy lên GitHub (phát hành)** khi chủ repo nhắn "Duyệt PA-x" (cổng deploy). Change không được duyệt thì `git revert -m 1 <merge>` trước lần đẩy kế tiếp (`knowledge/decisions/0006-gop-cuc-bo-duyet-de-day.md`). Việc khác (tài liệu, sửa lỗi ngoài PA) gộp không cần lệnh duyệt nhưng vẫn qua `bash tests/chay.sh` và chỉ lên GitHub cùng lần đẩy `main` kế tiếp.
 - Mốc duyệt: mỗi lần duyệt và phát hành, thêm một dòng vào bảng trong [`docs/adr/0001-bo-nhanh-moc.md`](docs/adr/0001-bo-nhanh-moc.md) với SHA của `main`.
 - "Duyệt lại vX": tra SHA của `vX` trong bảng ADR, đưa cây file của `main` về đúng cây file của SHA đó bằng một commit mới (không `push --force`, không xoá lịch sử), tăng `CACHE` trong `sw.js`, rồi thêm dòng mốc mới.
 - Playbook: `knowledge/playbooks/quy-trinh-change.md`, `knowledge/playbooks/phat-hanh.md`.
@@ -44,5 +44,5 @@
 - `kiem-chung-y-khoa`: đối chiếu số liệu tập luyện / dinh dưỡng / chấn thương với nguồn chuyên môn trước khi đưa vào app.
 - `may-chu`: máy chủ đồng bộ và thông báo trên Cloudflare Worker (`push-server/`).
 - `ux-ui`: phân tích ảnh/clip mẫu giao diện, màu sắc, hiệu ứng.
-- `kiem-thu`: kiểm tra độc lập một nhánh trước khi duyệt, tái hiện lỗi chủ repo báo.
-- `trien-khai-pa`, `duyet-pa`: viết theo quy trình cũ (đẩy nhánh `pa-*`, link raw.githack) — chồng vai với orchestra (TL/dev, devops); chờ chủ repo quyết sửa hay bỏ. Không dùng bước đẩy nhánh của chúng.
+- `kiem-thu`: kiểm tra độc lập một nhánh task / change trước khi duyệt, tái hiện lỗi chủ repo báo.
+- Làm change và phát hành do các vai orchestra đảm nhiệm (TL/dev, devops); agent `trien-khai-pa`, `duyet-pa` đã xoá (04/12/2026).

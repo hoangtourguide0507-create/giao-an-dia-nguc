@@ -3,8 +3,10 @@ type: Decision
 title: 0003 Chuyển tài liệu sang OpenSpec + OKF, giữ file cũ để tra
 description: BR.md thành openspec/specs theo capability, SA.md thành bundle knowledge/, mỗi thay đổi là một OpenSpec change; docs cũ lưu trữ chỉ đọc.
 tags: [decision, docs, openspec, okf, workflow]
-status: draft
+status: stable
 generated: { by: claude-opus-5-5, at: 2026-12-04T04:30:00Z }
+verified:
+  - { by: human:owner, at: 2026-12-04T06:00:00Z }
 ---
 
 # Context
@@ -26,7 +28,7 @@ Quy trình cũ (từ 21/10/2026): BR → BA → chủ repo xác nhận → test 
    thì archive vào `openspec/changes/archive/`, delta gộp vào main specs.
 4. Đặt tên change: `pa-<số>-<động-từ>-<tên>` (ví dụ `pa-63-add-ghi-chu-buoi`), số PA tiếp từ 63,
    để "Duyệt PA-63" vẫn chỉ đúng một change. Change nền tảng không phải PA (như
-   `setup-openspec-okf`) không mang số. Mã BR mới tiếp từ BR-51.
+   `setup-openspec-okf`) không mang số. Mã BR mới tiếp từ BR-51 (chủ repo đồng ý, [Quyết định 0006](/decisions/0006-gop-cuc-bo-duyet-de-day.md)).
 5. `docs/BR.md`, `docs/SA.md`, `docs/epics/`, `docs/VAN-DE-VA-CHIEN-LUOC.md` giữ nguyên, có
    banner "đã lưu trữ, chỉ đọc" trỏ sang nơi mới. Không sửa nội dung cũ.
 6. ADR `docs/adr/0001-bo-nhanh-moc.md` vẫn dùng — [Quyết định 0005](/decisions/0005-moc-duyet-giu-adr-0001.md).

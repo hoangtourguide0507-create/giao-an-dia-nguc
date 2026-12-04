@@ -29,9 +29,10 @@ cũ giữ lại để tra, **chỉ đọc**. Quy tắc nhánh, gộp, kiểm th�
  3. Tasks    ── tasks.md (scenario, file, lệnh test, điều kiện xong); validate --strict
       │  ✋ anh duyệt plan → tài liệu change commit lên main
  4. Test → code ── mỗi task một nhánh cục bộ; test đỏ trước (tên chứa mã scenario), code tới xanh;
-      │             bash tests/chay.sh xanh; gộp --no-ff vào main (hook tự chạy chay.sh)
+      │             bash tests/chay.sh xanh; gộp --no-ff vào main CỤC BỘ, không chờ duyệt
+      │             (hook tự chạy chay.sh; chưa đẩy GitHub)
  5. Xem thử  ── trên máy: PORT=<cổng> node scripts/serve.mjs
-      │  ✋ "Duyệt PA-x"
+      │  ✋ "Duyệt PA-x" (chỉ chặn việc đẩy main lên GitHub)
  6. Phát hành ── push main → GitHub Pages; dòng mốc vN trong ADR 0001; openspec archive <id>
 ```
 
@@ -65,5 +66,5 @@ Playwright không viết/chạy trên cloud (xem [README](../README.md#quy-tắc
 - [ ] Test mới từng đỏ, giờ xanh; tên test chứa mã scenario; `bash tests/chay.sh` và Playwright liên quan xanh.
 - [ ] `openspec validate <id> --strict`, `openspec validate --specs --strict`, `npm run check:okf` xanh.
 - [ ] `CACHE` trong `sw.js` đã tăng (nếu đổi `index.html`); dữ liệu cũ có bước chuyển + test.
-- [ ] Đã gộp vào `main` bằng `--no-ff`, `.autobuild/status.json` ok; chờ "Duyệt PA-x" rồi mới đẩy `main`.
+- [ ] Đã gộp vào `main` cục bộ bằng `--no-ff`, `.autobuild/status.json` ok; chờ "Duyệt PA-x" rồi mới đẩy `main` (không duyệt thì `git revert -m 1 <merge>` trước lần đẩy sau — quyết định 0006).
 - [ ] Sau phát hành: dòng mốc vN, `openspec archive <id>`, `knowledge/log.md`.

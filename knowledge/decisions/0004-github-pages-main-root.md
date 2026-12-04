@@ -3,8 +3,10 @@ type: Decision
 title: 0004 GitHub Pages dựng từ main /(root)
 description: Pages tiếp tục phục vụ thẳng thư mục gốc của main (không build vào docs/); docs/ là tài liệu; thêm .nojekyll và robots.txt.
 tags: [decision, deploy, github-pages]
-status: draft
+status: stable
 generated: { by: claude-opus-5-5, at: 2026-12-04T04:30:00Z }
+verified:
+  - { by: human:owner, at: 2026-12-04T06:00:00Z }
 ---
 
 # Context

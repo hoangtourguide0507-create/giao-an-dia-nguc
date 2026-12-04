@@ -19,6 +19,7 @@ Bundle OKF v0.2. Hành vi kiểm thử được ở `/openspec/specs/`; tài li�
 * [0003 Chuyển tài liệu sang OpenSpec + OKF, giữ file cũ để tra](decisions/0003-chuyen-tai-lieu-sang-openspec-okf.md) - BR.md thành openspec/specs theo capability, SA.md thành bundle knowledge/, mỗi thay đổi là một OpenSpec change; docs cũ lưu trữ chỉ đọc.
 * [0004 GitHub Pages dựng từ main /(root)](decisions/0004-github-pages-main-root.md) - Pages tiếp tục phục vụ thẳng thư mục gốc của main (không build vào docs/); docs/ là tài liệu; thêm .nojekyll và robots.txt.
 * [0005 Giữ bảng mốc duyệt vN trong ADR 0001](decisions/0005-moc-duyet-giu-adr-0001.md) - Mỗi lần chủ repo duyệt và main được phát hành, thêm một dòng vN | SHA | ngày | nội dung vào docs/adr/0001-bo-nhanh-moc.md; "Duyệt lại vX" giữ như cũ.
+* [0006 Gộp vào main cục bộ trước, "Duyệt PA-x" chỉ chặn việc đẩy main; đặt tên change](decisions/0006-gop-cuc-bo-duyet-de-day.md) - Task gộp vào main trên máy khi review/QA xong; lệnh "Duyệt PA-x" là cổng đẩy main lên GitHub; change id pa-<số>-<động-từ>-<tên> từ PA-63, mã BR mới từ BR-51.
 
 # Domain
 
@@ -56,6 +57,6 @@ Bundle OKF v0.2. Hành vi kiểm thử được ở `/openspec/specs/`; tài li�
 # Playbooks
 
 * [Thêm bước chuyển đổi dữ liệu cũ](playbooks/chuyen-doi-du-lieu.md) - Cách đổi định dạng dữ liệu mà máy người dùng (và máy chưa cập nhật) không mất dữ liệu.
-* [Phát hành lên GitHub Pages](playbooks/phat-hanh.md) - Gộp change đã duyệt vào main, để hook kiểm, đẩy main, chờ Pages dựng, ghi mốc vN.
+* [Phát hành lên GitHub Pages](playbooks/phat-hanh.md) - Sau lệnh "Duyệt PA-x" - kiểm main cục bộ đã gộp, đẩy main, chờ Pages dựng, ghi mốc vN.
 * [Quy trình một thay đổi (OpenSpec change)](playbooks/quy-trinh-change.md) - Từ yêu cầu của chủ repo tới main - proposal, design, tasks, cổng duyệt, nhánh việc cục bộ, gộp, phát hành.
 * [Sửa và triển khai máy chủ push-server](playbooks/trien-khai-may-chu.md) - Kiểm và triển khai Cloudflare Worker push-server/ trước khi phát hành app cần nó.
