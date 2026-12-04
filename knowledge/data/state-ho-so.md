@@ -32,7 +32,9 @@ sources:
 **Exercise** `{ id, name, muscle, zone, type: 'lower'|'upper'|'iso', sets, repTarget, repMin, repMax,
 dropSet, step, rest (0 = tự động), restV: 2, setup, photos[], currentKg, targetKg, kgSetAt, warmup,
 each, gid, cues, vid, vlink, slot, mainSince, alts: Exercise[], srcId?, alias?, angle?, hold?,
-hlvNote? (≤ 300), bw? }`.
+hlvNote? (≤ 300), bw?, sec? (≤ 3 nhóm cơ phụ), method? ('may'|'ta-tay'|'khac'), mname? }`.
+
+Trường tuỳ chọn trên hồ sơ (không tăng `v`): `machines` (máy tập của học viên), `machinePick` (máy chọn cho từng bài), `machinePickU`; `planAsk` (HLV: thời điểm học viên nhắc xin giáo án); `settings.ruleSeen` (HLV: chữ ký gợi ý giáo án đã báo, ≤ 20), `settings.askAt` / `askPending` (HV: lời nhắc xin giáo án); `sync.planHold` (HLV: bản gửi đang giữ).
 
 **Session** `{ id, dayId, dayName, date, startedAt, finishedAt, paused, deload, est, focus,
 reopened, kcalW?, entries: Entry[] }`; **Entry** `{ exId, name, muscle, note, each, sets: [{ kg,

@@ -2,6 +2,10 @@
 
 ## 2026-12-04
 
+- add-phuong-phap-tap-va-bang-khoi-luong: bài có phương pháp tập (máy / tạ tay / khác); học viên thêm máy với bảng khối lượng cố định hoặc tự do và chọn cho bài; gợi ý tăng, khởi động, +/− trong buổi bám bảng; nấc tạ đơn bài mới 2,5 kg; đồng bộ `may@hv`, `may-chon@hv`. Triển khai Worker trước khi đẩy `main`. Quyết định 0010.
+- add-quy-tac-giao-an-theo-nhom-co: gợi ý giáo án theo ngày (< 3, > 8 bài, ≥ 4 bài cùng nhóm cơ chính; nhắc mềm), bài thay thế cùng nhóm cơ chính, nhắc HLV một lần khi giáo án sai luật. Ngưỡng theo đối chiếu y khoa (bỏ "5–6 bài" và "không 2 bài cùng nhóm"). Quyết định 0009.
+- add-nhom-co-chinh-phu-cho-bai: bài có nhóm cơ phụ `sec` (suy ra từ vùng cơ khi thiếu), HLV sửa bằng chip trong form bài.
+
 - add-hv-nhac-hlv-gui-giao-an: máy HV chưa có giáo án có nút Nhắc HLV gửi giáo án (khoá 12 giờ, gửi lại khi có mạng); loại bản ghi mới `xin@hv`, máy chủ báo HLV, Phòng HLV có mục "đang chờ giáo án". Triển khai Worker trước khi đẩy `main`.
 
 - change-may-chua-vai-bam-giao-an-hlv: máy chưa vai bị khoá giáo án như máy HV (`planLocked` = `hubRole() !== 'hlv'`), chỉ bám giáo án HLV gửi; màn chờ/chào mừng chỉ còn quét QR; thêm quyết định 0008, sửa `vai-may.md`.

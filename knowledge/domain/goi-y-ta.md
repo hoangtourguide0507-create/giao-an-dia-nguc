@@ -20,4 +20,8 @@ Chuỗi tính: `suggest(ex)` = áp kế hoạch tuần đã duyệt ( thêm "kg/
 - `label` trong kết quả giữ chữ in hoa cũ (TĂNG TẠ, GIỮ…) cho tương thích; giao diện dùng nhãn ngắn `sgShort`.
 - Lộ trình `roadmap`: mô phỏng ≤ 156 tuần, deload mỗi 6 tuần.
 
+## Bảng khối lượng của máy
+
+Học viên thêm máy tập (`state.machines`: `{ id, name, kind: 'may'|'ta-tay', mode: 'bang'|'tu-do', rungs?, u }`) và chọn máy cho bài (`state.machinePick[exId]`, `machinePickU`). Bảng cố định (`rungsOf`) thì `incFor`, `suggest*`, `warmSets`, set drop và nút +/− trong buổi chỉ đi trên các mức của bảng (`snapRung`, `nextRung`, `prevRung`; hoà thì mức thấp); số học viên gõ tay giữ nguyên. Bảng tự do hoặc chưa chọn máy: nấc nhỏ `ex.step` như cũ. Tạ tay chưa chọn máy dùng `DB_RUNGS` 2,5 … 50 kg; nấc tạ đơn bài mới 2,5 kg. Nấc 2,5/4,5/5 kg là thực hành, chưa có nguồn khảo sát, nên bảng luôn sửa được ([0010](/decisions/0010-bang-khoi-luong-may-tap.md)).
+
 Hành vi kiểm thử được: `openspec/specs/goi-y-ta/spec.md`.
