@@ -15,7 +15,7 @@
  *   POST /remind  { sub, rules, tzOff }  nhắc lặp hằng tuần: rules = [{ dow:0-6, hm:'17:30', title, body, tag }]
  *   POST /notify  { topic, title, body, tag, from }  gửi ngay tới mọi máy đăng ký chủ đề (trừ máy gửi)
  *   POST /test    { sub }                gửi thử ngay
- *   /s/*                                 đồng bộ HLV ⇄ học viên (src/sync.js, PA-33)
+ *   /s/*                                 đồng bộ HLV ⇄ học viên (src/sync.js)
  */
 
 import { handle, schema } from './sync.js';

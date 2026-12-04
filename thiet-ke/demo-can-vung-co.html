@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>PA-50 · Cân vùng cơ</title>
+<title>Demo cân vùng cơ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
 <style>
-/* Bản demo PA-50 — dùng token giao diện Hổ Phách của app (index.html, PA-22). Không lưu dữ liệu. */
+/* Bản demo cân vùng cơ (BR-39) — dùng token giao diện Hổ Phách của app (index.html). Không lưu dữ liệu. */
 :root{
   --bg:#161518; --surface:#211f23; --surface-2:#2a282d; --surface-3:#353238; --line:rgba(255,255,255,.075); --line-2:rgba(255,255,255,.13);
   --fg:#f4efe8; --fg-2:#bdb6ad; --muted:#8b847c;
@@ -306,7 +306,7 @@ function warnHtml(day) {
 }
 function render() {
   FIX = [];
-  let h = `<div class="top"><span class="logo">ĐN</span><div><b>Giáo Án Địa Ngục</b><small>Bản demo PA-50 · cân vùng cơ</small></div></div>
+  let h = `<div class="top"><span class="logo">ĐN</span><div><b>Giáo Án Địa Ngục</b><small>Bản demo · cân vùng cơ</small></div></div>
   <div class="demo-note"><b>Bản demo</b> với dữ liệu mẫu: không lưu, không đụng giáo án thật. Thử: chạm một bài để đổi góc và xem biến thể, bấm nút trong cảnh báo, chạm “Còn thiếu”.</div>
   <details class="try" ${S.tryOpen ? 'open' : ''}><summary data-act="try">Thử các phương án Q2–Q4 <span>chạm để mở</span></summary><div class="tryg">
     <div><div class="lab">Q2 · Khi vượt trần</div><div class="seg">${[['warn', 'Chỉ nhắc'], ['block', 'Chặn lưu']].map(([k, l]) => `<button data-act="opt" data-k="q2" data-v="${k}" aria-pressed="${S.q2 === k}">${l}</button>`).join('')}</div></div>

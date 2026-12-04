@@ -21,7 +21,7 @@ npx wrangler deploy
 ```
 Cuối cùng Terminal in ra địa chỉ `https://gadn-push.<tên>.workers.dev`.
 
-## Đặt khoá HLV (bắt buộc để đồng bộ hoạt động) · PA-33
+## Đặt khoá HLV (bắt buộc để đồng bộ hoạt động)
 Máy chủ không có lệnh "tạo HLV": chỉ ai có **QR HLV** mới là HLV. Máy chủ chỉ giữ **băm** của khoá trong QR,
 không giữ khoá gốc. Sau khi deploy, chạy trong thư mục `push-server/` (cần đăng nhập `npx wrangler login`):
 ```bash
