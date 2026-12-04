@@ -167,7 +167,7 @@ test('Tiến độ → từng bài: nhãn gợi ý (lên tạ, đang đau, tuầ
   await expect(app.sheet().locator(`[data-act="prog"][data-id="${P.push.id}"]`)).toContainText('Tuần deload');
 });
 
-/* ---- PA-49 · BR-38: so theo ngày, sức mạnh chỉ so bài chung ---- */
+/* ---- BR-38: so theo ngày, sức mạnh chỉ so bài chung ---- */
 const cp = (page, mode, off, today) => page.evaluate(([m, o, t]) => window.__sota.comparePeriod(m, o, t), [mode, off, today]);
 const sc = (page, cur, prev) => page.evaluate(([c, p]) => window.__sota.strengthCompare(c, p), [cur, prev]);
 const SS = list => list.map(([name, sets, extra]) => ({ entries: [{ exId: 'x-' + name, name, sets: sets.map(([kg, reps]) => ({ kg, reps })), drop: null, each: false, ...(extra || {}) }] }));

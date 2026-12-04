@@ -74,7 +74,7 @@ test('chip gợi ý trong buổi: tuần giảm tải, đang đau; thẻ bài ch
   const dips = ex('Xà kép (Dips)', { currentKg: 0 }), cable = ex('Ép cáp (Cable fly)', { type: 'iso', currentKg: null });
   P.chest.exercises.push(dips, cable);
   const hist = session(P.chest, addDays(TODAY, -8), [[P.bench, [[40, 10], [40, 10], [40, 10]]], [P.push, [[20, 10], [20, 10], [20, 10]]]]);
-  /* -45 ngày: đang ở tuần deload (tuần 7). Quá 1 tuần deload thì app tự sang chu kỳ mới (PA-28, VD-03) */
+  /* -45 ngày: đang ở tuần deload (tuần 7). Quá 1 tuần deload thì app tự sang chu kỳ mới (VD-03) */
   await app.seed({ state: state({ days: P.days, sessions: [hist], settings: { cycleStart: addDays(TODAY, -45) },
     pains: [{ id: 'p', area: 'Khuỷu tay', level: 1, since: addDays(TODAY, -1), resolvedAt: null }] }) });
   await app.view().locator(`[data-act="pick-day"][data-id="${P.chest.id}"]`).click();
@@ -84,7 +84,7 @@ test('chip gợi ý trong buổi: tuần giảm tải, đang đau; thẻ bài ch
   await expect(app.view().locator('article.ex', { hasText: 'Xà kép' })).toContainText('3×10 · tự trọng');
   await expect(app.view().locator('article.ex', { hasText: 'Ép cáp' })).toContainText('chưa có mức tạ');
   await app.page.locator('#exnav [data-i="2"]').click();
-  /* PA-29 (VD-16): deload + đau nhẹ lấy mức giảm thấp hơn (80% của 20 kg = 16 → 15 kg), không nhân dồn (trước đây 12,5 kg) */
+  /* VD-16: deload + đau nhẹ lấy mức giảm thấp hơn (80% của 20 kg = 16 → 15 kg), không nhân dồn (trước đây 12,5 kg) */
   await expect(app.view().locator('article.ex.focus .sugchip')).toHaveText('↓ Gợi ý 15kg · đang đau');
   /* bài chưa có mức tạ: khởi động nhờ nhập kg */
   await app.page.locator('#exnav [data-i="4"]').click();

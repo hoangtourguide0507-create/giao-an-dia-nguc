@@ -1,6 +1,6 @@
 // Giả lập Notification API, service worker + PushManager và máy chủ thông báo (Cloudflare Worker) cho test.
 export const PUSH_URL = 'https://push.test';
-/* địa chỉ máy chủ thông báo dựng sẵn trong app (PA-23) */
+/* địa chỉ máy chủ thông báo dựng sẵn trong app */
 export const DEFAULT_PUSH = 'https://gadn-push.sakutara.workers.dev';
 
 /* perm: 'default' | 'granted' | 'denied' | 'none' (không có Notification) · reg: có đăng ký service worker không */

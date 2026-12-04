@@ -1,4 +1,4 @@
-// BR-30 Giáo án HLV (PA-45 · A): khoá mức tạ, ghi chú HLV cho bài, trạng thái gửi giáo án lên máy chủ.
+// BR-30 Giáo án HLV: khoá mức tạ, ghi chú HLV cho bài, trạng thái gửi giáo án lên máy chủ.
 import crypto from 'node:crypto';
 import { test, expect, fakeCamera } from '../helpers/fixtures.mjs';
 import { calc } from '../helpers/calc.mjs';

@@ -1,4 +1,4 @@
-// BR-32 Chất lượng buổi tập (PA-45 · C): hoàn thành, đủ rep, cảm giác, nhãn Tốt/Ổn/Cần xem lại; HLV thấy, học viên không thấy.
+// BR-32 Chất lượng buổi tập: hoàn thành, đủ rep, cảm giác, nhãn Tốt/Ổn/Cần xem lại; HLV thấy, học viên không thấy.
 import { test, expect, fakeCamera } from '../helpers/fixtures.mjs';
 import { state, basicPlan, session, TODAY } from '../helpers/data.mjs';
 import { calc } from '../helpers/calc.mjs';

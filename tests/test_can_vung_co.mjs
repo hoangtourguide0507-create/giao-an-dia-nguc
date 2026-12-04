@@ -1,4 +1,4 @@
-// BR-39 Cân vùng cơ trong ngày tập, góc tập, vùng còn thiếu, biến thể (PA-50).
+// BR-39 Cân vùng cơ trong ngày tập, góc tập, vùng còn thiếu, biến thể.
 // Test hàm thuần, không cần trình duyệt: trích đoạn "Vùng cơ" từ index.html rồi chạy trong vm.
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';

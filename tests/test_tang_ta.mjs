@@ -1,4 +1,4 @@
-// BR-44 Mức tăng tạ theo chuẩn (NSCA 2-for-2: thân trên 1–2,5 kg, thân dưới 2,5–5 kg, 2–10%) và nhãn ngắn (PA-56). Hàm thuần.
+// BR-44 Mức tăng tạ theo chuẩn (NSCA 2-for-2: thân trên 1–2,5 kg, thân dưới 2,5–5 kg, 2–10%) và nhãn ngắn. Hàm thuần.
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 

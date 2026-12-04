@@ -1,4 +1,4 @@
-// BR-40 Vùng cơ bị bỏ quên theo cả giáo án tuần (PA-52). Hàm thuần, không cần trình duyệt.
+// BR-40 Vùng cơ bị bỏ quên theo cả giáo án tuần. Hàm thuần, không cần trình duyệt.
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 

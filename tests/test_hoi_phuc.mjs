@@ -1,4 +1,4 @@
-// BR-49 (PA-61) Độ hồi phục nhóm cơ: bài gập hông không giữ nhóm Lưng, gộp nhóm chân, đoán nhóm cơ theo tên. Hàm thuần.
+// BR-49 Độ hồi phục nhóm cơ: bài gập hông không giữ nhóm Lưng, gộp nhóm chân, đoán nhóm cơ theo tên. Hàm thuần.
 // Tình huống anh báo 02/12/2026 16:05: tập lưng 29/11, tập chân (có Deadlift) 01/12 → app báo Lưng còn ~2 ngày, "chân" còn 22 giờ.
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';

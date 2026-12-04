@@ -1,4 +1,4 @@
-// BR-41 Kcal vận động của buổi tập (PA-53): MET × cân nặng × thời gian. Hàm thuần, không cần trình duyệt.
+// BR-41 Kcal vận động của buổi tập: MET × cân nặng × thời gian. Hàm thuần, không cần trình duyệt.
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 

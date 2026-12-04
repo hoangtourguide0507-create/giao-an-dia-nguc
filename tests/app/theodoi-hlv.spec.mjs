@@ -1,4 +1,4 @@
-// BR-31 Học viên đã tập (PA-45 · B): HLV xem các buổi đã tập của học viên theo tuần, và kế hoạch cạnh thực tế trong chi tiết buổi.
+// BR-31 Học viên đã tập: HLV xem các buổi đã tập của học viên theo tuần, và kế hoạch cạnh thực tế trong chi tiết buổi.
 import { test, expect, fakeCamera } from '../helpers/fixtures.mjs';
 import { state, basicPlan, session, addDays, TODAY } from '../helpers/data.mjs';
 

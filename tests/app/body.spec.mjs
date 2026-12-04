@@ -180,7 +180,7 @@ test('ảnh body cũ hơn 28 ngày: nhắc chụp tháng này; đặt cùng 1 ng
   expect((await app.state()).bodyPhotos.slice(1).map(x => x.date)).toEqual(['2026-10-19', '2026-10-19']);
 });
 
-test('PA-29 (VD-06): BMI từ chiều cao và cân nặng gần nhất; thiếu dữ liệu thì nhắc gọn', async ({ app }) => {
+test('VD-06: BMI từ chiều cao và cân nặng gần nhất; thiếu dữ liệu thì nhắc gọn', async ({ app }) => {
   await app.seed({ state: state({ body: [B('2026-09-10', { weight: 80 }), B('2026-10-01', { weight: 72.5, bodyFat: 20 })], settings: { sex: 'm', height: 170 } }) });
   await app.tab('body');
   /* 72,5 / 1,70² = 25,1 */
@@ -199,7 +199,7 @@ test('PA-29 (VD-06): BMI từ chiều cao và cân nặng gần nhất; thiếu 
   await expect(app.view().locator('.bmi')).toContainText('Nhập cân nặng');
 });
 
-test('PA-29 (VD-12) · PA-41: chữ ảnh body chỉ nói ảnh lưu trên máy này (không còn đẩy lên tài khoản Claude)', async ({ app }) => {
+test('VD-12: chữ ảnh body chỉ nói ảnh lưu trên máy này (không còn đẩy lên tài khoản Claude)', async ({ app }) => {
   await app.goto();
   await app.tab('photos');
   const t0 = await app.view().textContent();

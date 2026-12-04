@@ -1,4 +1,4 @@
-// BR-50 (PA-62) Set khởi động: tính vào tổng tạ, bấm ✓ thì đếm ngược vào set khởi động tiếp / set chính. Hàm thuần.
+// BR-50 Set khởi động: tính vào tổng tạ, bấm ✓ thì đếm ngược vào set khởi động tiếp / set chính. Hàm thuần.
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 

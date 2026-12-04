@@ -1,4 +1,4 @@
-// PA-33: máy chủ đồng bộ (/s/*) trên push-server — chạy đúng push-server/src/index.js với SQLite thật (node:sqlite)
+// máy chủ đồng bộ (/s/*) trên push-server — chạy đúng push-server/src/index.js với SQLite thật (node:sqlite)
 import { DatabaseSync } from 'node:sqlite';
 import crypto from 'node:crypto';
 import { Hub } from '../push-server/src/index.js';
@@ -93,7 +93,7 @@ const planH = await api('/s/ghi', { hv: 'lan-7k3f', recs: [{ k: 'plan@hlv', id: 
 ok(planH.s === 200 && planH.j.seq > seq1, 'HLV ghi giáo án (plan@hlv)');
 ok((await api('/s/ghi', { hv: 'lan-7k3f', recs: [{ k: 'plan@hv', id: 'h', t: T, vai: 'hv', d: '{}' }] }, H)).s === 403, 'HLV ghi mức tạ tự nhập của học viên (plan@hv) → 403');
 
-// PA-40: báo cơ còn đau (dau@hv): học viên ghi, HLV chỉ đọc, bản quá 24 giờ bị bỏ
+// báo cơ còn đau (dau@hv): học viên ghi, HLV chỉ đọc, bản quá 24 giờ bị bỏ
 ok((await api('/s/ghi', { hv: 'lan-7k3f', recs: [{ k: 'dau@hv', id: 'dau', t: T, vai: 'hv', d: '[{"m":"Ngực","at":1}]' }] }, V('lan-7k3f', dk6))).s === 200, 'Học viên ghi báo cơ còn đau (dau@hv)');
 ok((await api('/s/ghi', { hv: 'lan-7k3f', recs: [{ k: 'dau@hv', id: 'dau', t: T, vai: 'hlv', d: '[]' }] }, H)).s === 403, 'HLV không ghi được báo cơ của học viên (dau@hv) → 403');
 ok((await api('/s/ghi', { hv: 'lan-7k3f', recs: [{ k: 'dau@hv', id: 'khac', t: T, vai: 'hv', d: '[]' }] }, V('lan-7k3f', dk6))).s === 403, 'Bản dau@hv có mã khác “dau” → 403');
@@ -157,7 +157,7 @@ ok(!(await doi('since=0', H)).j.recs.some(r => r.hv === 'sl:hlv-tu-tap'), 'Đọ
 ok((await doi('hv=sl:hlv-tu-tap&since=0', H)).j.recs.some(r => r.id === 't1'), 'Khôi phục hồ sơ sao lưu: đọc được theo hv=sl:…');
 ok((await api('/s/tv', null, H, 'GET')).j.hv.find(x => x.id === 'hlv-tu-tap').kieu === 'sl', 'Hồ sơ sao lưu hiển thị đúng loại');
 
-// PA-48 · BR-37: thông tin cơ thể (do@hv, anh@hv, ho-so@hv): học viên ghi, HLV chỉ đọc, báo HLV khi có số đo/ảnh mới
+// BR-37: thông tin cơ thể (do@hv, anh@hv, ho-so@hv): học viên ghi, HLV chỉ đọc, báo HLV khi có số đo/ảnh mới
 {
   const A = V('lan-7k3f', dkMoi), ct = (k, id, t, d, extra = {}) => ({ hv: 'lan-7k3f', recs: [{ k, id, t, vai: 'hv', d: JSON.stringify(d), ...extra }] });
   sent.length = 0;
@@ -199,7 +199,7 @@ ok(!(await doi('since=0', H)).j.recs.some(r => r.hv === 'lan-7k3f'), 'Xoá học
   await api('/s/ghi', recAn('off2', T + 6000), V('an-1x2y', dkAn));
   ok(!sent.some(u => u.url === subT.endpoint), 'Sau khi tắt: máy đó không còn nhận thông báo của phòng');
 }
-// ---------- 12. Quản trị giáo án (PA-46, chỉ đọc) ----------
+// ---------- 12. Quản trị giáo án (chỉ đọc) ----------
 {
   const AK = rnd(32), tenBai = (name, i = []) => ({ i, name, currentKg: 20, kgSetAt: 1, ph: [], hlvNote: '', l: [] });
   const kBo = rnd(24);

@@ -1,4 +1,4 @@
-// PA-46 (BR-33.2): tìm và gộp bài trùng trong một ngày tập của giáo án
+// BR-33.2: tìm và gộp bài trùng trong một ngày tập của giáo án
 import { dedupePlan, baoCaoTrung } from '../push-server/src/dedupe.js';
 
 const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m);

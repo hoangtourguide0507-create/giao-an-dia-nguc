@@ -12,7 +12,7 @@ test('trang Tài khoản: thẻ hồ sơ + danh mục các mục; bấm vào m�
   await expect(app.view().locator('.ap-stats')).toContainText('3buổi đã tập');
   await expect(app.view().locator('.ap-stats')).toContainText('3tuần liên tục');
   const rows = app.view().locator('.grow');
-  await expect(rows).toHaveCount(8);   /* không còn dòng Đồng bộ với HLV (BR-26.4); sao lưu bằng file đã gỡ (PA-36) */
+  await expect(rows).toHaveCount(8);   /* không còn dòng Đồng bộ với HLV (BR-26.4); sao lưu bằng file đã gỡ */
   await expect(app.view().locator('.gh')).toHaveText(['Đồng bộ & dữ liệu', 'Tập luyện', 'Giao diện', 'Khác']);
   await expect(rows.filter({ hasText: 'Chỉ số cơ thể' })).toContainText('Cao 172 cm');
   await expect(rows.filter({ hasText: 'Lưu ý form khi tập' })).toContainText('Đầy đủ');
@@ -167,7 +167,7 @@ test('xoá toàn bộ dữ liệu: mọi hồ sơ, ảnh; giữ cài đặt giao
   await expect(app.view()).toContainText('Cuốn sổ tạ trong túi bạn');
 });
 
-test('PA-29 (VD-18): dữ liệu cũ có tốc độ “Thận trọng” / “Tăng theo rep” được chuyển về mặc định đúng một lần', async ({ app }) => {
+test('VD-18: dữ liệu cũ có tốc độ “Thận trọng” / “Tăng theo rep” được chuyển về mặc định đúng một lần', async ({ app }) => {
   const P = basicPlan();
   await app.seed({ state: state({ days: P.days, settings: { pace: 'slow', progMode: 'double' } }) });
   expect((await app.state()).settings).toMatchObject({ pace: 'std', progMode: 'linear', mig29: 1 });

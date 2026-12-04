@@ -1,4 +1,4 @@
-// BR-43 Hết giờ nghỉ sau set cuối của bài: báo bài kế tiếp, không báo lại bài vừa xong (PA-55). Hàm thuần.
+// BR-43 Hết giờ nghỉ sau set cuối của bài: báo bài kế tiếp, không báo lại bài vừa xong. Hàm thuần.
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
