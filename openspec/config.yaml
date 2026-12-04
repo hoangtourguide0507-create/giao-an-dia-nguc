@@ -1,0 +1,47 @@
+schema: spec-driven
+
+# Bối cảnh dự án cho mọi artifact OpenSpec. Kho tri thức: /knowledge/index.md
+context: |
+  Giáo Án Địa Ngục là sổ tay tập tạ PWA (offline, giao diện tiếng Việt) cho người tự tập,
+  học viên và huấn luyện viên (HLV): ghi set, gợi ý mức tạ theo tuần, gợi ý buổi theo độ hồi
+  phục nhóm cơ, theo dõi cơ thể; máy HLV quản lý tối đa 8 hồ sơ và đồng bộ với máy học viên
+  qua máy chủ Cloudflare Worker của HLV (push-server/). Đang chạy thật tại https://gym.fiddle.vn.
+
+  Ràng buộc (giữ cho tới khi chủ repo đổi; mọi thay đổi ghi vào /knowledge/decisions/):
+  - Giữ kiến trúc hiện có (/knowledge/decisions/0001-giu-kien-truc-mot-file.md): toàn bộ app
+    là một file index.html (HTML + CSS + một IIFE 'use strict'), sw.js là service worker,
+    không bước build, không Vite/TypeScript/Preact/Tailwind/Dexie.
+  - Dữ liệu người dùng ở IndexedDB 'so-ta' (store kv, photos) qua lớp LDB; localStorage chỉ giữ
+    giao diện (gadn-skin). Có backend: push-server/ (đồng bộ /s/*, Web Push) do HLV tự triển khai.
+  - Mọi chữ hiển thị, tài liệu, tên test bằng tiếng Việt; số định dạng Việt (42,5).
+  - Đổi index.html thì tăng CACHE trong sw.js (gadn-vNN).
+  - Dữ liệu cũ phải mở được: đổi định dạng dữ liệu cần bước chuyển trong loadState / migrateEx /
+    normState kèm test "mở dữ liệu bản cũ"; trường mới là tuỳ chọn, máy chưa cập nhật bỏ qua.
+  - Đổi máy chủ (push-server/) phải tương thích app cũ và ghi rõ "triển khai Worker trước".
+  - Con số về tập luyện, dinh dưỡng, chấn thương phải qua agent kiem-chung-y-khoa trước khi duyệt.
+  - Cổng bắt buộc: bash tests/chay.sh (Node, vài giây). Playwright (tests/app/*.spec.mjs, Chromium
+    khung iPhone 13) chạy theo file liên quan, không chạy trong môi trường cloud.
+  - GitHub Pages dựng từ main /(root); chỉ main được đẩy lên remote.
+
+  Đổi giữa PA cũ và change: mã change dạng pa-<số>-<động-từ-tên> (ví dụ pa-63-add-ghi-chu-buoi);
+  mã yêu cầu cũ BR-xx.y vẫn ghi trong chữ requirement để tra cứu; BR mới tiếp tục đánh số BR-51…
+
+rules:
+  proposal:
+    - Viết bằng tiếng Việt; mục Why nêu ai gặp vấn đề, dẫn khái niệm trong /knowledge/domain/
+    - Nêu hành vi offline và khi có/không có máy chủ đồng bộ; liệt kê rõ ngoài phạm vi
+    - Nêu vai bị ảnh hưởng (máy không vai, HLV, HV) và dữ liệu cũ (chuyển đổi gì, cờ mig nào)
+    - Ghi mã BR mới (BR-51 trở đi) cho mỗi yêu cầu mới
+  design:
+    - Chỉ ra khối trong index.html (tên hàm/khối, không ghi số dòng), trường dữ liệu mới, CACHE mới
+    - Đổi push-server/ thì ghi thứ tự triển khai Worker và hành vi của app cũ
+  specs:
+    - Từ khoá SHALL/MUST giữ tiếng Anh ở dòng đầu requirement (validator cần), phần còn lại tiếng Việt
+    - Requirement nhắc mã BR-xx.y gốc nếu có
+    - Tên scenario mang mã chấm <capability>.<hành-vi>.<biến-thể>; tên test chứa đúng mã đó
+    - Requirement ghi dữ liệu có đồng bộ (buổi tập, giáo án, số đo, ảnh body) có scenario .offline và .resync
+    - Requirement có giao diện theo vai có scenario cho từng vai bị ảnh hưởng (HLV / HV / không vai)
+  tasks:
+    - Mỗi task ghi Scenarios, Files, Test (lệnh chạy), Done when
+    - Task đổi index.html có bước tăng CACHE trong sw.js
+    - Thứ tự - dữ liệu/chuyển đổi, logic thuần (test Node trong tests/chay.sh), đồng bộ/máy chủ, giao diện, Playwright
