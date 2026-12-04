@@ -42,11 +42,11 @@ Bài tập SHALL có tên, ô bài (kiểu động tác), vùng cơ (nhóm lớn
 - **THEN** đồng hồ nghỉ đặt 90 giây
 
 ### Requirement: Thêm bài
-App SHALL cho thêm bài theo vùng cơ từ thư viện có hình; hoặc ghép tên (động tác + biến thể + dụng cụ) với kiểu bài, nấc tạ theo dụng cụ (tạ đơn 2 kg, cáp/máy/tạ đòn 2,5 kg, không tạ 1 kg) và ô bài tự điền; hoặc gõ tên (gợi ý từ thư viện, tự đoán vùng cơ) (BR-02.4).
+App SHALL cho thêm bài theo vùng cơ từ thư viện có hình; hoặc ghép tên (động tác + biến thể + dụng cụ) với kiểu bài, nấc tạ theo dụng cụ (tạ đơn 2,5 kg cho bài mới, bài cũ giữ nấc đã lưu; cáp/máy/tạ đòn 2,5 kg, không tạ 1 kg) và ô bài tự điền; hoặc gõ tên (gợi ý từ thư viện, tự đoán vùng cơ) (BR-02.4).
 
 #### Scenario: giao-an.them-bai.ghep-ten
 - **WHEN** người dùng ghép "Đẩy ngực" + "dốc lên" + "tạ đơn"
-- **THEN** bài mới có kiểu bài lớn thân trên, nấc 2 kg và vùng Ngực trên
+- **THEN** bài mới có kiểu bài lớn thân trên, nấc 2,5 kg và vùng Ngực trên
 
 ### Requirement: Kiểm tra khi lưu bài
 App SHALL từ chối lưu bài khi thiếu tên, số set ngoài 1–10, rep mục tiêu nhỏ hơn rep tối thiểu hoặc lớn hơn 50, nấc tạ không dương, hoặc mức tạ âm (BR-02.5).
@@ -100,11 +100,21 @@ App SHALL xoá bài sau khi xác nhận; nếu bài có bài thay thế thì bà
 - **THEN** "Đẩy ngực tạ đơn" thành bài chính của ô và dấu xoá được ghi vào `syncDel`
 
 ### Requirement: Bài thay thế
-App SHALL cho thêm/sửa bài thay thế cùng ô bài và "Làm chính" (bài chính cũ thành bài thay thế); mỗi bài có mức tạ và lịch sử riêng (BR-02.11).
+App SHALL cho thêm/sửa bài thay thế cùng nhóm cơ chính với bài chính (bộ chọn gợi ý bài thư viện cùng nhóm, ưu tiên cùng vùng và cùng kiểu động tác; chọn bài khác nhóm cơ chính vẫn lưu được kèm lời nhắc "Bài thay thế khác nhóm cơ chính") và "Làm chính" (bài chính cũ thành bài thay thế); mỗi bài có mức tạ và lịch sử riêng (BR-02.11).
 
 #### Scenario: giao-an.thay-the.lam-chinh
 - **WHEN** người dùng bấm "Làm chính" trên bài thay thế
 - **THEN** hai bài đổi vai và mỗi bài giữ lịch sử của mình
+
+#### Scenario: giao-an.thay-the.goi-y-cung-nhom
+- **GIVEN** bài chính "Đẩy ngực tạ đòn" nhóm Ngực
+- **WHEN** HLV thêm bài thay thế
+- **THEN** bộ chọn liệt kê bài thư viện nhóm Ngực trước và không liệt kê bài nhóm Lưng
+
+#### Scenario: giao-an.thay-the.khac-nhom-van-luu
+- **GIVEN** HLV chọn bài thay thế nhóm Lưng cho bài chính nhóm Ngực
+- **WHEN** HLV lưu
+- **THEN** bài được lưu kèm lời nhắc "Bài thay thế khác nhóm cơ chính"
 
 ### Requirement: Xoay vòng bài
 App SHALL nhắc "Đến lúc đổi bài" khi bài chính được giữ ≥ 42 ngày, gợi ý bài thay thế lâu chưa tập nhất (chưa tập lần nào được ưu tiên), và cho "Giữ thêm 2 tuần" (BR-02.12).
@@ -154,7 +164,7 @@ App SHALL cho thiết lập từng bài ghi tổng hay mỗi tay; "Chia đôi" �
 - **THEN** lịch sử thành 10 kg mỗi tay
 
 ### Requirement: Bỏ ô nấc tạ
-Form Thêm/Sửa bài SHALL không có ô "Nấc tạ của máy"; nấc tự theo dụng cụ (tạ đơn 2 kg/tay, tạ đòn/máy/cáp 2,5 kg, cô lập 1 kg); bài cũ giữ nấc đã lưu (BR-44.1).
+Form Thêm/Sửa bài SHALL không có ô "Nấc tạ của máy"; nấc tự theo dụng cụ (tạ đơn 2,5 kg/tay cho bài mới, tạ đòn/máy/cáp 2,5 kg, cô lập 1 kg); bài cũ giữ nấc đã lưu (BR-44.1).
 
 #### Scenario: giao-an.nac.theo-dung-cu
 - **WHEN** người dùng thêm bài cáp mới
@@ -248,3 +258,68 @@ Máy vai HV chưa có ngày tập SHALL hiện nút "Nhắc HLV gửi giáo án"
 - **GIVEN** máy chưa có vai
 - **WHEN** Lịch tập hiện
 - **THEN** chỉ có nút Quét mã QR, không có nút nhắc HLV
+
+### Requirement: Nhóm cơ chính và phụ của bài
+Mỗi bài SHALL có đúng một nhóm cơ chính (nhóm lớn trong danh sách 13 nhóm, trường `muscle`) và 0–3 nhóm cơ phụ (`sec`, khác nhóm chính); máy HLV chọn được nhóm phụ trong form Thêm/Sửa bài, thẻ bài hiện "Chính … · Phụ …"; bài chưa lưu `sec` SHALL hiện nhóm phụ suy ra từ vùng cơ; set quy đổi và thanh cân vùng cơ không đổi (BR-02.3, BR-39).
+
+#### Scenario: giao-an.nhom-co.tu-dien-thu-vien
+- **WHEN** HLV thêm bài "Đẩy ngực tạ đòn (Bench press)" từ thư viện
+- **THEN** nhóm chính là Ngực và nhóm phụ tự điền Vai, Tay sau
+
+#### Scenario: giao-an.nhom-co.hlv-sua-phu
+- **GIVEN** máy HLV đang mở form sửa bài
+- **WHEN** HLV bỏ Vai và thêm Bụng vào nhóm phụ rồi lưu
+- **THEN** bài lưu `sec` gồm Tay sau và Bụng, thẻ bài ghi "Chính: Ngực · Phụ: Tay sau, Bụng"
+
+#### Scenario: giao-an.nhom-co.bai-cu-suy-ra
+- **GIVEN** bài cũ chưa có `sec`, vùng Ngực giữa
+- **WHEN** Lịch tập hiện
+- **THEN** thẻ bài ghi nhóm phụ suy ra từ vùng, dữ liệu bài không bị ghi lại
+
+#### Scenario: giao-an.nhom-co.hv-chi-doc
+- **GIVEN** máy vai HV có giáo án HLV gửi kèm `sec`
+- **WHEN** học viên mở một bài
+- **THEN** thấy nhóm chính và phụ, không có ô sửa nhóm cơ
+
+#### Scenario: giao-an.nhom-co.dong-bo.offline
+- **GIVEN** HLV sửa nhóm phụ khi máy offline
+- **WHEN** máy có mạng lại
+- **THEN** giáo án gửi sang học viên kèm `sec` mới (`.resync` theo spec `sync`); app học viên cũ bỏ qua trường `sec`
+
+#### Scenario: giao-an.nhom-co.mo-du-lieu-cu
+- **GIVEN** dữ liệu bản cũ chưa có trường `sec`
+- **WHEN** app mở
+- **THEN** mọi ngày và bài mở bình thường, set quy đổi không đổi
+
+### Requirement: Gợi ý giáo án theo ngày
+Máy HLV SHALL hiện gợi ý (nhắc mềm, không chặn lưu hay gửi) trên ngày tập khi: ngày có ít hơn 3 bài; ngày có nhiều hơn 8 bài; hoặc ngày có từ 4 bài trở lên cùng nhóm cơ chính (`muscle`); bài thay thế SHALL không tính vào số bài; ngày chưa có bài SHALL không bị nhắc; gợi ý ghi rõ là gợi ý của app, không phải khuyến nghị chính thức, và không tính vào giới hạn 2 cảnh báo cân vùng cơ mỗi ngày (BR-02.1, BR-39.5).
+
+#### Scenario: giao-an.goi-y.it-bai
+- **GIVEN** ngày Ngực có 2 bài
+- **WHEN** ngày mở ra trên máy HLV
+- **THEN** có gợi ý "buổi hơi ít" và vẫn lưu, gửi được giáo án
+
+#### Scenario: giao-an.goi-y.nhieu-bai
+- **GIVEN** ngày có 9 bài
+- **WHEN** ngày mở ra trên máy HLV
+- **THEN** có gợi ý "buổi dài, khó giữ chất lượng"
+
+#### Scenario: giao-an.goi-y.don-nhom-co
+- **GIVEN** ngày có 4 bài cùng nhóm cơ chính Ngực
+- **WHEN** ngày mở ra trên máy HLV
+- **THEN** có gợi ý dồn nhóm Ngực
+
+#### Scenario: giao-an.goi-y.hai-ba-bai-cung-nhom-on
+- **GIVEN** ngày có 3 bài cùng nhóm cơ chính Ngực và tổng 5 bài
+- **WHEN** ngày mở ra trên máy HLV
+- **THEN** không có gợi ý về số bài hay nhóm cơ
+
+#### Scenario: giao-an.goi-y.bai-thay-the-khong-tinh
+- **GIVEN** ngày có 6 bài chính, mỗi bài thêm 2 bài thay thế
+- **WHEN** ngày mở ra trên máy HLV
+- **THEN** không có gợi ý "buổi dài"
+
+#### Scenario: giao-an.goi-y.hv-khong-thay
+- **GIVEN** máy vai HV có giáo án gồm ngày 2 bài
+- **WHEN** Lịch tập hiện
+- **THEN** không có gợi ý giáo án
