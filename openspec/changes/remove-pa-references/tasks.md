@@ -1,0 +1,30 @@
+## 1. Dọn tên PA
+
+- [ ] 1.1 index.html: bỏ `PA-xx` trong chú thích, tăng CACHE
+  - Scenarios: — (không đổi hành vi)
+  - Files: index.html, sw.js
+  - Test: npm run check && bash tests/chay.sh
+  - Depends: —
+  - UI: —
+  - Done when: `grep -nE "PA-?[0-9]+" index.html` rỗng (hoặc chỉ định danh runtime, liệt kê); diff chỉ đổi chú thích và dòng CACHE
+- [ ] 1.2 push-server: bỏ `PA-xx` trong chú thích và hướng dẫn
+  - Scenarios: —
+  - Files: push-server/src/admin.js, push-server/src/dedupe.js, push-server/src/index.js, push-server/src/sync.js, push-server/HUONG-DAN.md
+  - Test: bash tests/chay.sh
+  - Depends: —
+  - UI: —
+  - Done when: grep `PA-?[0-9]+` trong push-server rỗng; diff chỉ đổi chú thích/văn bản (không đổi chuỗi trả về)
+- [ ] 1.3 tests: đổi tên file theo capability, bỏ `PA-xx` trong tiêu đề/chú thích
+  - Scenarios: —
+  - Files: tests/chay.sh, tests/test_hub_pa33b.mjs, tests/app/pa40.spec.mjs, tests/test_hub_sync.mjs, tests/test_dedupe_plan.mjs, tests/test_khoi_dong.mjs, tests/test_tu_trong.mjs, tests/test_vung_bo_quen.mjs, tests/test_can_vung_co.mjs, tests/test_hoi_phuc.mjs, tests/test_kcal.mjs, tests/helpers/notify.mjs, tests/app/*.spec.mjs
+  - Test: bash tests/chay.sh
+  - Depends: —
+  - UI: —
+  - Done when: không còn `PA-?[0-9]+` hay `pa[0-9]+` trong tests/ (kể cả tên file); `bash tests/chay.sh` xanh; import/đường dẫn đã sửa
+- [ ] 1.4 thiet-ke và knowledge: đổi tên mockup, sửa liên kết, bỏ mục nợ dọn
+  - Scenarios: —
+  - Files: thiet-ke/pa22-mockup.html, thiet-ke/pa50-demo.html, knowledge/product/kien-truc-hien-tai.md, knowledge/product/ton-dong.md, knowledge/log.md
+  - Test: npm run check:okf
+  - Depends: —
+  - UI: —
+  - Done when: hai mockup đổi tên theo nội dung (git mv), bỏ PA-xx trong chúng, mọi liên kết tới chúng đã sửa; ton-dong.md hết mục "Nợ dọn"; log.md có dòng mới
