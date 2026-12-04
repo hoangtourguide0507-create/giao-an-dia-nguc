@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
 <style>
-/* ===== Giáo Án Địa Ngục · hệ thiết kế PA-22 =====
+/* ===== Giáo Án Địa Ngục · hệ thiết kế Hổ Phách =====
    Hai giao diện: Hổ Phách (mặc định, tối ấm nhấn cam, theo clip mẫu) và Đen Tuyền (đen OLED nhấn vàng, data-skin="gold").
    Biến --gold* là "màu nhấn" của giao diện đang dùng (giữ tên cũ vì toàn bộ app đang dùng). */
 :root{
@@ -394,9 +394,9 @@ textarea.inp{min-height:88px;resize:vertical}
   border-radius:var(--r-hero) var(--r-hero) 0 0;border-top:1px solid var(--line-2);padding:10px 16px calc(22px + env(safe-area-inset-bottom,0px))}
 .sheet-panel .inp{background:var(--surface-2)}
 .grab{width:40px;height:5px;border-radius:3px;background:var(--surface-3);margin:0 auto 14px}
-/* PA-40: nút × đóng popup */
+/* nút × đóng popup */
 .sheet-x{position:absolute;top:8px;right:10px;z-index:2;width:36px;height:36px;border-radius:50%;border:0;background:var(--surface-2);color:var(--fg-2);font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}
-/* PA-40 · BR-27.4 (chỉnh 23/10): chữ không sửa được thì không chọn được; ô nhập và ô soạn thảo vẫn chọn được */
+/* BR-27.4 (chỉnh 23/10): chữ không sửa được thì không chọn được; ô nhập và ô soạn thảo vẫn chọn được */
 body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-select:text}
 .cmp,.cmp *,.chart,.chart *{-webkit-user-select:none;user-select:none}
@@ -623,11 +623,11 @@ input[type=checkbox],input[type=radio]{font-size:inherit}
 .pnum{flex:none;width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-weight:800;font-size:17px;
   color:var(--dc);background:color-mix(in srgb,var(--dc) 14%,transparent);border:1px solid color-mix(in srgb,var(--dc) 35%,transparent)}
 .pday.open .pnum{background:var(--dc);color:#111}
-.pday-h .pmeta{display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* PA-40 · BR-27.9: một dòng ngang dưới tiêu đề */
+.pday-h .pmeta{display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* BR-27.9: một dòng ngang dưới tiêu đề */
 .mpain{margin:0 0 10px;padding:10px 12px;border-radius:14px;background:var(--surface-2)}
 .mpain-h{display:block;font-size:12px;font-weight:700;color:var(--fg-2);margin-bottom:8px}
 .mpain-l{display:flex;flex-wrap:wrap;gap:6px}
-/* PA-54 · BR-42 màn chúc mừng kết thúc buổi */
+/* BR-42 màn chúc mừng kết thúc buổi */
 .fin{position:relative;overflow:hidden;text-align:center;padding:14px 4px 6px;margin-top:-4px;border-radius:20px;background:radial-gradient(90% 60% at 50% 32%,rgb(var(--acc-rgb) / .30),transparent 70%)}
 .fin .fin-tag{font-size:11.5px;font-weight:800;letter-spacing:.18em;color:var(--gold-hi);text-transform:uppercase}
 .fin .fin-day{margin:4px 0 10px;font-size:22px;font-weight:800}
@@ -652,12 +652,12 @@ input[type=checkbox],input[type=radio]{font-size:inherit}
 .fin .rise{animation:finrise .5s ease-out both;animation-delay:var(--d,0s)}
 @keyframes finrise{0%{transform:translateY(14px);opacity:0}100%{transform:none;opacity:1}}
 [data-anim="off"] .fin *{animation:none!important}[data-anim="off"] .fin .ember{display:none}
-/* PA-59 · BR-47 giáo án mẫu */
+/* BR-47 giáo án mẫu */
 .tpllink{display:flex;align-items:center;gap:8px;width:100%;margin:0 0 12px;padding:10px 12px;border-radius:12px;border:1px dashed var(--line-2);background:transparent;color:var(--fg-2);font-size:13.5px;font-weight:600;text-align:left}
 .tpllink svg{width:16px;height:16px;flex:none}.tpllink span{margin-left:auto;color:var(--muted)}
 .tpl{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line);margin-top:10px}
 .tpl span{font-size:13px;color:var(--fg-2)}.tpl .row{gap:6px;flex-wrap:wrap;margin-top:4px}
-/* PA-57 · BR-45 bài tự trọng */
+/* BR-45 bài tự trọng */
 .bwhide{display:none}
 .bwlad{list-style:none;margin:8px 0 6px;padding:0;display:flex;flex-direction:column;gap:6px}
 .bwlad li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
@@ -668,12 +668,12 @@ input[type=checkbox],input[type=radio]{font-size:inherit}
 .bwadd{margin-top:16px;padding:12px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line);display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 .bwadd span{font-size:13px;color:var(--fg-2)}
 .sgt.level{color:var(--up)}.sgt.easier{color:var(--down)}
-/* PA-56 · BR-44 nhãn gợi ý */
+/* BR-44 nhãn gợi ý */
 .sgt.up{color:var(--up)}.sgt.down,.sgt.pain{color:var(--down)}.sgt.almost{color:var(--almost)}.sgt.hold,.sgt.deload,.sgt.start{color:var(--fg-2)}
-/* PA-53 · BR-41 kcal */
+/* BR-41 kcal */
 .cmpline.kcal b{color:var(--gold-hi)}
 .kcalw{display:flex;gap:8px;align-items:flex-end;margin-top:10px}.kcalw .f{flex:1;min-width:0}
-/* PA-52 · BR-40 kiểm tra giáo án tuần */
+/* BR-40 kiểm tra giáo án tuần */
 .negcard{margin-bottom:14px;padding:0}
 .negcard>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer}
 .negcard>summary::-webkit-details-marker{display:none}
@@ -695,7 +695,7 @@ input[type=checkbox],input[type=radio]{font-size:inherit}
 .negx img,.negx .ni{width:44px;height:34px;border-radius:7px;object-fit:cover;background:#fff;flex:none}
 .negx .ni{background:var(--surface-3)}
 .negx span{flex:1;min-width:0}.negx i{font-style:normal;font-weight:800;color:var(--gold);font-size:18px}
-/* PA-50 · BR-39 cân vùng cơ */
+/* BR-39 cân vùng cơ */
 .bal{margin:0 0 10px;padding:12px;border-radius:14px;background:var(--surface-2)}
 .bal-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;color:var(--fg-2);margin-bottom:8px}
 .bal-h b{font-size:13px;color:var(--fg)}
@@ -1009,7 +1009,7 @@ li.slot>.exr{border-top:0}
 .btile.empty .tv{color:var(--muted)}
 .bvis{margin-top:10px;font-size:13.5px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .bvis .badge{padding:2px 7px;font-size:10.5px}
-/* ===== PA-29: dòng BMI trong Tiến độ → Cơ thể ===== */
+/* ===== dòng BMI trong Tiến độ → Cơ thể ===== */
 .bmi{margin-top:10px;font-size:13.5px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .bmi .badge{padding:2px 7px;font-size:10.5px}
 .bmi .link{color:var(--gold)}
@@ -1184,7 +1184,7 @@ body.restflash::after{content:"";position:fixed;inset:0;pointer-events:none;z-in
 .stepchips button{min-width:44px;height:32px;border-radius:16px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--fg);font:inherit;font-size:13px;font-weight:700}
 .stepchips button[aria-pressed="true"]{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
 
-/* ===== PA-13: chấm độ khó set ===== */
+/* ===== chấm độ khó set ===== */
 .setrow .eff{grid-column:1/-1;display:flex;align-items:center;gap:6px;margin:-2px 0 2px}
 .eff span{font-size:11.5px;color:var(--muted);font-weight:700;margin-right:auto;padding-left:30px}
 .eff button{height:28px;padding:0 11px;border-radius:14px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--fg-2);font:inherit;font-size:12.5px;font-weight:700}
@@ -1195,14 +1195,14 @@ body.restflash::after{content:"";position:fixed;inset:0;pointer-events:none;z-in
 .effl{color:var(--fg-2);font-weight:600}
 
 
-/* ===== PA-16: thông báo của app (Web Push) ===== */
+/* ===== thông báo của app (Web Push) ===== */
 .ncard .dows{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .ncard .dows button{min-width:40px;height:34px;border-radius:17px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--fg-2);font:inherit;font-size:13px;font-weight:800}
 .ncard .dows button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
 .ncard .nst{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;margin:10px 0 0}
 .ncard .nst i{width:9px;height:9px;border-radius:50%;background:var(--muted)} .ncard .nst.ok i{background:var(--up)} .ncard .nst.err i{background:var(--down)}
 
-/* ===== PA-22: bố cục & giao diện mới (theo clip mẫu) ===== */
+/* ===== bố cục & giao diện mới (theo clip mẫu) ===== */
 body{background:var(--bg);padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 40px)}
 body.resting{padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 128px)}
 .h1{font-size:27px}
@@ -1528,7 +1528,7 @@ ICONSETS.gold.target = '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r
 ICONSETS.gold.share = '<path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v13"/>';
 ICONSETS.gold.paste = '<rect x="8" y="2" width="8" height="4" rx="1.2"/><path d="M16 4h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>';
 let curSkin = 'amber';
-const OLD_SKINS = new Set(['light', 'neon', 'hell', 'ice', 'oled']); /* đã bỏ ở PA-22: chuyển sang Hổ Phách */
+const OLD_SKINS = new Set(['light', 'neon', 'hell', 'ice', 'oled']); /* đã bỏ: chuyển sang Hổ Phách */
 ICONSETS.amber = ICONSETS.gold;
 try { const sk0 = localStorage.getItem('gadn-skin'); if (sk0 && ICONSETS[sk0] && !OLD_SKINS.has(sk0)) curSkin = sk0; } catch (e) {}
 function iconOf(skin, k) {
@@ -1657,7 +1657,7 @@ function newEx(name) {
     step: /tạ đơn|dumbbell/i.test(name) ? 2 : TYPES[type].step, rest: TYPES[type].rest, setup: '', photos: [], currentKg: null, targetKg: null, kgSetAt: null, warmup: true, restV: 2, each: /tạ đơn|dumbbell/i.test(name) };
 }
 function migrateEx(ex) {
-  if (typeof BW_OLD !== 'undefined' && BW_OLD[ex.name]) ex.name = BW_OLD[ex.name];   /* PA-60: đổi tên bài tại nhà cũ (bỏ chữ "tự trọng") */
+  if (typeof BW_OLD !== 'undefined' && BW_OLD[ex.name]) ex.name = BW_OLD[ex.name];   /* đổi tên bài tại nhà cũ (bỏ chữ "tự trọng") */
   if (ex.repMin == null) ex.repMin = 8;
   if (ex.repMax == null) ex.repMax = 12;
   if (ex.repTarget == null) ex.repTarget = Math.min(ex.repMax, Math.max(ex.repMin, 10));
@@ -1708,7 +1708,7 @@ async function switchProfile(pid) {
   closeSheet(); if (state.active) ui.tab = 'today'; render(); toast(`Đang xem: ${curProf().name}`);
 }
 function syncCardHtml() {
-  /* PA-41 · BR-27.8: chỉ còn tiêu đề; đã gửi lên máy chủ thì đổi màu và đổi chữ (đã gỡ trạng thái tài khoản Claude) */
+  /* BR-27.8: chỉ còn tiêu đề; đã gửi lên máy chủ thì đổi màu và đổi chữ (đã gỡ trạng thái tài khoản Claude) */
   const onServer = hubSynced();
   return `<div class="card set-card sync ${onServer ? 'ok' : ''}" id="sync"><div class="sync-h"><span class="sync-dot"></span><h3>${onServer ? 'Đã đồng bộ với server' : 'Lưu trên máy này'}</h3></div></div>`;
 }
@@ -1730,7 +1730,7 @@ const globalsOf = st => { const g = {}; GLOBAL_KEYS.forEach(k => { if (st.settin
 let profT = null;
 function saveProfiles() { if (hubRole() === 'hlv') hubEnsureSoon(); clearTimeout(profT); LDB.put('kv', 'profiles', clone(profiles)); }
 async function profState(pid) { if (pid === profiles.active) return state; const x = await LDB.get('kv', stateKey(pid)); return x && Array.isArray(x.days) ? x : null; }
-/* PA-28: video riêng của bài (khoá vid:*) nằm cùng kho photos nhưng không đi theo đồng bộ/sao lưu ảnh nên tách riêng */
+/* video riêng của bài (khoá vid:*) nằm cùng kho photos nhưng không đi theo đồng bộ/sao lưu ảnh nên tách riêng */
 const vidIdsOf = st => (st.days || []).flatMap(d => d.exercises.flatMap(e => [e, ...(e.alts || [])].map(x => x.vid).filter(Boolean)));
 const photoIdsOf = st => [...(st.days || []).flatMap(d => d.exercises.flatMap(e => [...(e.photos || []), ...(e.alts || []).flatMap(a => a.photos || [])])), ...(st.bodyPhotos || []).map(b => b.photoId)];
 function loadState(s) {
@@ -1740,10 +1740,10 @@ function loadState(s) {
     if (!ex.mainSince) { const ds = state.sessions.filter(x => x.entries.some(en => en.exId === ex.id)).map(x => x.date).sort(); ex.mainSince = ds[0] || ymd(); } }));
   if (!Array.isArray(state.bodyPhotos)) state.bodyPhotos = [];
   if (!Array.isArray(state.pains)) state.pains = [];
-  if (!Array.isArray(state.musclePain)) state.musclePain = [];   /* PA-40: báo cơ chưa phục hồi, [{ m, at }] */
+  if (!Array.isArray(state.musclePain)) state.musclePain = [];   /* báo cơ chưa phục hồi, [{ m, at }] */
   if (!state.weekPlans || typeof state.weekPlans !== 'object') state.weekPlans = {};
   sets3(state); warmAll(state); mig29(state); mig31(state);
-  /* PA-22: chỉ còn Hổ Phách và Đen Tuyền; lần đầu chuyển mọi người sang Hổ Phách */
+  /* chỉ còn Hổ Phách và Đen Tuyền; lần đầu chuyển mọi người sang Hổ Phách */
   /* VD-32: hồ sơ trống (người mới) giữ nguyên lựa chọn; chỉ dữ liệu cũ có sẵn mới bị chuyển */
   const fresh22 = !(s.settings && s.settings.skin22) && !state.days.length && !state.sessions.length;
   if (!SKINS.some(k => k.id === state.settings.skin)) state.settings.skin = 'amber';
@@ -1788,8 +1788,8 @@ const setsStr = sets => sets.map(s => `${fmt(s.kg)}×${s.reps}`).join(' · ');
 const bestE1 = h => Math.max(0, ...h.sets.map(s => e1rm(s.kg || 0, s.reps)));
 const volOf = h => mul(h) * (h.sets.reduce((a, s) => a + (s.kg || 0) * s.reps, 0) + (h.drop ? (h.drop.kg || 0) * h.drop.reps : 0));
 function roundStep(v, step) { step = step > 0 ? step : 1; return Math.max(0, r2(Math.round(v / step) * step)); }
-/* PA-10: mỗi lần lên đúng 1 nấc tạ của máy (bước tăng của bài), không tính theo % */
-/* PA-56 · BR-44.2: mức tăng theo chuẩn (quy tắc 2-for-2, NSCA/CSCS): thân trên 1–2,5 kg, thân dưới 2,5–5 kg, 2–10% mức đang tập; tối thiểu 1 nấc */
+/* mỗi lần lên đúng 1 nấc tạ của máy (bước tăng của bài), không tính theo % */
+/* BR-44.2: mức tăng theo chuẩn (quy tắc 2-for-2, NSCA/CSCS): thân trên 1–2,5 kg, thân dưới 2,5–5 kg, 2–10% mức đang tập; tối thiểu 1 nấc */
 function incFor(ex, W) {
   const st = ex.step > 0 ? ex.step : 1, db = ex.each || isDb(ex);
   let inc = db ? 2 : ex.type === 'lower' ? (W >= 40 ? 5 : 2.5) : ex.type === 'iso' ? (W >= 20 ? 2 : 1) : 2.5;
@@ -1804,7 +1804,7 @@ function baseKg(ex) { const H = workHistory(ex); if (!H.length || manualOverride
 /* ---------- chu kỳ & deload ---------- */
 function cycleInfo() {
   let st = state.settings.cycleStart; if (!st) return null;
-  /* PA-28: sau đúng 1 tuần deload mà không bấm "Xong deload" thì tự sang chu kỳ mới: thứ Hai đầu tiên sau tuần deload */
+  /* sau đúng 1 tuần deload mà không bấm "Xong deload" thì tự sang chu kỳ mới: thứ Hai đầu tiên sau tuần deload */
   const ev = state.settings.deloadEvery || 6;
   if (daysBetween(st, ymd()) >= (ev + 1) * 7) {
     while (daysBetween(st, ymd()) >= (ev + 1) * 7) { const d = parseYmd(addDays(st, (ev + 1) * 7)); st = addDays(ymd(d), (7 - ((d.getDay() + 6) % 7)) % 7); }
@@ -1819,7 +1819,7 @@ const isDeload = () => { if (ui.wpDraft) return ui.wpDraft.mode === 'deload'; co
 const focusOf = () => { const p = ui.wpDraft || wpCur(); return p && p.mode === 'focus' ? p.focus : ''; };
 const FOCUS_GROUPS = { 'Ngực': ['Ngực'], 'Lưng': ['Lưng'], 'Vai': ['Vai'], 'Chân': ['Đùi trước', 'Đùi sau', 'Đùi trong', 'Mông', 'Bắp chân'], 'Tay': ['Tay trước', 'Tay sau', 'Cẳng tay'] };
 const inFocus = (m, f) => !!f && (FOCUS_GROUPS[f] || [f]).includes(m);
-function setsFor(ex) { return ex.sets; } /* PA-10: luôn đúng số set của bài (mặc định 3), không tự thêm/bớt theo trọng tâm hay tuần giảm tải */
+function setsFor(ex) { return ex.sets; } /* luôn đúng số set của bài (mặc định 3), không tự thêm/bớt theo trọng tâm hay tuần giảm tải */
 
 /* ---------- gợi ý mức tạ ---------- */
 function suggestBase(ex) {
@@ -1850,7 +1850,7 @@ function suggest(ex) {
 }
 function suggestP(ex) {
   const sg = suggestBase(ex), pi = painOf(ex); if (!pi) return sg;
-  const p = pi.p, area = esc(p.area.toLowerCase()), st = ex.step > 0 ? ex.step : 1, ref = sg.kind === 'deload' && sg.base > 0 ? sg.base : sg.kg, low = ref > 0 ? Math.max(0, r2(Math.floor(ref * 0.8 / st + 1e-9) * st)) : sg.kg; /* PA-29: deload + đau lấy mức giảm thấp hơn = min(90%, 80%) của mức gốc = 80% mức gốc, không nhân dồn 0,9×0,8 */
+  const p = pi.p, area = esc(p.area.toLowerCase()), st = ex.step > 0 ? ex.step : 1, ref = sg.kind === 'deload' && sg.base > 0 ? sg.base : sg.kg, low = ref > 0 ? Math.max(0, r2(Math.floor(ref * 0.8 / st + 1e-9) * st)) : sg.kg; /* deload + đau lấy mức giảm thấp hơn = min(90%, 80%) của mức gốc = 80% mức gốc, không nhân dồn 0,9×0,8 */
   if (pi.kind === 'return') return { ...sg, kind: 'pain', label: 'QUAY LẠI', kg: low, pain: p,
     text: `Mới hết đau ${area}: buổi đầu quay lại tập khoảng 80%${low > 0 ? ` còn <strong>${fmt(low)} kg</strong>` : ''}, sau đó tăng dần như bình thường. Đau lại thì dừng bài.` };
   if (p.level >= 2) return { ...sg, kind: 'pain', label: 'NÊN BỎ', skip: true, pain: p,
@@ -1864,7 +1864,7 @@ function suggestLinear(ex, H, W) {
   const low = h => h.sets.some(s => (s.kg || 0) >= W && s.reps < ex.repMin);
   const need = (PACE[state.settings.pace] || PACE.std).need;
   const nextKg = roundStep(W + incFor(ex, W), ex.step);
-  /* PA-13: có set hỏng rep thì giữ thêm 1 buổi; mọi set đều dễ thì không phải chờ buổi thứ 2 */
+  /* có set hỏng rep thì giữ thêm 1 buổi; mọi set đều dễ thì không phải chờ buổi thứ 2 */
   const wsA = a.sets.filter(x => !x.dr), failA = wsA.some(x => x.ef === 'f'), easyA = wsA.length > 0 && wsA.every(x => x.ef === 'e');
   if (ok(a) && failA) return { kind: 'hold', label: 'GIỮ', kg: W, reps: fill(tgt), failHold: true, text: `Đủ ${ex.sets}×${tgt} ở ${fmt(W)} kg nhưng có set <strong>hỏng rep</strong>. Giữ mức này thêm 1 buổi cho chắc rồi mới lên ${fmt(nextKg)} kg.` };
   if (ok(a) && (need === 1 || easyA || (b && wt(b) === W && ok(b)))) {
@@ -2057,7 +2057,7 @@ function recoveryHint() {
 const BIG_MUSCLES = ['Ngực', 'Lưng', 'Đùi trước', 'Đùi sau', 'Mông'];
 const recHours = m => BIG_MUSCLES.includes(m) ? 72 : 48;
 const NOREC = ['Khác'];
-/* PA-61 · BR-49.1: bài gập hông vùng lưng dưới (deadlift, good morning, duỗi lưng…) dồn sức vào đùi sau + mông;
+/* BR-49.1: bài gập hông vùng lưng dưới (deadlift, good morning, duỗi lưng…) dồn sức vào đùi sau + mông;
    khi tính hồi phục, các bài này giữ Đùi sau và Mông chứ không giữ nhóm Lưng (xô, lưng giữa). Số set tuần vẫn tính theo nhóm cơ của bài. */
 const HINGE_TO = ['Đùi sau', 'Mông'];
 function recOf(x) {
@@ -2065,7 +2065,7 @@ function recOf(x) {
   const ex = x.exId ? findEx(x.exId) : (x.id ? x : null), z = ex ? zoneOf(ex) : guessZone(x.name);
   return z === 'Lưng dưới' ? HINGE_TO : [x.muscle];
 }
-/* PA-61 · BR-49.2: các nhóm chân gộp thành một mục "Chân" ở phần tóm tắt, lấy thời gian của nhóm còn lâu nhất */
+/* BR-49.2: các nhóm chân gộp thành một mục "Chân" ở phần tóm tắt, lấy thời gian của nhóm còn lâu nhất */
 const LEG_MUS = ['Đùi trước', 'Đùi sau', 'Đùi trong', 'Mông', 'Bắp chân'];
 function legFold(list) {
   const legs = list.filter(([m]) => LEG_MUS.includes(m)); if (legs.length < 2) return list;
@@ -2084,12 +2084,12 @@ function dayRd(d, last) {
   const p = primReady(d, last); if (!p) return null;
   return { ...rdState({ r: Math.min(...p.rs.map(x => x.r)), left: Math.max(...p.rs.map(x => x.left)) }), prim: p.prim };
 }
-/* PA-40 · BR-27.11–27.12: báo cơ chưa phục hồi theo tiến độ, tự hết sau 24 giờ (không đổi bộ đếm hồi phục) */
+/* BR-27.11–27.12: báo cơ chưa phục hồi theo tiến độ, tự hết sau 24 giờ (không đổi bộ đếm hồi phục) */
 const MPAIN_MS = 24 * 3600e3;
 const painLive = p => Date.now() - p.at < MPAIN_MS;
 const musclePainOf = m => (state.musclePain || []).find(p => p.m === m && painLive(p));
 const hrsAgo = t => { const h = Math.max(0, Math.round((Date.now() - t) / 3.6e6)); return h < 1 ? 'vừa báo' : `từ ${h} giờ trước`; };
-/* PA-40 · BR-27.10: điểm sức khoẻ cơ của ngày = nhóm cơ chính hồi phục ít nhất; ngày không có nhóm cơ coi như đã sẵn sàng */
+/* BR-27.10: điểm sức khoẻ cơ của ngày = nhóm cơ chính hồi phục ít nhất; ngày không có nhóm cơ coi như đã sẵn sàng */
 const dayReady = (d, last) => { const p = primReady(d, last); return p ? Math.min(...p.rs.map(x => x.r)) : 1; };
 function muscleLoad() {
   const last = {};
@@ -2428,8 +2428,8 @@ function zoneCard() {
   h += `<p class="note-line" style="margin:8px 0 0">Số set 28 ngày qua theo vùng cơ. Các phần của cùng một cơ (ngực trên/dưới, 3 đầu vai) chỉ nhấn được nhiều hơn, không tách hẳn được, nên độ hồi phục vẫn tính theo nhóm lớn.</p></div></details>`;
   return h;
 }
-/* ===== PA-50 · BR-39: cân vùng cơ trong ngày tập, góc tập, vùng còn thiếu, biến thể =====
-   Trần set/nhóm cơ/buổi do người dùng chọn (BR-39.11, PA-51): 11 · 14 (mặc định) · 16 · 0 = tắt.
+/* ===== BR-39: cân vùng cơ trong ngày tập, góc tập, vùng còn thiếu, biến thể =====
+   Trần set/nhóm cơ/buổi do người dùng chọn (BR-39.11): 11 · 14 (mặc định) · 16 · 0 = tắt.
    Tham khảo: Remmert và cs. 2025 (bản thảo SportRxiv, chưa bình duyệt) — sau ~11 set quy đổi lợi ích tăng cơ thêm khó thấy, dữ liệu ở mức cao còn ít.
    Góc ghế theo EMG Rodríguez-Ridao 2020. Ngưỡng dồn vùng chờ kiem-chung-y-khoa. */
 const BAL = { cap: 14, stackN: 3, stackS: 8 }, BAL_CAPS = [11, 14, 16, 0];
@@ -2513,7 +2513,7 @@ function variantsOf(ex, day, days) {   /* BR-39.9: cùng động tác, đổi g�
     out.push({ name: x[0], zone: x[1], gid: x[3] || '', axis, fills: miss.has(x[1]), has: has(x[0]), same: e2 === eq }); }
   return out.sort((a, b) => (b.fills - a.fills) || (a.has - b.has) || AXO[a.axis] - AXO[b.axis] || (b.same - a.same)).slice(0, 12);
 }
-/* ===== PA-52 · BR-40: vùng cơ bị bỏ quên theo cả giáo án tuần =====
+/* ===== BR-40: vùng cơ bị bỏ quên theo cả giáo án tuần =====
    "Ít": < 4 set quy đổi/tuần — Pelland và cs. 2024 (bản thảo): khoảng 4 set quy đổi/tuần là mức tối thiểu thấy được tăng cơ; Schoenfeld và cs. 2017: ≥ 10 set/tuần cho tăng cơ nhiều nhất.
    Tỉ lệ lệch cặp là quy ước cân đối của app, không phải ngưỡng nghiên cứu. */
 const NEG = { forgot: 3, low: 4, pairs: [['Vai sau', ['Vai trước'], .5], ['Đùi sau', ['Đùi trước'], .6], ['Lưng giữa', ['Xô'], .5]], pull: [['Xô', 'Lưng giữa', 'Vai sau'], ['Ngực trên', 'Ngực giữa', 'Ngực dưới', 'Vai trước'], .7] };
@@ -2555,7 +2555,7 @@ function suggestFor(zone, days, cap, add = 2) {   /* BR-40.3: ngày nên thêm (
   const ex = LIB2.filter(x => x[1] === zone && !has.has(x[0])).sort((a, b) => ((b[2] === 'iso') - (a[2] === 'iso')) || (eqs.has(eqOf(b[0])) - eqs.has(eqOf(a[0]))) || (!!b[3] - !!a[3])).slice(0, 3).map(x => x[0]);
   return { day, ex };
 }
-/* ===== PA-53 · BR-41: kcal vận động của buổi tập (ước tính) =====
+/* ===== BR-41: kcal vận động của buổi tập (ước tính) =====
    MET theo 2024 Adult Compendium of Physical Activities: 02054 tạ nhiều bài 8–15 rep 3,5 · 02052 squat/deadlift 5,0 · 02050 tạ cường độ cao 6,0 · 02055 circuit/superset 5,8.
    Kcal vận động (giống "Active kcal" của đồng hồ) = (MET − 1) × cân nặng (kg) × giờ. Số tạ chỉ dùng để chỉnh MET (bài chân nặng, set sát giới hạn, nghỉ ngắn). */
 const KMET = { base: 3.5, lower: 5, hard: 1, max: 6, circuit: 5.8, circuitSec: 70, perSetMin: 6, padMin: 10 };
@@ -2575,7 +2575,7 @@ function sessKcal(s, kg, typeOf) {
   const capMs = (M.n * KMET.perSetMin + KMET.padMin) * 60000, ms = Math.min(raw, capMs);   /* quên bấm kết thúc: tối đa 6 phút/set (gồm nghỉ dài bài chân) + 10 phút */
   return { kcal: Math.round((M.met - 1) * kg * ms / 3.6e6), met: M.met, min: Math.round(ms / 60000), trimmed: raw > capMs, why: M.why, kg };
 }
-/* ===== PA-57 · BR-45: giáo án tại nhà, không dụng cụ — nấc bài tự trọng (dễ → khó) =====
+/* ===== BR-45: giáo án tại nhà, không dụng cụ — nấc bài tự trọng (dễ → khó) =====
    Mỗi họ: vùng cơ, kiểu bài, rep [tối thiểu, mục tiêu, tối đa], các nấc [tên, hình minh hoạ, cách đặt, vùng riêng?].
    Lên nấc khi 2 buổi liền mọi set đạt rep tối đa; xuống nấc khi 2 buổi liền có set dưới rep tối thiểu.
    Căn cứ: Kikuchi & Nakazato 2017 — hít đất (chỉnh độ khó, có quỳ gối) cho tăng cơ ngực/tay sau và sức mạnh tương đương đẩy ngực tạ đòn cùng mức nặng tương đối. */
@@ -2617,7 +2617,7 @@ const BW = {
   core: { zone: 'Core', type: 'iso', r: [8, 10, 12], lv: [
     ['Dead bug nằm ngửa (Dead bug)', 'Dead_Bug', 'Nằm ngửa trên thảm, tay duỗi lên trần, gối co 90°. Mỗi bên tính 1 rep.'],
     ['Nâng chân nằm trên thảm (Lying leg raise)', 'Flat_Bench_Lying_Leg_Raise', 'Nằm ngửa trên thảm, tay đặt dọc thân hoặc dưới mông.', 'Bụng thẳng']] },
-  hang: { zone: 'Bụng thẳng', type: 'iso', r: [8, 12, 15], lv: [   /* PA-58: thư viện phòng gym */
+  hang: { zone: 'Bụng thẳng', type: 'iso', r: [8, 12, 15], lv: [   /* thư viện phòng gym */
     ['Nâng chân nằm (Lying leg raise)', 'Flat_Bench_Lying_Leg_Raise', 'Nằm ngửa trên ghế phẳng hoặc thảm, tay nắm mép ghế sau đầu.'],
     ["Nâng gối ghế chống (Captain's chair knee raise)", 'Knee_Hip_Raise_On_Parallel_Bars', 'Lưng áp đệm, hai cẳng tay tì lên tay đỡ, người treo thẳng.'],
     ["Nâng chân thẳng ghế chống (Captain's chair leg raise)", 'Knee_Hip_Raise_On_Parallel_Bars', 'Như nâng gối nhưng giữ chân gần thẳng, nâng tới ngang hông.'],
@@ -2645,7 +2645,7 @@ const BW_CUES = {
 };
 const BW_INFO = {};
 for (const [k, L] of Object.entries(BW)) L.lv.forEach(([nm, gid, setup, z], i) => { BW_INFO[nm] = { k, i, gid, setup, zone: z || L.zone }; if (typeof LIB_GID !== 'undefined') LIB_GID[nm] = gid; });
-/* PA-60: tên cũ (có chữ "tự trọng") → tên mới; bài đã tạo trước đây được đổi tên khi mở app, buổi cũ vẫn nhận ra */
+/* tên cũ (có chữ "tự trọng") → tên mới; bài đã tạo trước đây được đổi tên khi mở app, buổi cũ vẫn nhận ra */
 const BW_OLD = {"Squat tự trọng (Bodyweight squat)": "Squat không tạ (Bodyweight squat)", "Chùng chân lùi tự trọng (Reverse lunge)": "Chùng chân lùi không tạ (Reverse lunge)", "Chùng chân đi bộ tự trọng (Walking lunge)": "Chùng chân đi bộ không tạ (Walking lunge)", "Superman tự trọng (Superman)": "Superman nằm sấp (Superman)", "Cầu mông tự trọng (Glute bridge)": "Cầu mông không tạ (Glute bridge)", "Dead bug tự trọng (Dead bug)": "Dead bug nằm ngửa (Dead bug)", "Nâng chân nằm tự trọng (Lying leg raise)": "Nâng chân nằm trên thảm (Lying leg raise)", "Russian twist tự trọng (Russian twist)": "Russian twist không tạ (Russian twist)"};
 for (const [o, n] of Object.entries(BW_OLD)) if (BW_INFO[n]) BW_INFO[o] = BW_INFO[n];
 const bwCues = name => { const f = BW_INFO[name]; return f ? BW_CUES[f.k] : []; };
@@ -2667,7 +2667,7 @@ function bwVerdict(ex, H) {   /* BR-45.3, BR-46 — thuần: chỉ đọc rep (h
   if (low(a) && low(b) && prev) return { kind: 'easier', prev: prev[0] };
   return { kind: 'hold' };
 }
-/* PA-58 · BR-46: kiểu tải — kg (tạ thường), load (tự trọng, ôm/đeo thêm tạ được), bw (tự trọng thuần), assist (máy trợ lực: kg càng ít càng nặng), time (tính giây) */
+/* BR-46: kiểu tải — kg (tạ thường), load (tự trọng, ôm/đeo thêm tạ được), bw (tự trọng thuần), assist (máy trợ lực: kg càng ít càng nặng), time (tính giây) */
 const ASSIST = /máy hỗ trợ|assisted/i, TIMED = /plank/i;
 const LOADABLE = /hít xà|pull-?up|chin-?up|xà kép|\bdips?\b|^gập bụng( ghế dốc)? \(|^gập bụng$|crunch\)$|duỗi lưng|back extension|chống ghế|bench dip|russian|cầu mông|glute bridge|chùng chân|lunge|bước lên|step-?up|sissy|hít đất|push-?up/i;
 const PURE_BW = /nâng gối|nâng chân|knee raise|leg raise|lăn bánh xe|ab wheel|dead bug|bird dog|superman|nordic|dây kháng lực|band|móc đùi bóng|ball leg curl|chèo người ngược|inverted row|gập bụng chéo|oblique/i;
@@ -2752,7 +2752,7 @@ function packBanner() {
   if (state.settings.packSkip && daysBetween(state.settings.packSkip, ymd()) < 7) return '';
   return `<div class="banner"><span class="bi">${GUIDE_ICO}</span><div><b>Tải thư viện hình hướng dẫn</b><p>Khoảng 20 MB, 873 bài có hình tư thế. Tải 1 lần qua wifi để xem offline ở phòng tập.</p><div class="row" style="display:flex;gap:8px;margin-top:8px"><button class="btn sm gold" data-act="pack-load">Tải ngay</button><button class="btn sm ghost" data-act="pack-skip">Để sau</button></div></div></div>`;
 }
-/* PA-40 · BR-27.7: học viên không quản lý thư viện, chỉ thấy đã đồng bộ hay chưa */
+/* BR-27.7: học viên không quản lý thư viện, chỉ thấy đã đồng bộ hay chưa */
 const packHv = () => hubRole() === 'hv';
 const packStatus = () => ui.pack ? `Đã đồng bộ · ${ui.pack.n} hình` : 'Chưa đồng bộ';
 function packCard() {
@@ -2978,7 +2978,7 @@ function setRow(i, j, s, label) {
   return `<div class="setrow ${s.done ? 'done' : ''} ${j === 'drop' || isDrop(s) ? 'drop' : ''}" id="row-${i}-${j}"><span class="setno">${label}</span>${stepper(i, j, 'kg', s.kg, 'kg')}${stepper(i, j, 'reps', s.reps, 'rep')}
     <button type="button" class="check" data-act="set-done" data-e="${i}" data-s="${j}" aria-pressed="${!!s.done}" aria-label="Xong set ${label}">${ICON.check}</button>${effHtml(i, j, s)}</div>`;
 }
-/* ===== PA-13: chấm độ khó sau mỗi set ===== */
+/* ===== chấm độ khó sau mỗi set ===== */
 const EFF = { e: { t: 'Dễ', d: 'còn dư 4 rep trở lên' }, m: { t: 'Vừa', d: 'còn dư 2–3 rep' }, h: { t: 'Sát', d: 'sát giới hạn, còn 0–1 rep' }, f: { t: 'Hỏng', d: 'hỏng rep, không làm nổi thêm' } };
 const effOn = () => state.settings.eff !== false;
 function effHtml(i, j, s) {
@@ -3016,7 +3016,7 @@ function warmKind(en, i) {
   return state.active.entries.slice(0, i).some(o => o.muscle === en.muscle) ? 'feel' : 'full';
 }
 const needsWarm = (en, i) => !!warmKind(en, i);
-/* PA-62 · BR-50: set khởi động đã bấm lưu vào buổi (en.wu) và tính vào tổng tạ — không tính là set, kỷ lục, gợi ý tăng tạ, hồi phục */
+/* BR-50: set khởi động đã bấm lưu vào buổi (en.wu) và tính vào tổng tạ — không tính là set, kỷ lục, gợi ý tăng tạ, hồi phục */
 const WARM_REST = 60;
 const wuVol = en => (en.wu || []).reduce((a, w) => a + (w.kg || 0) * (w.reps || 0), 0);
 function wuOf(en) {
@@ -3148,7 +3148,7 @@ function refreshWarm(i) { const box = $('#warm-' + i); if (box && state.active) 
 function getSet(i, j) { const en = state.active.entries[i]; return j === 'drop' ? en.drop : en.sets[+j]; }
 
 /* ---------- đồng hồ nghỉ ---------- */
-const PUSH_SERVER = 'https://gadn-push.sakutara.workers.dev'; /* PA-23: máy chủ thông báo dựng sẵn cho cả nhóm */
+const PUSH_SERVER = 'https://gadn-push.sakutara.workers.dev'; /* máy chủ thông báo dựng sẵn cho cả nhóm */
 const isIOS = () => /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const isStandalone = () => !!(navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches));
 const pushBase = () => String(state.settings.pushServer || PUSH_SERVER || '').trim().replace(/\/+$/, '');
@@ -3197,7 +3197,7 @@ function cancelPush() {
   pushCall('/cancel', {}).catch(() => {});
 }
 const rest = { end: 0, total: 0, iv: null, hideT: null, fired: true, lastTick: 0 };
-/* ===== PA-20: sao lấp lánh trên thẻ vé (.tix) ===== */
+/* ===== sao lấp lánh trên thẻ vé (.tix) ===== */
 function tixStars(root) {
   /* khoét hai bên thẻ vé đúng ngang đường cắt nét đứt */
   (root || document).querySelectorAll('.tix').forEach(el => { const c = el.querySelector('.tcut'); if (c && el.offsetHeight) el.style.setProperty('--cut', ((c.offsetTop + 1) / el.offsetHeight * 100).toFixed(1) + '%'); });
@@ -3212,7 +3212,7 @@ function tixStars(root) {
 }
 try { new MutationObserver(() => tixStars()).observe(document.getElementById('view') || document.body, { childList: true, subtree: true }); } catch (e) {}
 setTimeout(() => tixStars(), 500);
-/* ===== PA-16: nhắc lịch tập, nhắc cuối tuần, tin mới từ Drive (Web Push) ===== */
+/* ===== nhắc lịch tập, nhắc cuối tuần, tin mới từ Drive (Web Push) ===== */
 const NDOW = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
 const nDays = () => Array.isArray(state.settings.nDays) ? state.settings.nDays : [];
 function pushRules() {
@@ -3324,7 +3324,7 @@ function beep() { sfx('alarm'); }
 async function requestWake() { try { if (!wake && 'wakeLock' in navigator && document.visibilityState === 'visible') { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { wake = null; }); } } catch (e) { wake = null; } }
 function releaseWake() { try { wake && wake.release(); } catch (e) {} wake = null; }
 
-/* ===== PA-53 · BR-41 giao diện: kcal vận động ===== */
+/* ===== BR-41 giao diện: kcal vận động ===== */
 const enType = en => { const e = findEx(en.exId); return e ? e.type : /squat|deadlift|đạp đùi|leg press|chùng|lunge|hip thrust/i.test(en.name || '') ? 'lower' : 'upper'; };
 function bodyKgAt(date) { let best = null, bd = 1e9; for (const e of state.body || []) if (e.weight > 0) { const d = Math.abs(daysBetween(e.date, date)); if (d < bd) { bd = d; best = e; } } return best ? best.weight : null; }
 function kcalOf(s) { if (s.kcalW > 0) return { kcal: Math.round(s.kcalW), watch: true }; return sessKcal(s, bodyKgAt(s.date || ymd()), enType); }
@@ -3344,7 +3344,7 @@ function kcalPeriod(ss) {
   const t = ks.reduce((a, k) => a + k.kcal, 0), w = ks.filter(k => k.watch).length;
   return `<p class="small muted" style="margin:6px 0 0">Kcal vận động: khoảng <b>${fmt(t, 0)} kcal</b> · ${ks.length} buổi${w ? `, ${w} từ đồng hồ` : ''}${ks.length < ss.length ? `, ${ss.length - ks.length} buổi chưa tính được` : ''} · ước tính theo MET.</p>`;
 }
-/* ===== PA-54 · BR-42: màn chúc mừng sau khi lưu buổi tập — kcal là điểm nhấn, tổng kg tạ ===== */
+/* ===== BR-42: màn chúc mừng sau khi lưu buổi tập — kcal là điểm nhấn, tổng kg tạ ===== */
 const FLAME = `<svg class="flame" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="flg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ef5a3c"/><stop offset=".6" stop-color="#f7a33a"/><stop offset="1" stop-color="#ffd27a"/></linearGradient></defs><path class="f1" fill="url(#flg)" d="M32 3c3 11 15 17 15 33a15 15 0 0 1-30 0c0-8 3-13 8-17 0 6 3 10 6 11-2-10 1-19 1-27z"/><path class="f2" fill="#fff1cf" opacity=".9" d="M32 33c2 4 7 7 7 12a7 7 0 0 1-14 0c0-5 4-8 7-12z"/></svg>`;
 const intTxt = v => Math.round(v).toLocaleString('vi-VN');
 function finCount(el, to, ms, f) {
@@ -3366,7 +3366,7 @@ function finishFx(s, prs) {
   if (k) finCount($('#fin-kg'), st.vol, 1300, v => intTxt(v) + ' kg');
   sfx('fanfare'); vibe([40, 60, 120]);
 }
-/* ===== PA-57 · BR-45 giao diện: bài tự trọng ===== */
+/* ===== BR-45 giao diện: bài tự trọng ===== */
 function newBw(k, i) {
   const L = BW[k], [nm, gid, setup] = L.lv[i], f = BW_INFO[nm], [mn, tg, mx] = L.r;
   return { ...newEx(nm), muscle: ZBIG[f.zone], zone: f.zone, type: L.type, sets: 3, repMin: mn, repTarget: tg, repMax: mx, step: 1, each: false, currentKg: 0, kgSetAt: null, gid, setup, bw: k, warmup: true, alts: [], slot: '', mainSince: ymd() };
@@ -3499,7 +3499,7 @@ function viewDoneWeeks() {
   if (ov.length) h = `<div class="card" style="margin-top:12px"><b>Theo ngày tập</b>${ov.map(g => `<div class="ovday"><b>${esc(g.name)}</b><p class="note-line">${g.n} buổi · gần nhất ${dm(g.last)}</p>${g.ex.map(e => `<p class="note-line">${esc(e.name)} · tốt nhất ${e.best} kg · gần nhất ${e.lastKg} kg${e.prevKg == null ? '' : e.lastKg > e.prevKg ? ' ▲' : e.lastKg < e.prevKg ? ' ▼' : ' ='}</p>`).join('')}</div>`).join('')}</div>` + h;   /* BR-33.2 */
   return h;
 }
-/* ===== PA-50 · BR-39 giao diện: thanh cân vùng cơ, cảnh báo + sửa một chạm, chip góc, xem trước, biến thể ===== */
+/* ===== BR-39 giao diện: thanh cân vùng cơ, cảnh báo + sửa một chạm, chip góc, xem trước, biến thể ===== */
 const balCap = () => { const v = state.settings.balCap; return BAL_CAPS.includes(v) ? v : BAL.cap; };   /* BR-39.11 */
 const capTxt = c => c ? `${c} set/nhóm cơ/buổi` : 'Tắt';
 const ZS = z => { const t = ZSHORT(ZBIG[z], z).replace(/, trong$/, ''); return t.charAt(0).toUpperCase() + t.slice(1); };
@@ -3588,7 +3588,7 @@ function varHtml(d) {   /* BR-39.9, 39.10 */
   return `<div class="fsec"><span class="eyebrow">Biến thể · cùng động tác, đổi một yếu tố</span><div class="bvars">${vs.map(v => `<div class="bvar">${v.gid ? `<img class="vimg" data-photo="exdb:${v.gid}:0" alt="">` : '<span class="vimg"></span>'}<div class="vt"><div class="vh"><span class="ax">${v.axis}</span>${v.fills ? '<span class="fill">Lấp chỗ thiếu</span>' : ''}${v.has ? '<span class="ax">Đã có</span>' : ''}</div><b>${esc(shortName(v.name))}</b><span class="vz">→ ${esc(v.zone)}</span>${v.has ? '' : `<div class="vact"><button type="button" class="btn sm" data-act="var-add" data-mode="day" data-n="${esc(v.name)}">Thêm vào ngày</button><button type="button" class="btn sm ghost" data-act="var-add" data-mode="alt" data-n="${esc(v.name)}">Làm bài thay thế</button></div>`}</div></div>`).join('')}</div>
     <p class="fhint">Mỗi biến thể là một bài riêng: mức tạ, lịch sử và gợi ý lên tạ riêng. Bài thay thế nằm chung ô với bài này; giữ bài chính quá 6 tuần thì app gợi ý đổi sang bài thay thế lâu chưa tập.</p></div>`;
 }
-/* ===== PA-52 · BR-40 giao diện: thẻ Kiểm tra giáo án tuần ===== */
+/* ===== BR-40 giao diện: thẻ Kiểm tra giáo án tuần ===== */
 function negData() {
   const from = addDays(ymd(), -27), freq = dayFreq(state.days, state.sessions, from), load = weekPlanLoad(state.days, freq);
   const skip = state.settings.balSkip || [], list = neglected(load, skip), recent = state.sessions.filter(x => x.date >= from), hist = {};
@@ -3736,14 +3736,14 @@ function swapSheet(i) {
 }
 function guessMuscle(name) {
   const n = String(name || '').toLowerCase(), lib = LIB.find(l => l[0].toLowerCase() === n); if (lib) return lib[1];
-  /* PA-61 · BR-49.3: đoán theo vùng cơ trước (bộ luật đã xếp từ cụ thể → chung: leg curl trước curl, calf raise trước raise…) */
+  /* BR-49.3: đoán theo vùng cơ trước (bộ luật đã xếp từ cụ thể → chung: leg curl trước curl, calf raise trước raise…) */
   const z = guessZone(name); if (z && ZBIG[z]) return ZBIG[z];
   const R =[[/khép đùi|inner thigh|adduct|đùi trong/, 'Đùi trong'], [/dạng đùi|outer thigh|abduct/, 'Mông'], [/ngực|bench|chest|pec|fly|ép ngực|xà kép|dips/, 'Ngực'], [/xô|chèo|row|lat|pull|hít xà|lưng|deadlift|kéo dọc|kéo ngang|kéo/, 'Lưng'], [/vai|shoulder|lateral|raise|face pull|delt/, 'Vai'],
     [/tay sau|tricep|pushdown|skull|duỗi tay/, 'Tay sau'], [/cuốn|curl|tay trước|bicep/, 'Tay trước'], [/bắp chân|calf|nhón/, 'Bắp chân'], [/mông|hip|glute|dạng hông|kickback/, 'Mông'],
     [/móc đùi|leg curl|romanian|rdl|đùi sau/, 'Đùi sau'], [/squat|đạp đùi|leg press|đá đùi|extension|lunge|chùng|đùi/, 'Đùi trước'], [/bụng|crunch|plank|abs|gập bụng/, 'Bụng'], [/cổ tay|cẳng tay|wrist/, 'Cẳng tay']];
   for (const [re, m] of R) if (re.test(n)) return m; return '';
 }
-/* PA-61 · BR-49.4: bài tự đặt tên, chưa chọn vùng cơ, mà nhóm cơ đang gán khác nhóm app đoán lại → nghi gán nhầm.
+/* BR-49.4: bài tự đặt tên, chưa chọn vùng cơ, mà nhóm cơ đang gán khác nhóm app đoán lại → nghi gán nhầm.
    App không tự đổi; anh chọn lại (hoặc chạm nhóm đang gán để giữ nguyên) thì bài hết bị nghi. */
 const musSuspect = ex => ex.muscle !== 'Khác' && ex.zone === undefined && !LIB.some(l => l[0].toLowerCase() === String(ex.name || '').toLowerCase()) && (g => !!g && g !== ex.muscle)(guessMuscle(ex.name));
 const musFixList = () => allExFull().filter(x => x.ex.muscle === 'Khác' || musSuspect(x.ex));
@@ -3785,7 +3785,7 @@ function dbSheet() {
       <button class="btn sm ${ex.each === false ? 'gold' : 'ghost'}" data-act="db-set" data-id="${ex.id}" data-m="total">Ghi tổng</button></div></div>`; }).join('')}
     <div class="sh-actions"><button class="btn ghost" data-act="close-sheet">Xong</button></div>`);
 }
-/* PA-59 · BR-47: giáo án mẫu — dùng cho chính mình hoặc cho học viên (HLV), thêm vào hay thay giáo án hiện có */
+/* BR-47: giáo án mẫu — dùng cho chính mình hoặc cho học viên (HLV), thêm vào hay thay giáo án hiện có */
 const TPLS = { home: ['Tại nhà · không dụng cụ', '3 buổi toàn thân A/B/C: hít đất, squat, chèo gầm bàn, cầu mông, bụng. Có hình minh hoạ, hướng dẫn form, nấc dễ → khó; không có chống ghế, xà kép.'],
   gym: ['Phòng gym · 4 ngày', 'Lưng · Ngực + Tay sau · Chân · Vai + Tay trước, 5 bài mỗi ngày.'] };
 const tplDays = k => k === 'home' ? HOME_PLAN.map(([n, list]) => ({ id: uid(), name: n, exercises: list.map(([kk, i]) => newBw(kk, i)) }))
@@ -3980,7 +3980,7 @@ function periodStats(from, to) {
   for (const x of ss) { const st = sessStats(x); sets += st.sets; vol += st.vol; for (const en of x.entries) { per[en.muscle] = (per[en.muscle] || 0) + en.sets.length + (en.drop ? 1 : 0); bw += mul(en) ? en.sets.filter(z => !(z.kg > 0)).length : en.sets.length; } }
   return { ss, sets, vol, per, ups: upCount(ss), bw };   /* BR-46.5: bw = set tự trọng (0 kg) + set máy trợ lực, không tính vào tấn tạ */
 }
-/* PA-49 · BR-38: kỳ so sánh cùng độ dài ngày. Kỳ đang diễn ra chỉ so khoảng ngày đã qua; tháng dài ngắn khác nhau thì lấy cả tháng trước và quy về trung bình theo ngày (scale) */
+/* BR-38: kỳ so sánh cùng độ dài ngày. Kỳ đang diễn ra chỉ so khoảng ngày đã qua; tháng dài ngắn khác nhau thì lấy cả tháng trước và quy về trung bình theo ngày (scale) */
 function comparePeriod(mode, off, today) {
   today = today || ymd();
   if (mode !== 'month') {
@@ -3991,7 +3991,7 @@ function comparePeriod(mode, off, today) {
   const n = off === 0 ? t.getDate() : len, pn = off === 0 ? Math.min(n, pl) : pl;
   return { from: ymd(new Date(y, m, 1)), to: ymd(new Date(y, m, n)), pFrom: ymd(new Date(y, m - 1, 1)), pTo: ymd(new Date(y, m - 1, pn)), scale: n / pn };
 }
-/* PA-49 · BR-38.2–38.4: sức mạnh = tạ (kg × rep, tạ đơn ×2, drop tính) của bài trong buổi; chỉ bài có ở cả hai kỳ; bài lặp lấy trung bình theo buổi; % lệch từng bài rồi trung bình đều */
+/* BR-38.2–38.4: sức mạnh = tạ (kg × rep, tạ đơn ×2, drop tính) của bài trong buổi; chỉ bài có ở cả hai kỳ; bài lặp lấy trung bình theo buổi; % lệch từng bài rồi trung bình đều */
 function strengthCompare(ssCur, ssPrev) {
   const avg = ss => {
     const m = new Map();
@@ -4067,7 +4067,7 @@ function viewWeek() {
     h += `</div>`; }
   return h + `</section>`;
 }
-/* PA-56 · BR-44.3: nhãn ngắn, dễ hiểu */
+/* BR-44.3: nhãn ngắn, dễ hiểu */
 const SG_TAG = { assist: 'Nên giảm trợ lực', assistUp: 'Nên tăng trợ lực', level: 'Nên lên bài khó hơn', easier: 'Nên xuống bài dễ hơn', up: 'Nên tăng tạ', almost: 'Sắp tăng', hold: 'Giữ mức tạ', down: 'Nên giảm tạ', deload: 'Tuần nhẹ', pain: 'Đang đau', start: 'Bắt đầu' };
 function sgShort(ex, sg) {
   const t = SG_TAG[sg.kind]; if (!t) return '';
@@ -4232,7 +4232,7 @@ function bodyVerdict(B) {
   const sg = x => (x > 0 ? '+' : x < 0 ? '−' : '±') + fmt(Math.abs(x), 1);
   return { t: v[0], cls: v[1], tip: v[2], from: ref.date, to: cur.date, dF, dM, useSmm, line: `${useSmm ? 'Cơ xương' : 'Khối nạc'} ${sg(dM)} kg · Mỡ ${sg(dF)} kg` };
 }
-/* PA-29 (VD-06): BMI = cân nặng gần nhất / chiều cao² ; ngưỡng châu Á–Thái Bình Dương (WHO 2004): <18,5 · 18,5–22,9 · 23–24,9 · ≥25 */
+/* VD-06: BMI = cân nặng gần nhất / chiều cao² ; ngưỡng châu Á–Thái Bình Dương (WHO 2004): <18,5 · 18,5–22,9 · 23–24,9 · ≥25 */
 function bmiLine(B) {
   const hc = +state.settings.height, w = [...B].reverse().find(e => e.weight != null);
   if (!(hc >= 100 && hc <= 250)) return `<div class="bmi small muted">BMI: <button type="button" class="link" data-act="more-sec" data-k="height">Nhập chiều cao</button> để app tính.</div>`;
@@ -4517,12 +4517,12 @@ function profStats(st) {
   return { wk: ws.length, sets, last, w: cur ? cur.weight : null, dw: cur && ref ? cur.weight - ref.weight : null, active: !!st.active };
 }
 function withState(st, fn) { const keep = state; state = st; try { return fn(); } finally { state = keep; } }
-/* PA-10: đổi mọi bài về 3 set (1 lần cho mỗi hồ sơ) */
+/* đổi mọi bài về 3 set (1 lần cho mỗi hồ sơ) */
 function sets3(st) { if (!st || !st.settings || st.settings.sets3) return st; for (const d of st.days || []) for (const e of d.exercises || []) { e.sets = 3; for (const a2 of e.alts || []) a2.sets = 3; } st.settings.sets3 = 1; return st; }
 function warmAll(st) { if (!st || !st.settings || st.settings.warmAll) return st; for (const d of st.days || []) for (const e of d.exercises || []) { e.warmup = true; for (const a2 of e.alts || []) a2.warmup = true; } st.settings.warmAll = 1; return st; }
 /* BR-33.5 (mig31): buổi cũ của học viên (về từ máy chủ, chưa có exId) được gắn lại bài và ngày theo giáo án hiện có */
 function mig31(st) { if (!st || !st.settings || st.settings.mig31) return st; if ((st.sessions || []).some(s => (s.entries || []).some(en => !en.exId))) st.sessions = st.sessions.map(s => mapSession(st.days || [], s)); st.settings.mig31 = true; return st; }
-function mig29(st) { if (!st || !st.settings || st.settings.mig29) return st; if (st.settings.pace === 'slow') st.settings.pace = 'std'; if (st.settings.progMode === 'double') st.settings.progMode = 'linear'; st.settings.mig29 = 1; return st; } /* PA-29: giao diện không còn chỗ chọn Thận trọng / Tăng theo rep → dữ liệu cũ về mặc định, một lần */
+function mig29(st) { if (!st || !st.settings || st.settings.mig29) return st; if (st.settings.pace === 'slow') st.settings.pace = 'std'; if (st.settings.progMode === 'double') st.settings.progMode = 'linear'; st.settings.mig29 = 1; return st; } /* giao diện không còn chỗ chọn Thận trọng / Tăng theo rep → dữ liệu cũ về mặc định, một lần */
 function normState(raw) { return raw ? mig31(mig29(warmAll(sets3({ ...freshState(), ...raw, pains: raw.pains || [], settings: { ...freshState().settings, ...(raw.settings || {}) } })))) : null; }
 function coachData(st) {
   return withState(st, () => {
@@ -4756,7 +4756,7 @@ function profRenameSheet() {
   openSheet(`<h3 class="sh-title">Đổi tên</h3><label class="f full" style="margin-top:12px">Tên<input class="inp" id="f-prename" maxlength="30" value="${esc(curProf().name)}"></label>
     <div class="sh-actions"><button class="btn gold big" data-act="prof-rename-go">Lưu</button><button class="btn ghost" data-act="profiles">Quay lại</button></div>`);
 }
-/* PA-28: video riêng (vid:*) cũng chép thành khoá mới, để xoá bản chép không làm mất video của bản gốc */
+/* video riêng (vid:*) cũng chép thành khoá mới, để xoá bản chép không làm mất video của bản gốc */
 async function cloneVid(key) { if (!key) return null; const b = await LDB.get('photos', key); if (!b) return null; const nk = 'vid:' + uid(); await LDB.put('photos', nk, b); return nk; }
 async function clonePlan(days) {
   const out = [];
@@ -4779,13 +4779,13 @@ function b64u(bytes) { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000
 function unb64u(str) { str = str.replace(/-/g, '+').replace(/_/g, '/'); while (str.length % 4) str += '='; const bin = atob(str); return Uint8Array.from(bin, c => c.charCodeAt(0)); }
 /* gửi giáo án bằng mã QR: máy kia quét trực tiếp, hoặc lưu ảnh mã vào Ảnh / sao chép mã gửi đi bằng bất cứ cách nào */
 /* giáo án nhận được (từ camera, ảnh, hoặc link cũ): xem trước rồi chọn Cập nhật / Thêm */
-/* ===== Đồng bộ hai chiều HLV ⇄ học viên (PA-1 + PA-2) =====
+/* ===== Đồng bộ hai chiều HLV ⇄ học viên =====
    Chỉ đụng tới đúng một hồ sơ. Buổi tập cộng dồn theo mã, mức tạ theo buổi mới nhất,
    cấu trúc giáo án theo HLV, ảnh cộng dồn, xoá có ghi dấu để máy kia xoá theo. */
 const SYNC_STRUCT = ['name', 'muscle', 'zone', 'type', 'sets', 'repTarget', 'repMin', 'repMax', 'dropSet', 'step', 'rest', 'restV', 'setup', 'each', 'warmup', 'targetKg', 'hold', 'hlvNote', 'angle', 'bw'];
 const sRev = s => s.finishedAt || s.startedAt || 0;
 function strHash(s) { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(36) + '_' + s.length.toString(36); }
-/* PA-25: mã băm cũ có dấu “.” (máy chủ Drive từ chối) → đổi sang “_”; cùng nội dung thì cùng mã mới */
+/* mã băm cũ có dấu “.” (máy chủ Drive từ chối) → đổi sang “_”; cùng nội dung thì cùng mã mới */
 const normHash = h => String(h == null ? '' : h).replace('.', '_');
 const photoHashCache = new Map();
 async function photoHash(id) { if (photoHashCache.has(id)) return photoHashCache.get(id); const v = await LDB.get('photos', id); const h = v ? strHash(v) : null; if (h) photoHashCache.set(id, h); return h; }
@@ -4936,14 +4936,14 @@ async function syncMerge(L0, P, choices) {
 /* ---- giao diện ---- */
 /* hiện mã đứng yên; nếu có nhiều mã thì bấm Mã tiếp theo (không tự lật) */
 /* nhận gói: từ QR hoặc file */
-/* ===== PA-15: tự đồng bộ qua thư mục Google Drive (Apps Script làm máy chủ) =====
+/* ===== tự đồng bộ qua thư mục Google Drive (Apps Script làm máy chủ) =====
    Máy HLV: đọc phía 'hv' (học viên gửi lên) → gộp; gửi phía 'hlv' (giáo án + mọi buổi tập).
    Máy học viên: đọc phía 'hlv' → gộp; gửi phía 'hv'. Dùng lại đúng cách gộp của đồng bộ QR. */
 /* ảnh máy tập: mã băm → ảnh trên máy này */
 /* đồng bộ 1 hồ sơ: kéo phía bên kia → gộp → gửi phía mình nếu có thay đổi */
-/* PA-18: máy HLV tự đưa MỌI hồ sơ lên Drive, không cần bấm từng người */
+/* máy HLV tự đưa MỌI hồ sơ lên Drive, không cần bấm từng người */
 /* tự chạy: khi mở app, quay lại app, 20 giây sau lần lưu gần nhất. Bỏ qua khi đang mở bảng chọn hoặc đang tập. */
-/* ===== PA-32: chia sẻ kết quả buổi tập với PT (BR-23) =====
+/* ===== chia sẻ kết quả buổi tập với PT (BR-23) =====
    Link #cs=<mã> chỉ chứa các bài đã tập của MỘT ngày. Gói nhị phân: byte đầu = phiên bản (1) + 128 nếu đã nén deflate-raw. */
 /* gói đang xem trước ở máy PT: { d, pid, nOld } */
 /* gói của một ngày: mọi bài có set đã tập; bài trong kho bài gửi chỉ số kho (1 byte), bài tự đặt tên gửi tên */
@@ -4992,7 +4992,7 @@ function joinQrParts(texts) {
 }
 /* chia sẻ ảnh: ưu tiên bảng chia sẻ của máy (chọn Zalo); không được thì hiện ảnh để bấm giữ → Lưu ảnh */
 const slugName = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').replace(/[^A-Za-z0-9]+/g, '-').toLowerCase() || 'hoc-vien';
-/* ---------- PA-34.1 · máy chủ đồng bộ mới: HLV đăng ký bằng QR HLV, thêm học viên bằng thẻ QR vĩnh viễn ----------
+/* ---------- máy chủ đồng bộ mới: HLV đăng ký bằng QR HLV, thêm học viên bằng thẻ QR vĩnh viễn ----------
    Mã QR HLV (GAH1) chứa địa chỉ máy chủ và khoá HLV; khoá chỉ lưu trên máy này (settings.sync.hk). Thẻ học viên (GAV1)
    có khoá k = HMAC-SHA256(khoá HLV, "gadn-hv:<mã>:<epoch>"), nên HLV tính lại được bất cứ lúc nào, không cần lưu. */
 const OLD_CODE = 'Mã này là kiểu gửi cũ, không còn dùng. Quét mã QR HLV hoặc thẻ học viên, hoặc dán mã, trong Tài khoản → Đăng nhập.';
@@ -5008,7 +5008,7 @@ async function hubCall(path, body, method) {
   const r = await fetch(sy.s + path, { method: method || 'POST', headers: { 'Content-Type': 'application/json', Authorization: auth }, body: method === 'GET' ? undefined : JSON.stringify(body || {}), signal: AbortSignal.timeout(15000) });
   return { s: r.status, j: await r.json().catch(() => ({})) };
 }
-/* PA-43 · BR-24.25: máy chủ trả 401/403 = không còn công nhận máy này (thẻ bị thu hồi/khoá, máy chủ làm mới), khác với mất mạng.
+/* BR-24.25: máy chủ trả 401/403 = không còn công nhận máy này (thẻ bị thu hồi/khoá, máy chủ làm mới), khác với mất mạng.
    Trả true nếu bị từ chối: đặt sy.loi (báo ở thẻ đồng bộ, toast một lần) và chỉ thử lại mỗi 5 phút. Gặp 200 thì xoá lỗi. */
 function hubGate(r) {
   const sy = state.settings.sync; if (!sy) return false;
@@ -5078,7 +5078,7 @@ async function hubRestoreSelf() {
 }
 /* gửi các buổi đã tập chưa gửi (hoặc đã sửa sau lần gửi trước); buổi đang tập dở không gửi. Trạng thái trong state.sync.sent */
 const hubRev = s => s.finishedAt || s.startedAt;
-/* BR-28 · PA-44: hồ sơ tập của HLV có một bản duy nhất trên máy chủ, id cố định (học viên kiểu 'sl') */
+/* BR-28: hồ sơ tập của HLV có một bản duy nhất trên máy chủ, id cố định (học viên kiểu 'sl') */
 const HLV_SELF = 'sl:tu-tap';
 /* máy HLV: các hồ sơ có giáo án cần gửi: học viên (theo thẻ) và hồ sơ tập của HLV */
 const planTargets = sy => { const t = Object.entries(sy.map || {}); const self = hlvSelf(); if (self && sy.selfMade && profiles.list.some(p => p.id === self)) t.push([HLV_SELF, self]); return t; };
@@ -5334,7 +5334,7 @@ async function hubShareCode(n) {
   if (navigator.share) { await shareOrCancel({ title: `Thẻ QR · ${c.name}`, text: c.code }); return; }
   try { await navigator.clipboard.writeText(c.code); toast('Đã sao chép mã'); } catch (e) { toast('Không sao chép được mã'); }
 }
-/* PA-34.3: mỗi học viên trên máy chủ có một hồ sơ trên máy HLV; settings.sync.map = { mã học viên: mã hồ sơ } */
+/* mỗi học viên trên máy chủ có một hồ sơ trên máy HLV; settings.sync.map = { mã học viên: mã hồ sơ } */
 async function hubLinkProfile(hvId, ten) {
   const sy = state.settings.sync; sy.map = sy.map || {};
   if (sy.map[hvId] && profiles.list.some(x => x.id === sy.map[hvId])) return sy.map[hvId];
@@ -5401,7 +5401,7 @@ async function hubPull() {
     }
   } catch (e) { /* mất mạng: lần sau kéo tiếp */ } finally { hubPulling = false; }
 }
-/* BR-28.1 (PA-44): tạo bản hồ sơ tập của HLV trên máy chủ một lần (đã có thì bỏ qua). Hồ sơ trống không gửi giáo án trống đè lên bản trên máy chủ. */
+/* BR-28.1: tạo bản hồ sơ tập của HLV trên máy chủ một lần (đã có thì bỏ qua). Hồ sơ trống không gửi giáo án trống đè lên bản trên máy chủ. */
 async function hubSelfMake() {
   const sy = state.settings.sync; if (!sy || sy.selfMade || hubRole() !== 'hlv' || !navigator.onLine) return;
   const id = HLV_SELF.slice(3), k = await hubKey(id, 0);
@@ -5462,7 +5462,7 @@ const planKey = plan => { const strip = e => ({ ...e, currentKg: undefined, kgSe
 /* giáo án HLV → học viên: HLV gửi khi giáo án đổi; học viên nhận bằng cùng động cơ gộp của Drive (syncMerge). */
 let hubPlanT = 0, hubPainT = 0;
 function hubPainSoon() { if (hubRole() !== 'hv') return; clearTimeout(hubPainT); hubPainT = setTimeout(hubPainPush, 300); }
-/* PA-40 · Q4: HV gửi danh sách cơ còn đau cho HLV, bản ghi riêng nên lỗi không ảnh hưởng gửi buổi tập; máy chủ chưa hỗ trợ thì bỏ qua */
+/* Q4: HV gửi danh sách cơ còn đau cho HLV, bản ghi riêng nên lỗi không ảnh hưởng gửi buổi tập; máy chủ chưa hỗ trợ thì bỏ qua */
 async function hubPainPush() {
   if (hubRole() !== 'hv' || !navigator.onLine) return;
   const sy = state.settings.sync, list = (state.musclePain || []).filter(painLive);
@@ -5477,7 +5477,7 @@ async function hubApplyPain(pid, rec) {
   if (pid === profiles.active) { save(); render(true); return; }
   st.updatedAt = Date.now(); await LDB.put('kv', stateKey(pid), clone(st));
 }
-/* ---------- PA-48 · BR-37: thông tin cơ thể (số đo, ảnh body, chiều cao, giới tính) đi một chiều HV → máy chủ → HLV ----------
+/* ---------- BR-37: thông tin cơ thể (số đo, ảnh body, chiều cao, giới tính) đi một chiều HV → máy chủ → HLV ----------
    Ba loại bản ghi do học viên ghi: do@hv (mỗi lần đo một bản ghi), anh@hv (dòng ảnh; ảnh nằm ở kho /s/anh), ho-so@hv (chiều cao, giới tính).
    Mỗi bản ghi mang thời điểm sửa (t): bản mới hơn thắng. Máy HV mới nối lấy lại từ máy chủ và gộp với dữ liệu đã nhập; máy HLV chỉ nhận. */
 const CT_MSG = 'Số đo và ảnh body do học viên tự cập nhật. HLV chỉ xem.';
@@ -5784,7 +5784,7 @@ async function receiveQrImage(files) {
   if (!J.ok) { toast(`Còn thiếu trang ${J.missing.slice(0, 8).join(', ')}${J.missing.length > 8 ? '…' : ''} trên tổng ${J.n}. Chụp thêm các trang đó rồi chọn lại tất cả ảnh.`); return; }
   toast(OLD_CODE);
 }
-/* PA-19: giáo án và dữ liệu chỉ đi qua Google Drive; mã QR / tin nhắn kiểu cũ không còn dùng */
+/* giáo án và dữ liệu chỉ đi qua Google Drive; mã QR / tin nhắn kiểu cũ không còn dùng */
 /* sao chép / chia sẻ mã văn bản 1 chạm qua Zalo/Messenger & đọc mã từ bộ nhớ tạm */
 async function handleCodeText(raw) {
   const txt = String(raw || '').trim();
@@ -5816,7 +5816,7 @@ const canonKey = ex => shKey(ex.srcId || ex.id);
 /* đóng gói đồng bộ vừa 1 mã: giáo án (nếu đổi) + các buổi mới nhất vừa đủ chỗ */
 /* ---------- file & lịch ---------- */
 /* ---------- sheet, toast, viewer ---------- */
-/* PA-40 · popup: nút × và kéo xuống để đóng; nút quay lại của trình duyệt đóng popup trước, không có popup thì về Trang chủ */
+/* popup: nút × và kéo xuống để đóng; nút quay lại của trình duyệt đóng popup trước, không có popup thì về Trang chủ */
 /* popSkip: số lần quay lại do app tự gọi (chưa xong); popWant: popup mở trong lúc đó, chờ có mục lịch sử để đẩy vào sau */
 let popDepth = 0, popSkip = 0, popWant = 0, popFromBack = false;
 function pushPop() { popDepth++; if (popSkip > 0) popWant++; else history.pushState({ gadnPop: 1 }, ''); }
@@ -6266,7 +6266,7 @@ const handlers = {
     onOk: async () => {
       const g = globalsOf(state);
       for (const p of profiles.list) { if (p.id !== 'p1') LDB.del('kv', stateKey(p.id)); }
-      /* PA-28: giữ thư viện hình offline (exdb:*) cho khớp khoá exdbPack; xoá phần còn lại (ảnh, video) */
+      /* giữ thư viện hình offline (exdb:*) cho khớp khoá exdbPack; xoá phần còn lại (ảnh, video) */
       for (const k of await LDB.keys('photos')) if (!String(k).startsWith('exdb:')) await LDB.del('photos', k);
       photoCache.clear();
       profiles = { active: 'p1', list: [{ id: 'p1', name: 'Tôi', color: 0 }] };
@@ -6402,7 +6402,7 @@ async function purgeStored() {
   setInterval(() => { if (document.visibilityState === 'visible') hubSync(); }, 20000);
   setTimeout(() => pushRegister(), 3000);
   if (state.settings.notify) currentPushSub().then(async sub => {
-    /* PA-23: đã cho phép thông báo mà máy chưa nối máy chủ thì tự nối, không cần dán địa chỉ */
+    /* đã cho phép thông báo mà máy chưa nối máy chủ thì tự nối, không cần dán địa chỉ */
     if (!sub && pushBase() && pushSupported() && Notification.permission === 'granted') await enablePush().catch(() => {});
     if (ui.tab === 'more') render(true);
   }).catch(() => {});
