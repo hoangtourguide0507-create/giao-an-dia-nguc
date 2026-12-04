@@ -1,7 +1,7 @@
 ---
 type: Data Store
 title: Máy chủ đồng bộ (SQLite của Durable Object)
-description: Bảng tv, tb, rec, meta, img, chal, pk trong push-server/src/sync.js và các loại bản ghi plan@hlv, buoi, do@hv, anh@hv, ho-so@hv, dau@hv, ten@hlv.
+description: Bảng tv, tb, rec, meta, img, chal, pk trong push-server/src/sync.js và các loại bản ghi plan@hlv, buoi, do@hv, anh@hv, ho-so@hv, dau@hv, xin@hv, ten@hlv.
 tags: [data, server, sync, cloudflare]
 status: draft
 generated: { by: claude-opus-5-5, at: 2026-12-04T04:30:00Z }
@@ -22,7 +22,7 @@ Nguồn: `push-server/src/sync.js` (`CREATE TABLE`), gắn vào `Hub.fetch` qua 
 
 Loại bản ghi `k`: `buoi:<id>` (buổi tập, ≤ 256 KB), `plan@hlv` (giáo án HLV → HV, ≤ 1 MB),
 `plan@hv` (máy chủ còn nhận nhưng app không tạo, BR-35.5), `do@hv` (số đo), `anh@hv` (ảnh body),
-`ho-so@hv` (chiều cao, giới tính), `dau@hv` (báo cơ chưa phục hồi, bỏ bản > 24 giờ), `ten@hlv`
+`ho-so@hv` (chiều cao, giới tính), `dau@hv` (báo cơ chưa phục hồi, bỏ bản > 24 giờ), `xin@hv` (học viên nhắc HLV gửi giáo án, id cố định `xin`, báo HLV tối đa một lần mỗi 12 giờ), `ten@hlv`
 (tên hồ sơ HLV, chỉ trong `sl:`). HV ghi bản `@hv`; HLV ghi `@hlv` và `buoi` của `sl:`; sai vai → 403.
 
 Xác thực: `Bearer h.<khoá HLV>` (băm khớp secret `HLV_HASH`) hoặc `Bearer v.<mã HV>.<khoá máy>`.

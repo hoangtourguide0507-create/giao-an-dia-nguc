@@ -144,6 +144,24 @@ sent.length = 0;
 await api('/s/ghi', { hv: 'lan-7k3f', recs: [{ k: 'plan@hlv', id: 'p', t: T + 3000, vai: 'hlv', d: '{"days":[1]}' }], ev: { title: 'HLV vừa cập nhật giáo án', body: '', tag: 'plan' } }, H);
 ok(sent.length === 1 && sent[0].url === subLan.endpoint, 'HLV đổi giáo án → thông báo tới học viên, không tới HLV');
 
+// học viên nhắc HLV gửi giáo án (xin@hv): chỉ học viên ghi, id cố định, báo HLV một lần mỗi 12 giờ
+const xin = (t, id = 'xin') => ({ k: 'xin@hv', id, t, vai: 'hv', d: '{}' });
+const evXin = { title: 'Lan đang chờ giáo án', body: 'Mở app để gửi giáo án', tag: 'xin' };
+const sentTruoc = sent.splice(0);   // giữ nguyên trạng thái cho mục 8
+ok((await api('/s/ghi', { hv: 'lan-7k3f', recs: [xin(T + 10000)], ev: evXin }, V('lan-7k3f', dkMoi))).s === 200 && sent.length === 1 && sent[0].url === subHLV.endpoint, 'sync.xin-giao-an.hv-gui · học viên nhắc → 1 thông báo tới HLV');
+ok((await api('/s/ghi', { hv: 'lan-7k3f', recs: [xin(T + 20000)], ev: evXin }, H)).s === 403, 'sync.xin-giao-an.hlv-bi-tu-choi · HLV ghi xin@hv → 403');
+ok((await api('/s/ghi', { hv: 'lan-7k3f', recs: [xin(T + 20000, 'khac')], ev: evXin }, V('lan-7k3f', dkMoi))).s === 403, 'sync.xin-giao-an.hv-gui · id khác “xin” → 403');
+sent.length = 0;
+await api('/s/ghi', { hv: 'lan-7k3f', recs: [xin(T + 2 * 3600e3)], ev: evXin }, V('lan-7k3f', dkMoi));
+ok(sent.length === 0, 'thong-bao.xin-giao-an.khong-bao-lai · nhắc lại sau 2 giờ → không báo thêm');
+await api('/s/ghi', { hv: 'lan-7k3f', recs: [xin(T + 14 * 3600e3)], ev: evXin }, V('lan-7k3f', dkMoi));
+ok(sent.length === 1, 'thong-bao.xin-giao-an.hlv-nhan · nhắc sau 12 giờ kể từ lần trước → báo lại');
+sent.length = 0;
+await api('/s/ghi', { hv: 'lan-7k3f', recs: [xin(T + 30 * 3600e3)], ev: evXin, backfill: true }, V('lan-7k3f', dkMoi));
+ok(sent.length === 0, 'thong-bao.xin-giao-an.hv-khong-nhan · gửi bù (backfill) không báo');
+ok(!sent.some(x => x.url === subLan.endpoint), 'thong-bao.xin-giao-an.hv-khong-nhan · máy học viên không nhận thông báo');
+sent.splice(0, sent.length, ...sentTruoc);
+
 // ---------- 8. Hồ sơ HLV tự tập: sao lưu một chiều ----------
 ok((await api('/s/tv/them', { id: 'hlv-tu-tap', ten: 'HLV', kieu: 'sl', skh: shaFull(kLan) }, H)).s === 200, 'Tạo hồ sơ sao lưu một chiều của HLV');
 const slRec = await api('/s/ghi', { hv: 'sl:hlv-tu-tap', recs: [buoi('t1', T)], ev: { title: 'x', body: 'y', tag: 't1' } }, H);

@@ -44,6 +44,9 @@ Mở địa chỉ trên trình duyệt → thấy `{"ok":true,"ten":"Giáo Án �
 Học viên: sau khi quét **mã liên kết Drive** (tạo sau khi đã nhập máy chủ thông báo), vào Cài đặt → **Bật thông báo**.
 Nếu học viên đã liên kết từ trước, HLV bấm **☁ Drive → Gửi mã qua Zalo** lại để mã mới có kèm địa chỉ máy chủ, hoặc học viên tự dán địa chỉ vào ô Máy chủ thông báo.
 
+## Cập nhật Worker
+Bản có lời nhắc xin giáo án (`xin@hv`) cần **triển khai Worker trước**, rồi mới cập nhật app. Worker cũ từ chối loại bản ghi này; app giữ lời nhắc và thử lại, không báo lỗi.
+
 ## Giới hạn
 - iPhone chỉ nhận thông báo khi app được mở từ icon trên màn hình chính.
 - Gói miễn phí của Cloudflare dư cho vài chục người dùng hằng ngày.

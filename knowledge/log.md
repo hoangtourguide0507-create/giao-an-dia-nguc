@@ -2,6 +2,8 @@
 
 ## 2026-12-04
 
+- add-hv-nhac-hlv-gui-giao-an: máy HV chưa có giáo án có nút Nhắc HLV gửi giáo án (khoá 12 giờ, gửi lại khi có mạng); loại bản ghi mới `xin@hv`, máy chủ báo HLV, Phòng HLV có mục "đang chờ giáo án". Triển khai Worker trước khi đẩy `main`.
+
 - change-may-chua-vai-bam-giao-an-hlv: máy chưa vai bị khoá giáo án như máy HV (`planLocked` = `hubRole() !== 'hlv'`), chỉ bám giáo án HLV gửi; màn chờ/chào mừng chỉ còn quét QR; thêm quyết định 0008, sửa `vai-may.md`.
 
 - remove-pa-references: dọn tên PA khỏi chú thích `index.html`, `push-server`, tên/tiêu đề test và hai mockup `thiet-ke/` (đổi tên theo nội dung); xoá mục "Nợ dọn" khỏi `ton-dong.md`. Không đổi hành vi.
