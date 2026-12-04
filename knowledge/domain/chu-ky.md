@@ -14,7 +14,7 @@ sources:
 
 - `settings.cycleStart` đặt ở buổi đầu tiên; `deloadEvery: 6`. Tuần 1–6 là "Tuần x/6", tuần 7 là "Tuần deload".
 - Tuần deload: gợi ý ~90% W, giữ số set, không thêm drop set, buổi không cập nhật mức đang tập.
-- Hết tuần deload mà chưa bấm "Xong deload" thì `cycleInfo` dời `cycleStart` sang thứ Hai sau tuần deload (PA-28).
+- Hết tuần deload mà chưa bấm "Xong deload" thì `cycleInfo` dời `cycleStart` sang thứ Hai sau tuần deload ([PA-28](/product/lich-su-pa.md)).
 - [Kế hoạch tuần](/domain/goi-y-ta.md) có thể chọn Deload bất kỳ tuần nào; đủ 6 tuần thì mặc định chọn Deload.
 - Tuần tính từ thứ Hai; khoá kế hoạch tuần là ngày thứ Hai `YYYY-MM-DD`.
 

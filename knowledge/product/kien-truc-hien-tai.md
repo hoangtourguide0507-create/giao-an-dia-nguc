@@ -1,7 +1,7 @@
 ---
 type: Architecture
 title: Kiến trúc hiện tại (as-is)
-description: Bản đồ module, kho dữ liệu, luồng chính, kiểm thử và nợ kỹ thuật của app trên main tại mốc v47 (PA-62).
+description: Bản đồ module, kho dữ liệu, luồng chính, kiểm thử và nợ kỹ thuật của app trên main tại mốc v47 (commit 41d2051).
 tags: [architecture, as-is, discovery]
 status: draft
 generated: { by: claude-opus-5-5, at: 2026-12-04T04:30:00Z }
@@ -13,8 +13,8 @@ sources:
 
 # Phạm vi
 
-Ảnh chụp `main` tại commit `2f522b6` (mốc v47 = `41d2051`, PA-62), CACHE `gadn-v101`
-(`sw.js` dòng 1). Chi tiết lịch sử từng PA vẫn ở [SA tổng cũ](../../docs/SA.md) (đã lưu trữ).
+Ảnh chụp `main` tại commit `2f522b6` (mốc v47 = `41d2051`, [PA-62](/product/lich-su-pa.md)), CACHE `gadn-v101`
+(`sw.js` dòng 1). Lịch sử thay đổi: [Lịch sử PA](/product/lich-su-pa.md); chi tiết kỹ thuật cũ ở [SA tổng cũ](../../docs/SA.md) (đã lưu trữ).
 
 # Thành phần
 
@@ -74,4 +74,4 @@ Danh sách mở ở [Tồn đọng](/product/ton-dong.md). Nổi bật: một fi
 (VD-22), bảng BR → test trong SA cũ còn nhắc file test đã xoá (`drive.spec.mjs`,
 `backup.spec.mjs`, `syncfile.spec.mjs`, `account.spec.mjs`, `share.spec.mjs`, `cloud.spec.mjs`),
 `docs/SA.md` §9 còn ghi `gadn-v53`. Không có change OpenSpec nào đang dở; epic cuối
-`docs/epics/2026-12-02.md` (PA-61, PA-62) đã duyệt.
+`docs/epics/2026-12-02.md` ([PA-61](/product/lich-su-pa.md), [PA-62](/product/lich-su-pa.md)) đã duyệt.

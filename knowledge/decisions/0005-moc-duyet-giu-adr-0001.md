@@ -3,11 +3,13 @@ type: Decision
 title: 0005 Giữ bảng mốc duyệt vN trong ADR 0001
 description: Mỗi lần chủ repo duyệt và main được phát hành, thêm một dòng vN | SHA | ngày | nội dung vào docs/adr/0001-bo-nhanh-moc.md; "Duyệt lại vX" giữ như cũ.
 tags: [decision, release, milestone]
-status: stable
+status: deprecated
 generated: { by: claude-opus-5-5, at: 2026-12-04T04:30:00Z }
 verified:
   - { by: human:owner, at: 2026-12-04T06:00:00Z }
 ---
+
+> **Đã thay bằng [Quyết định 0007](/decisions/0007-bo-pa-trien-khai-truc-tiep.md) (04/12/2026).** Giữ lại làm lịch sử.
 
 # Context
 

@@ -22,7 +22,7 @@ orchestra" ngày 04/12/2026.
   `post-merge` (và `post-rewrite`) chạy `~/.claude/skills/orchestra/scripts/autobuild.sh`, với
   `git config orchestra.autobuildcmd "bash tests/chay.sh"` nên bước kiểm là bộ nhẹ của dự án;
   kết quả ở `.autobuild/status.json` và `.autobuild/last.log` (git-ignore).
-- Nhánh việc (task branch, worktree) chỉ nằm trên máy; gộp vào `main` bằng `git merge --no-ff`.
+- Nhánh việc (task branch, worktree) chỉ nằm trên máy; gộp vào `main` bằng `git merge --no-ff`; `main` xanh thì đẩy ngay ([Quyết định 0007](/decisions/0007-bo-pa-trien-khai-truc-tiep.md)).
 - Xem thử trước khi duyệt làm trên máy: `node scripts/serve.mjs` (hoặc máy chủ tĩnh bất kỳ) trên
   worktree của nhánh; không còn link raw.githack cho nhánh.
 

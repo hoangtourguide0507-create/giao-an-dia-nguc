@@ -43,7 +43,7 @@ Trang chủ SHALL có thẻ Tuần này (số buổi / mục tiêu = max(số ng
 - **THEN** thẻ Tuần này ghi 1/3 buổi
 
 ### Requirement: Việc cần làm
-Trang chủ SHALL gom nhắc việc thành thẻ lật ngang có chấm trang (đủ cả trong chuông) theo thứ tự: máy chưa có vai mà có nhiều hồ sơ (quét QR HLV); kế hoạch tuần chưa duyệt; tuần deload ("Xong deload, bắt đầu chu kỳ mới" đặt lại ngày bắt đầu chu kỳ); cơ thể chưa hồi phục (theo nhịp tim nghỉ / HRV); chụp ảnh body (≥ 28 ngày); tải thư viện hình ("Để sau" 7 ngày); bài nhóm "Khác" hoặc có thể gán nhầm nhóm cơ (BR-06.6; mục sao lưu định kỳ đã bỏ theo PA-36).
+Trang chủ SHALL gom nhắc việc thành thẻ lật ngang có chấm trang (đủ cả trong chuông) theo thứ tự: máy chưa có vai mà có nhiều hồ sơ (quét QR HLV); kế hoạch tuần chưa duyệt; tuần deload ("Xong deload, bắt đầu chu kỳ mới" đặt lại ngày bắt đầu chu kỳ); cơ thể chưa hồi phục (theo nhịp tim nghỉ / HRV); chụp ảnh body (≥ 28 ngày); tải thư viện hình ("Để sau" 7 ngày); bài nhóm "Khác" hoặc có thể gán nhầm nhóm cơ (BR-06.6; mục sao lưu định kỳ đã bỏ).
 
 #### Scenario: trang-chu.viec.deload
 - **GIVEN** chu kỳ đang ở tuần deload

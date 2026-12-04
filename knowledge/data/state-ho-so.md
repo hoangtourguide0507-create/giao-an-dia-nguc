@@ -19,7 +19,7 @@ sources:
 | `days` | Day[] | `{ id, name, exercises: Exercise[], sample? }` |
 | `sessions` | Session[] | buổi đã lưu |
 | `active` | Session \| null | buổi đang tập dở |
-| `body` | `{ id, date, u?, weight?, bodyFat?, muscle?, waist?, visceral?, restHR?, hrv? }[]` | `u` = thời điểm sửa (PA-48) |
+| `body` | `{ id, date, u?, weight?, bodyFat?, muscle?, waist?, visceral?, restHR?, hrv? }[]` | `u` = thời điểm sửa ([PA-48](/product/lich-su-pa.md)) |
 | `bodyPhotos` | `{ id, date, t, u?, pose: 'Trước'\|'Nghiêng'\|'Sau', photoId }[]` | ảnh ở store `photos` |
 | `pains` | `{ id, area, level: 1\|2\|3, since, note, resolvedAt }[]` | [Đau](/domain/dau.md) |
 | `musclePain` | `{ m, at }[]` | báo cơ chưa phục hồi, hết hạn 24 giờ |
@@ -46,7 +46,7 @@ nWeekly, sync`. Khoá dùng chung mọi hồ sơ (`GLOBAL_KEYS`): giao diện, �
 thông báo, `sync` (khoá máy chủ: `hk` của HLV hoặc `dk`, `i`, `ten` của HV; `map`, `seq`,
 `selfSeq`, `planH`, `planAt`, `loi`, `ctNeed`, `ctSum`…).
 
-Khoá bị dọn khi khởi động (`purgeJunk` / `purgeStored`, PA-37, PA-41): `drv`, `coachLink`,
+Khoá bị dọn khi khởi động (`purgeJunk` / `purgeStored`, [PA-37](/product/lich-su-pa.md), [PA-41](/product/lich-su-pa.md)): `drv`, `coachLink`,
 `syncMark`, `sync.undo`, `sync.prevDays` trong hồ sơ; `acc`, `drvUrl`, `drvKey`, `drvSv`,
 `nDrive`, `lastBackupAt`, `lastBackupSess`, `backupSkipAt`, `shareNoAsk`, `alertV17`,
 `alertMethod`, `ntfyTopic`, `restAlert`, `shortcutName`, `remindTime`, `remindBefore`, `schedule`
@@ -54,9 +54,9 @@ trong cài đặt; `uid` trong danh sách hồ sơ.
 
 # Versions
 
-- v3: lược đồ hiện tại. Các bước chuyển một lần theo cờ: `sets3` (PA-10), `warmAll` (PA-11),
-  `skin22` (PA-22), `mig29` (PA-29, cả trong `normState` khi nhận gói đồng bộ), `mig30`
-  (`profiles.coach`, PA-38), `mig31` (gắn lại buổi, PA-45), đổi tên `BW_OLD` (PA-60).
+- v3: lược đồ hiện tại. Các bước chuyển một lần theo cờ: `sets3` ([PA-10](/product/lich-su-pa.md)), `warmAll` ([PA-11](/product/lich-su-pa.md)),
+  `skin22` ([PA-22](/product/lich-su-pa.md)), `mig29` ([PA-29](/product/lich-su-pa.md), cả trong `normState` khi nhận gói đồng bộ), `mig30`
+  (`profiles.coach`, [PA-38](/product/lich-su-pa.md)), `mig31` (gắn lại buổi, [PA-45](/product/lich-su-pa.md)), đổi tên `BW_OLD` ([PA-60](/product/lich-su-pa.md)).
 - Trường thêm sau v3 đều tuỳ chọn, không tăng `v`: `angle`, `hold`, `hlvNote`, `bw`, `kcalW`,
   `wu`, `u`, `bodyU`, `musclePain`, `sync.ct`.
 - Cách thêm bước chuyển: [Playbook chuyển đổi dữ liệu](/playbooks/chuyen-doi-du-lieu.md).

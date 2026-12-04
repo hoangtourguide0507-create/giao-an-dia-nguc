@@ -24,7 +24,7 @@ Theo khoá `exdb:<gid>:<i>`.
 
 # Versions
 
-- PA-28: "Xoá toàn bộ dữ liệu" giữ `exdb:*`. PA-40: máy HV chỉ thấy trạng thái, không tải/xoá.
+- [PA-28](/product/lich-su-pa.md): "Xoá toàn bộ dữ liệu" giữ `exdb:*`. [PA-40](/product/lich-su-pa.md): máy HV chỉ thấy trạng thái, không tải/xoá.
 
 # Examples
 

@@ -31,7 +31,7 @@ Không có index phụ: mọi truy cập theo khoá.
 # Versions
 
 - IndexedDB `so-ta` v1 từ đầu; phiên bản lược đồ nằm trong trạng thái (`v: 3`), không ở IndexedDB.
-- "Xoá toàn bộ dữ liệu" xoá mọi khoá trừ `exdb:*` (PA-28).
+- "Xoá toàn bộ dữ liệu" xoá mọi khoá trừ `exdb:*` ([PA-28](/product/lich-su-pa.md)).
 
 # Examples
 

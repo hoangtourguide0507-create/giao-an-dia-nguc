@@ -1,3 +1,5 @@
+> **ĐÃ LƯU TRỮ — CHỈ ĐỌC (04/12/2026).** Cách duyệt theo phương án (PA) và mốc `vN` đã bỏ ([Quyết định 0007](../../knowledge/decisions/0007-bo-pa-trien-khai-truc-tiep.md)); không thêm dòng mốc mới. Bảng dưới là lịch sử; ánh xạ PA → capability ở [`knowledge/product/lich-su-pa.md`](../../knowledge/product/lich-su-pa.md).
+
 # ADR 0001 — Bỏ nhánh mốc `moc/v<số>`; "Duyệt lại vX" dùng SHA trong bảng này
 
 - **Ngày:** 2026-10-22

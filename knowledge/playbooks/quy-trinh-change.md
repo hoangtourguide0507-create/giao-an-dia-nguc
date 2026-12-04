@@ -1,20 +1,20 @@
 ---
 type: Playbook
-title: Quy trình một thay đổi (OpenSpec change)
-description: Từ yêu cầu của chủ repo tới main - proposal, design, tasks, cổng duyệt, nhánh việc cục bộ, gộp, phát hành.
+title: Quy trình một thay đổi (OpenSpec change, triển khai trực tiếp)
+description: Từ yêu cầu của chủ repo tới main - proposal được duyệt, design, tasks, nhánh task cục bộ, gộp, kiểm, archive, đẩy main.
 tags: [playbook, workflow, openspec]
 status: draft
-generated: { by: claude-opus-5-5, at: 2026-12-04T04:30:00Z }
+generated: { by: claude-opus-5-5, at: 2026-12-04T08:00:00Z }
 ---
 
 # Các bước
 
-1. **Proposal** (thay "BR" của epic): `openspec/changes/<id>/proposal.md` — Why, What changes, Wireframes (nếu có UI), Impact (capability, dữ liệu, offline, vai, ngoài phạm vi). Mã change `pa-<số>-<động-từ>-<tên>`, số PA tiếp từ 63; mã BR mới từ BR-51. → **Cổng BR**: chủ repo duyệt.
-2. **Design** (thay "SA" của epic): `design.md` (+ `ui.md`), delta spec `specs/<capability>/spec.md` (ADDED / MODIFIED / REMOVED). Con số chuyên môn qua `kiem-chung-y-khoa`. → **Cổng EA**.
-3. **Tasks**: `tasks.md` (Scenarios, Files, Test, Done when; có bước tăng `CACHE`). `openspec validate <id> --strict`. → **Cổng plan**; commit tài liệu lên `main`.
-4. **Build**: mỗi task một nhánh/worktree **cục bộ** rẽ từ `main`; TDD — test đỏ trước (tên chứa mã scenario), rồi code; `bash tests/chay.sh` xanh; Playwright file liên quan nếu đụng giao diện (không chạy trên cloud). Review/QA xong thì gộp vào `main` **cục bộ** bằng `git merge --no-ff` (không chờ duyệt); hook post-merge tự chạy `bash tests/chay.sh`; chưa đẩy lên GitHub.
-5. **Xem thử** trên máy: `node scripts/serve.mjs` trên worktree (không còn link raw.githack).
-6. **Archive**: `openspec archive <id>`, cập nhật `knowledge/` + `log.md`.
-7. **Cổng deploy** ("Duyệt PA-x", chỉ chặn việc đẩy `main`) → [Phát hành](/playbooks/phat-hanh.md) → mốc vN — [Quyết định 0006](/decisions/0006-gop-cuc-bo-duyet-de-day.md).
+1. **Proposal**: `openspec/changes/<id>/proposal.md` — Why, What changes, Wireframes (nếu có UI), Impact (capability, dữ liệu cũ, offline, vai, ngoài phạm vi). Mã change kebab bắt đầu bằng động từ: `add-…`, `fix-…`, `change-…`, `remove-…`. Không cấp mã BR mới; requirement nhận diện bằng capability + mã scenario. → **Cổng duy nhất: chủ repo duyệt proposal.**
+2. **Design**: `design.md` (+ `ui.md`), delta spec `specs/<capability>/spec.md` (ADDED / MODIFIED / REMOVED). Con số chuyên môn qua `kiem-chung-y-khoa`.
+3. **Tasks**: `tasks.md` (Scenarios, Files, Test, Done when; có bước tăng `CACHE`). `openspec validate <id> --strict`; commit tài liệu change lên `main`.
+4. **Build**: mỗi task một nhánh/worktree **cục bộ** rẽ từ `main`; TDD — test đỏ trước (tên chứa mã scenario), rồi code; `bash tests/chay.sh` xanh; Playwright file liên quan nếu đụng giao diện (không chạy trên cloud). Review/QA xong thì gộp `--no-ff` vào `main`; hook post-merge chạy `bash tests/chay.sh`.
+5. **Xem thử** trên máy khi cần: `PORT=<cổng> node scripts/serve.mjs` trong worktree.
+6. **Phát hành trực tiếp**: archive → đẩy `main` — [Phát hành](/playbooks/phat-hanh.md). Quay lui bằng `git revert -m 1`.
 
-Sửa lỗi nhỏ: change `fix-<tên>` chỉ có tasks (spec khi thiếu scenario), vẫn qua cổng deploy.
+Sửa lỗi nhỏ: change `fix-<tên>` chỉ có tasks (thêm delta spec khi thiếu scenario); proposal ngắn vẫn cần chủ repo đồng ý.
+Lịch sử cách làm cũ: [Lịch sử PA](/product/lich-su-pa.md), [Quyết định 0007](/decisions/0007-bo-pa-trien-khai-truc-tiep.md).
