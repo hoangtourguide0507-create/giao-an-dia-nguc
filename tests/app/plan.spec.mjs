@@ -363,3 +363,18 @@ test.describe('kho bài, nhóm cơ, tạ đơn', () => {
     expect((await app.state()).days[0].exercises[1]).toMatchObject({ each: false, currentKg: 40 });
   });
 });
+
+test('giao-an.nhom-co.hlv-sua-phu · HLV bỏ Vai, thêm Bụng vào nhóm phụ; thẻ bài ghi Chính · Phụ', async ({ app }) => {
+  const P = basicPlan();
+  await app.seed({ state: state({ days: P.days }) });
+  await app.tab('plan');
+  await app.view().locator(`[data-act="toggle-day"][data-id="${P.chest.id}"]`).click();
+  await app.view().locator(`[data-act="edit-ex"][data-id="${P.bench.id}"]`).click();
+  await expect(app.sheet().locator('[data-act="sec-toggle"][data-m="Vai"]')).toHaveAttribute('aria-pressed', 'true');
+  await app.sheet().locator('[data-act="sec-toggle"][data-m="Vai"]').click();
+  await app.sheet().locator('[data-act="sec-toggle"][data-m="Bụng"]').click();
+  await app.click('save-ex');
+  const ex = (await app.state()).days.find(d => d.id === P.chest.id).exercises.find(e => e.id === P.bench.id);
+  expect(ex.sec).toEqual(['Tay sau', 'Bụng']);
+  await expect(app.view()).toContainText('Chính: Ngực · Phụ: Tay sau, Bụng');
+});

@@ -170,3 +170,14 @@ test('giao-an.nhac-hlv.may-chua-vai-khong-nut · máy chưa vai chỉ có Quét 
   await expect(app.act('qr-scan')).toBeVisible();
   await expect(app.act('ask-plan')).toHaveCount(0);
 });
+
+test('giao-an.nhom-co.dong-bo.offline · nhóm cơ phụ HLV đặt đi theo giáo án sang máy HV; HV chỉ đọc', async ({ app, hub, device }) => {
+  const P = basicPlan();
+  P.bench.sec = ['Tay sau', 'Bụng'];
+  const { hv } = await pair(app, hub, device, { hlvDays: P.days });
+  await expect.poll(async () => (await hv.state()).days.flatMap(d => d.exercises).find(e => e.name === P.bench.name)?.sec, { timeout: 30000 }).toEqual(['Tay sau', 'Bụng']);
+  await hv.tab('plan');
+  await hv.view().locator('[data-act="toggle-day"]').first().click();
+  await expect(hv.view()).toContainText('Phụ: Tay sau, Bụng');
+  await expect(hv.act('sec-toggle')).toHaveCount(0);
+});

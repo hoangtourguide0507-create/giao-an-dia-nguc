@@ -22,4 +22,5 @@ node tests/test_hoi_phuc.mjs >/dev/null 2>&1 && echo "✓ độ hồi phục nh�
 node tests/test_khoi_dong.mjs >/dev/null 2>&1 && echo "✓ set khởi động: tổng tạ + đếm ngược (BR-50)" || { echo "✗ set khởi động: tổng tạ + đếm ngược (BR-50)"; FAIL=1; }
 node tests/test_vai_khoa_giao_an.mjs >/dev/null 2>&1 && echo "✓ khoá giáo án theo vai (giao-an.vai)" || { echo "✗ khoá giáo án theo vai (giao-an.vai)"; FAIL=1; }
 node tests/test_nhac_giao_an.mjs >/dev/null 2>&1 && echo "✓ học viên nhắc HLV gửi giáo án (xin@hv)" || { echo "✗ học viên nhắc HLV gửi giáo án (xin@hv)"; FAIL=1; }
+node tests/test_nhom_co_phu.mjs >/dev/null 2>&1 && echo "✓ nhóm cơ chính và phụ (giao-an.nhom-co)" || { echo "✗ nhóm cơ chính và phụ (giao-an.nhom-co)"; FAIL=1; }
 exit $FAIL

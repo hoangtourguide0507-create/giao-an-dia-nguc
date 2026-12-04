@@ -2471,6 +2471,14 @@ function angleName(name, fam, key) {   /* tên bài sau khi đổi góc: ưu ti�
 const SECZ = { 'Ngực trên': ['Vai trước', 'Tay sau đầu ngoài'], 'Ngực giữa': ['Vai trước', 'Tay sau đầu ngoài'], 'Ngực dưới': ['Tay sau đầu ngoài', 'Vai trước'], 'Vai trước': ['Tay sau đầu ngoài', 'Vai giữa'],
   'Xô': ['Bắp tay trước', 'Lưng giữa'], 'Lưng giữa': ['Bắp tay trước', 'Vai sau'], 'Đùi trước': ['Mông lớn'], 'Đùi sau': ['Mông lớn'], 'Mông lớn': ['Đùi sau'], 'Lưng dưới': ['Đùi sau', 'Mông lớn'], 'Tay sau đầu ngoài': ['Ngực giữa', 'Vai trước'] };
 const secOf = ex => ex.type === 'iso' ? [] : (SECZ[zoneOf(ex)] || []).filter(z => z !== zoneOf(ex));
+/* nhóm cơ phụ (nhóm lớn) của bài: ex.sec nếu HLV đã lưu, ngược lại suy ra từ vùng phụ (SECZ); tối đa 3, khác nhóm chính */
+const secLine = ex => { const g = secGroups(ex); return `Chính: ${esc(ex.muscle)}${g.length ? ' · Phụ: ' + esc(g.join(', ')) : ''}`; };
+const secGroups = ex => {
+  if (!ex) return [];
+  const main = ex.zone ? ZBIG[ex.zone] || ex.muscle : ex.muscle;
+  const src = Array.isArray(ex.sec) ? ex.sec : secOf(ex).map(z => ZBIG[z]);
+  return [...new Set(src.filter(g => MUSCLES.includes(g) && g !== 'Khác' && g !== main && g !== ex.muscle))].slice(0, 3);
+};
 function dayLoad(exs) {
   const z = {}, g = k => z[k] || (z[k] = { d: 0, s: 0, n: 0 });
   for (const e of exs || []) { const m = zoneOf(e); if (!m) continue; const n = +e.sets || 0, v = g(m); v.d += n; v.n++; for (const s of secOf(e)) g(s).s += n / 2; }
@@ -3568,6 +3576,7 @@ function angBoxHtml(d) {
 }
 function angRefresh() { const box = $('#f-angbox'), d = ui.draft; if (!box || !d) return; box.innerHTML = angBoxHtml({ ...d, name: ($('#f-name') || {}).value || d.name, zone: ($('#f-zone') || {}).value || null, type: ($('#f-type') || {}).value || d.type }); }
 function balPrev() {   /* BR-39.4: xem trước số set theo vùng khi thêm/sửa bài */
+  secRefresh();
   const box = $('#bal-prev'), d = ui.draft; if (!box) return; box.innerHTML = '';
   if (!d || d.altOf || planLocked()) return; const day = findDay(d.dayId); if (!day) return;
   const nm = (($('#f-name') || {}).value || '').trim(), zn = ($('#f-zone') || {}).value || null; if (!nm && !zn) return;
@@ -3680,7 +3689,7 @@ function viewPlan() {
         if (slotName(ex) || alts.length) h += `<div class="slotl">${esc(slotName(ex) || ex.muscle)}${due ? `<button type="button" class="rot" data-act="rot-open">⟳ Đến lúc đổi bài</button>` : ''}</div>`;
         const sub = b == null ? '<span class="none">Điền mức tạ</span>' : SG_TAG[sg.kind] && sg.kind !== 'start' ? `<span class="sgs">${sgShort(ex, sg)}</span>` : ex.targetKg ? `<span style="color:var(--muted)">mục tiêu ${fmt(ex.targetKg)}</span>` : '';   /* BR-44.3 */
         h += `<div class="exr"><span class="exn">${j + 1}</span><button type="button" class="exr-main" data-act="edit-ex" data-day="${d.id}" data-id="${ex.id}">${thumbHtml(ex)}
-          <span class="t"><span class="n">${esc(ex.name)}${ex.each ? '<span class="dbtag">MỖI TAY</span>' : ''}${ex.hold ? ' <span class="chip">HLV khoá</span>' : ''}</span><span class="m">${esc(ex.muscle)} · ${ex.sets}×${ex.repTarget}${ex.dropSet ? ' + 3 drop' : ''} · nghỉ ${fmtDur(restOf(ex) * 1000)}</span>${ex.hlvNote ? `<span class="m">HLV: ${esc(ex.hlvNote)}</span>` : ''}${angTagHtml(ex)}</span>
+          <span class="t"><span class="n">${esc(ex.name)}${ex.each ? '<span class="dbtag">MỖI TAY</span>' : ''}${ex.hold ? ' <span class="chip">HLV khoá</span>' : ''}</span><span class="m">${secLine(ex)} · ${ex.sets}×${ex.repTarget}${ex.dropSet ? ' + 3 drop' : ''} · nghỉ ${fmtDur(restOf(ex) * 1000)}</span>${ex.hlvNote ? `<span class="m">HLV: ${esc(ex.hlvNote)}</span>` : ''}${angTagHtml(ex)}</span>
           <span class="exr-kg"><b>${kgHtml(b, ex)}</b>${sub}${spark(ex)}</span></button>
           <div class="mv"><button type="button" data-act="move-ex" data-day="${d.id}" data-id="${ex.id}" data-d="-1" aria-label="Đưa lên" ${j === 0 ? 'disabled' : ''}>${ICON.up}</button>
           <button type="button" data-act="move-ex" data-day="${d.id}" data-id="${ex.id}" data-d="1" aria-label="Đưa xuống" ${j === d.exercises.length - 1 ? 'disabled' : ''}>${ICON.down}</button></div></div>`;
@@ -3813,6 +3822,14 @@ function dayNameSheet(day) {
     <div class="sh-actions"><button class="btn gold big" data-act="save-day" data-id="${day ? day.id : ''}">Lưu</button><button class="btn ghost" data-act="close-sheet">Huỷ</button></div>`);
 }
 const restOpts = (v, type) => `<option value="0" ${!(v > 0) ? 'selected' : ''}>Tự động · ${fmtDur(restMode().rest[type || 'upper'] * 1000)} (nhịp ${restMode().label})</option>` + [...new Set([30, 45, 60, 75, 90, 120, 150, 180, 240, ...(v > 0 ? [+v] : [])])].sort((a, b) => a - b).map(s => `<option value="${s}" ${s === v ? 'selected' : ''}>${s < 60 ? s + ' giây' : fmtDur(s * 1000) + ' phút'}</option>`).join('');
+/* nhóm cơ chính (từ vùng cơ) và chip chọn nhóm cơ phụ trong form bài (máy HLV) */
+const secCur = d => d.secTouched ? (d.sec || []) : secGroups({ ...d, sec: undefined, zone: ($('#f-zone') || {}).value || d.zone, muscle: d.muscle });
+function secBoxHtml(d) {
+  const zn = ($('#f-zone') || {}).value || d.zone || (d.name ? zoneOf(d) : ''), main = ZBIG[zn] || d.muscle, cur = secCur({ ...d, zone: zn || undefined, muscle: main });
+  return `<div class="f"><span>Nhóm cơ chính · phụ <span class="unit">chính: ${esc(main && main !== 'Khác' ? main : 'chưa rõ')}</span></span>
+    <div class="chips" id="f-sec">${MUSCLES.filter(m => m !== 'Khác' && m !== main).map(m => `<button type="button" class="chip" data-act="sec-toggle" data-m="${esc(m)}" aria-pressed="${cur.includes(m)}">${esc(m)}</button>`).join('')}</div></div>`;
+}
+function secRefresh() { const box = $('#f-secbox'), d = ui.draft; if (!box || !d) return; readDraft(); box.innerHTML = secBoxHtml(d); }
 function exSheet() {
   const d = ui.draft; if (d.nameOrig === undefined) d.nameOrig = d.isNew ? '' : d.name;
   ui.nb = ui.nb || {}; if (!ui.nb.z) ui.nb.z = d.zone || (d.name ? zoneOf(d) : '') || '';
@@ -3827,6 +3844,7 @@ function exSheet() {
       ${am ? '' : `<label class="f full">Ô bài · kiểu động tác<input class="inp" id="f-slot" maxlength="40" value="${esc(d.slot || '')}" placeholder="Ví dụ: Kéo dọc, Chèo ngang, Đẩy ngực trên"></label>`}
       <datalist id="lib">${LIB.map(l => `<option value="${esc(l[0])}">`).join('')}</datalist>
       <label class="f full"><span>Vùng cơ <span class="unit">nhóm lớn tự tính</span></span>${zoneSelect(d.zone || (d.name ? zoneOf(d) : '') || '')}</label>
+      <div class="full" id="f-secbox">${secBoxHtml(d)}</div>
       <div class="full" id="f-angbox">${angBoxHtml(d)}</div><div class="full" id="bal-prev"></div>
     </div></div>
     ${isBw(d) ? bwLadderHtml(d, d.isNew ? null : d.id) : ''}<div class="fsec ${isBw(d) ? 'bwhide' : ''}"><span class="eyebrow">Mức tạ</span><div class="formgrid">
@@ -4783,7 +4801,7 @@ function unb64u(str) { str = str.replace(/-/g, '+').replace(/_/g, '/'); while (s
 /* ===== Đồng bộ hai chiều HLV ⇄ học viên =====
    Chỉ đụng tới đúng một hồ sơ. Buổi tập cộng dồn theo mã, mức tạ theo buổi mới nhất,
    cấu trúc giáo án theo HLV, ảnh cộng dồn, xoá có ghi dấu để máy kia xoá theo. */
-const SYNC_STRUCT = ['name', 'muscle', 'zone', 'type', 'sets', 'repTarget', 'repMin', 'repMax', 'dropSet', 'step', 'rest', 'restV', 'setup', 'each', 'warmup', 'targetKg', 'hold', 'hlvNote', 'angle', 'bw'];
+const SYNC_STRUCT = ['name', 'muscle', 'zone', 'type', 'sets', 'repTarget', 'repMin', 'repMax', 'dropSet', 'step', 'rest', 'restV', 'setup', 'each', 'warmup', 'targetKg', 'hold', 'hlvNote', 'angle', 'bw', 'sec'];
 const sRev = s => s.finishedAt || s.startedAt || 0;
 function strHash(s) { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(36) + '_' + s.length.toString(36); }
 /* mã băm cũ có dấu “.” (máy chủ Drive từ chối) → đổi sang “_”; cùng nội dung thì cùng mã mới */
@@ -4826,7 +4844,7 @@ function cleanEx(x) {
   const type = TYPES[x.type] ? x.type : 'upper', repMin = cNum(x.repMin, 1, 50, 8), repMax = Math.max(repMin, cNum(x.repMax, 1, 50, 12));
   return { i: (Array.isArray(x.i) ? x.i : []).map(v => cStr(v, 40)).filter(Boolean).slice(0, 12), name: cStr(x.name || 'Bài tập', 80), muscle: MUSCLES.includes(x.muscle) ? x.muscle : 'Khác', zone: x.zone == null ? x.zone : cStr(x.zone, 40), type,
     sets: cNum(x.sets, 1, 10, 3), repTarget: cNum(x.repTarget, repMin, 50, Math.min(repMax, 10)), repMin, repMax, dropSet: !!x.dropSet, step: cNum(x.step, 0.25, 50, TYPES[type].step),
-    rest: cNum(x.rest, 0, 600, 0), restV: 2, setup: cStr(x.setup, 1000), each: !!x.each, warmup: x.warmup == null ? true : !!x.warmup, targetKg: x.targetKg == null ? null : cNum(x.targetKg, 0, 1000, null), hold: !!x.hold, hlvNote: cStr(x.hlvNote, 300), angle: x.angle ? cStr(x.angle, 8) : undefined, bw: x.bw && BW[x.bw] ? x.bw : undefined,
+    rest: cNum(x.rest, 0, 600, 0), restV: 2, setup: cStr(x.setup, 1000), each: !!x.each, warmup: x.warmup == null ? true : !!x.warmup, targetKg: x.targetKg == null ? null : cNum(x.targetKg, 0, 1000, null), hold: !!x.hold, hlvNote: cStr(x.hlvNote, 300), angle: x.angle ? cStr(x.angle, 8) : undefined, sec: Array.isArray(x.sec) ? [...new Set(x.sec.filter(g => MUSCLES.includes(g) && g !== 'Khác'))].slice(0, 3) : undefined, bw: x.bw && BW[x.bw] ? x.bw : undefined,
     currentKg: x.currentKg == null ? null : cNum(x.currentKg, 0, 1000, null), kgSetAt: x.kgSetAt ? cNum(x.kgSetAt, 0, 9e15, 0) : 0, fs: !!x.fs,
     ph: (Array.isArray(x.ph) ? x.ph : []).map(v => cStr(normHash(v), 30)).slice(0, 12), o: cStr(x.o, 40), ms: /^\d{4}-\d\d-\d\d$/.test(x.ms || '') ? x.ms : '', l: Array.isArray(x.l) ? x.l.slice(0, 20).map(cleanEx) : [] };
 }
@@ -5696,7 +5714,7 @@ const PLAN_ACTS = new Set(['tpl-open', 'tpl-use', 'home-plan', 'bw-level', 'neg-
 const askHtml = () => { if (hubRole() !== 'hv') return ''; const I = askInfo(state.settings, Date.now()); return `<div class="stack" style="margin-top:18px"><button class="btn gold big" data-act="ask-plan"${I.locked ? ' disabled' : ''}>Nhắc HLV gửi giáo án</button>${I.at && I.locked ? `<p class="meta" style="margin:0">${I.pending ? 'Sẽ gửi khi có mạng' : 'Đã nhắc HLV lúc ' + hhmm(I.at)}</p>` : ''}</div>`; };
 const waitPlanHtml = () => `<div class="hero pempty"><div class="h1" style="font-size:24px">Chờ HLV gửi giáo án</div><p class="meta">Giáo án do HLV của bạn soạn và gửi. ${hubRole() ? 'Khi có giáo án mới, app tự nhận trong vài giây.' : 'Quét mã QR HLV hoặc thẻ học viên để nhận giáo án.'}</p>${hubRole() ? '' : '<div class="stack" style="margin-top:18px"><button class="btn gold big" data-act="qr-scan">Quét mã QR HLV hoặc thẻ học viên</button></div>'}${askHtml()}</div>`;
 function kgSheet(ex) {
-  openSheet(`<h3 class="sh-title">${esc(shortName(ex.name))}</h3><p class="sh-text">Giáo án do HLV quản lý. Bạn chỉ chỉnh mức tạ đang tập.</p>
+  openSheet(`<h3 class="sh-title">${esc(shortName(ex.name))}</h3><p class="sh-text">Giáo án do HLV quản lý. Bạn chỉ chỉnh mức tạ đang tập.</p><p class="sh-text">${secLine(ex)}</p>
     <label class="f full" style="margin-top:12px"><span>Đang tập <span class="unit u-kg">${ex.each ? 'kg/tay' : 'kg'}</span></span><input class="inp kg" id="f-cur" inputmode="decimal" value="${fmtIn(baseKg(ex))}"></label>
     <div class="sh-actions"><button class="btn gold big" data-act="save-kg" data-id="${ex.id}">Lưu</button><button class="btn ghost" data-act="close-sheet">Huỷ</button></div>`);
 }
@@ -6160,7 +6178,7 @@ const handlers = {
     const changedKg = d.curIn != null && d.curIn !== prevBase;
     const repMax = Math.max(Math.round(d.repTarget), Math.round(d.repMax || 12));
     const ex = { id: d.id, name: d.name, muscle: d.muscle, type: d.type, sets: Math.round(d.sets), repTarget: Math.round(d.repTarget), repMin: Math.round(d.repMin), repMax,
-      dropSet: d.dropSet, warmup: d.warmup, step: d.step, rest: d.rest, setup: d.setup, photos: d.photos, zone: d.zone || null, angle: angOpts(d).length ? angleOf(d) : undefined, hold: !!d.hold, hlvNote: d.hlvNote || '', gid: d.name === d.nameOrig ? d.gid : (LIB_GID[d.name] || undefined), cues: d.cues || '', vid: d.vid || null, vlink: d.vlink || '', targetKg: d.targetKg, each: !!d.each, restV: 2,
+      dropSet: d.dropSet, warmup: d.warmup, step: d.step, rest: d.rest, setup: d.setup, photos: d.photos, zone: d.zone || null, sec: secCur({ ...d, zone: d.zone || undefined }), angle: angOpts(d).length ? angleOf(d) : undefined, hold: !!d.hold, hlvNote: d.hlvNote || '', gid: d.name === d.nameOrig ? d.gid : (LIB_GID[d.name] || undefined), cues: d.cues || '', vid: d.vid || null, vlink: d.vlink || '', targetKg: d.targetKg, each: !!d.each, restV: 2,
       ...(d.altOf ? {} : { alts: d.alts || [], slot: (d.slot || '').trim(), mainSince: d.mainSince || ymd() }),
       currentKg: changedKg ? d.curIn : (d.isNew ? null : d.currentKg), kgSetAt: changedKg ? Date.now() : (d.kgSetAt || null) };
     [...d.orig, ...d.added].filter(id => !d.photos.includes(id)).forEach(id => LDB.del('photos', id));
@@ -6169,6 +6187,11 @@ const handlers = {
     syncActive(d.isNew && !d.altOf ? { add: ex.id } : null);
     ui.openDay = day.id; ui.draft = null; save(); closeSheet(); render(true); toast('Đã lưu bài tập');
     if (!d.isNew && !!d.each !== !!d.eachOrig && exHistory(d.id).length) eachConvSheet(ex, !!d.eachOrig);
+  },
+  'sec-toggle': t => {
+    const d = ui.draft; if (!d) return; readDraft();
+    const cur = secCur({ ...d, zone: d.zone || undefined }), m = t.dataset.m;
+    d.sec = cur.includes(m) ? cur.filter(x => x !== m) : [...cur, m].slice(0, 3); d.secTouched = true; secRefresh();
   },
   'save-kg': t => {   /* BR-35.3: học viên chỉ chỉnh mức tạ đang tập, không phải giáo án */
     const ex = findEx(t.dataset.id), v = num($('#f-cur').value); if (!ex) return;
