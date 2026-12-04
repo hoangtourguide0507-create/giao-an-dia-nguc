@@ -1,6 +1,10 @@
 // BR-16 Hướng dẫn bài tập: hình minh hoạ 2 tư thế, nhóm cơ trên hình người, điểm form, video; thư viện hình offline.
 import { test, expect } from '../helpers/fixtures.mjs';
-import { state, basicPlan, ex, day, JPEG_B64 } from '../helpers/data.mjs';
+import { state as baseState, basicPlan, ex, day, JPEG_B64 } from '../helpers/data.mjs';
+
+/* chỉ máy HLV sửa giáo án (giao-an.vai.hlv-van-sua): các test soạn giáo án chạy trên máy HLV */
+const state = (o = {}) => baseState({ ...o, settings: { ...(o.settings || {}), sync: { s: 'https://gadn-push.test', hk: 'hk-test' } } });
+
 
 async function openGuide(app, o = {}) {
   const b = ex('Đẩy ngực tạ đòn (Bench press)', { currentKg: 40, ...o });

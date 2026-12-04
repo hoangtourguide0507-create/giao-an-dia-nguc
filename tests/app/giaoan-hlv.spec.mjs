@@ -45,12 +45,13 @@ test('BR-30.1 · HLV bật khoá và ghi chú trong sheet bài tập → Lịch 
   await expect(app.view()).toContainText('Giữ kỹ thuật, dừng ở 2 rep');
 });
 
-test('BR-30.2 · máy không phải HLV: không có công tắc khoá, ghi chú HLV chỉ đọc', async ({ app }) => {
+test('BR-30.2 · máy không phải HLV (máy HV): không có công tắc khoá, ghi chú HLV chỉ đọc', async ({ app }) => {
   const P = basicPlan();
   P.bench.hold = true; P.bench.hlvNote = 'Không tăng tạ trong 2 tuần';
-  await app.seed({ profiles: prof([['p1', 'Lan']]), states: { p1: state({ days: P.days }) } });
+  await app.seed({ profiles: prof([['p1', 'Lan']]), states: { p1: state({ days: P.days, settings: { sync: { s: 'https://gadn-push.test', dk: 'dk-test', i: 'lan', ten: 'Lan' } } }) } });
   await openEx(app, P.chest, P.bench.id);
-  await expect(app.sheet()).toContainText('Không tăng tạ trong 2 tuần');
+  /* máy HV chỉ sửa mức tạ: ghi chú HLV đọc ở thẻ bài, không có ô sửa */
+  await expect(app.view()).toContainText('Không tăng tạ trong 2 tuần');
   await expect(app.sheet().locator('#f-hold')).toHaveCount(0);
   await expect(app.sheet().locator('#f-hlvnote')).toHaveCount(0);
 });

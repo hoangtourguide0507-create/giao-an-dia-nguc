@@ -72,11 +72,12 @@ test('BR-35.3 · máy HV không có nút sửa giáo án; sửa bài chỉ còn 
   expect(e0.name).toBe(P.days[0].exercises[0].name);
 });
 
-test('BR-35.3 · máy không có vai (tự tập một mình) vẫn thêm ngày tập', async ({ app }) => {
+test('giao-an.vai.khong-vai-sua-duoc · máy không có vai bị khoá giáo án, chỉ chờ hoặc xem giáo án HLV gửi', async ({ app }) => {
   const P = basicPlan();
   await app.seed({ state: state({ days: P.days }) });
   await app.tab('plan');
-  await expect(app.act('add-day').first()).toBeVisible();
+  await expect(app.act('add-day').first()).toBeHidden();
+  await expect(app.act('tpl-open')).toHaveCount(0);
 });
 
 test('BR-35.4 · HV có giáo án riêng cũ → GA của HLV thay hẳn bản của HV', async ({ app, hub, device }) => {

@@ -2,6 +2,8 @@
 
 ## 2026-12-04
 
+- change-may-chua-vai-bam-giao-an-hlv: máy chưa vai bị khoá giáo án như máy HV (`planLocked` = `hubRole() !== 'hlv'`), chỉ bám giáo án HLV gửi; màn chờ/chào mừng chỉ còn quét QR; thêm quyết định 0008, sửa `vai-may.md`.
+
 - remove-pa-references: dọn tên PA khỏi chú thích `index.html`, `push-server`, tên/tiêu đề test và hai mockup `thiet-ke/` (đổi tên theo nội dung); xoá mục "Nợ dọn" khỏi `ton-dong.md`. Không đổi hành vi.
 - drop-pa-flow: bỏ cách duyệt theo phương án (PA) — thêm quyết định 0007 (triển khai trực tiếp, mã change động từ, không mã BR mới), 0005 và 0006 chuyển deprecated; thêm `product/lich-su-pa.md` (PA-1 … PA-62 → mốc, BR, capability); nhắc PA trong specs/knowledge chuyển thành liên kết tới bảng ánh xạ; viết lại playbook phát hành, quy trình change; `ton-dong.md` thêm nợ dọn tên PA trong mã/test; ADR 0001 lưu trữ.
 

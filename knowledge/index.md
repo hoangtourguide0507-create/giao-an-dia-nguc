@@ -22,6 +22,7 @@ Bundle OKF v0.2. Hành vi kiểm thử được ở `/openspec/specs/`; tài li�
 * [0005 Giữ bảng mốc duyệt vN trong ADR 0001](decisions/0005-moc-duyet-giu-adr-0001.md) - Mỗi lần chủ repo duyệt và main được phát hành, thêm một dòng vN | SHA | ngày | nội dung vào docs/adr/0001-bo-nhanh-moc.md; "Duyệt lại vX" giữ như cũ.
 * [0006 Gộp vào main cục bộ trước, "Duyệt PA-x" chỉ chặn việc đẩy main; đặt tên change](decisions/0006-gop-cuc-bo-duyet-de-day.md) - Task gộp vào main trên máy khi review/QA xong; lệnh "Duyệt PA-x" là cổng đẩy main lên GitHub; change id pa-<số>-<động-từ>-<tên> từ PA-63, mã BR mới từ BR-51.
 * [0007 Bỏ cách duyệt theo phương án (PA), triển khai trực tiếp qua OpenSpec + OKF](decisions/0007-bo-pa-trien-khai-truc-tiep.md) - Không còn nhánh/mã PA, "Duyệt PA-x", "Duyệt lại vX" hay mốc vN; change OpenSpec mã động từ, chủ repo chỉ duyệt proposal, build xong và main xanh thì archive và đẩy main ngay.
+* [0008 Máy chưa có vai bám giáo án HLV, không tự soạn giáo án](decisions/0008-may-chua-vai-bam-giao-an-hlv.md) - Chỉ máy HLV soạn giáo án; máy HV và máy chưa vai chỉ nhận giáo án HLV gửi.
 
 # Domain
 
