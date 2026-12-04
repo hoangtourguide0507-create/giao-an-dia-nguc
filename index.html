@@ -1649,12 +1649,17 @@ const METRICS = [
   { k: 'waist', label: 'Vòng eo', unit: 'cm', dec: 1, good: -1 },
   { k: 'visceral', label: 'Mỡ nội tạng', unit: 'mức', dec: 0, good: -1 }
 ];
+const guessMethod = name => /tạ đơn|dumbbell/i.test(name || '') ? 'ta-tay' : /máy|machine|cáp|cable|smith|pulldown|leg press|đạp đùi/i.test(name || '') ? 'may' : 'khac';
+function methodTag(ex) {
+  const t = ex && ex.method === 'ta-tay' ? 'Tạ tay' : ex && ex.method === 'may' ? (ex.mname || 'Máy') : '', m = ex ? machineOf(ex) : null;
+  return t ? esc(t) + (m ? ` (${esc(m.name)})` : '') : '';
+}
 function newEx(name) {
   const lib = LIB.find(l => l[0] === name);
   const type = lib ? lib[2] : 'upper';
   return { id: uid(), name, muscle: lib ? lib[1] : 'Khác', zone: lib ? (LIBZ[name] || null) : undefined, type, sets: 3, repTarget: 10, repMin: 8, repMax: 12, dropSet: false,
     ...(/plank/i.test(name) ? { repMin: 20, repTarget: 30, repMax: 60 } : {}),   /* BR-46: bài tính giây */
-    step: /tạ đơn|dumbbell/i.test(name) ? 2 : TYPES[type].step, rest: TYPES[type].rest, setup: '', photos: [], currentKg: null, targetKg: null, kgSetAt: null, warmup: true, restV: 2, each: /tạ đơn|dumbbell/i.test(name) };
+    step: /tạ đơn|dumbbell/i.test(name) ? 2.5 : TYPES[type].step, method: guessMethod(name), rest: TYPES[type].rest, setup: '', photos: [], currentKg: null, targetKg: null, kgSetAt: null, warmup: true, restV: 2, each: /tạ đơn|dumbbell/i.test(name) };
 }
 function migrateEx(ex) {
   if (typeof BW_OLD !== 'undefined' && BW_OLD[ex.name]) ex.name = BW_OLD[ex.name];   /* đổi tên bài tại nhà cũ (bỏ chữ "tự trọng") */
@@ -1787,10 +1792,27 @@ const repsAt = (h, W) => h.sets.filter(s => (s.kg || 0) >= W).reduce((a, s) => a
 const setsStr = sets => sets.map(s => `${fmt(s.kg)}×${s.reps}`).join(' · ');
 const bestE1 = h => Math.max(0, ...h.sets.map(s => e1rm(s.kg || 0, s.reps)));
 const volOf = h => mul(h) * (h.sets.reduce((a, s) => a + (s.kg || 0) * s.reps, 0) + (h.drop ? (h.drop.kg || 0) * h.drop.reps : 0));
+/* ---- Bảng khối lượng theo phương pháp tập (máy cụ thể hoặc tạ tay) ----
+   Máy học viên chọn cho bài có bảng cố định (rungs) thì làm tròn, tăng giảm, khởi động bám các mức trong bảng; bảng tự do hoặc chưa chọn máy dùng nấc nhỏ (ex.step) như cũ. */
+const DB_RUNGS = Array.from({ length: 20 }, (_, i) => (i + 1) * 2.5);   /* tạ tay mặc định 2,5 … 50 kg mỗi tay */
+const validRungs = a => Array.isArray(a) && a.length >= 1 && a.length <= 60 && a.every((x, i) => typeof x === 'number' && isFinite(x) && x > 0 && (!i || x > a[i - 1]));
+const machineOf = ex => { const id = ex && state.machinePick ? state.machinePick[ex.id] : null; return id ? (state.machines || []).find(m => m.id === id) || null : null; };
+function rungsOf(ex) {
+  if (!ex) return null;
+  const m = machineOf(ex); if (m) return m.mode === 'bang' && validRungs(m.rungs) ? m.rungs : null;
+  return ex.method === 'ta-tay' ? DB_RUNGS : null;
+}
+function snapRung(R, v) { let best = R[0]; for (const r of R) if (Math.abs(r - v) < Math.abs(best - v) - 1e-9) best = r; return best; }   /* hoà thì lấy mức thấp */
+const nextRung = (R, v) => { const r = R.find(x => x > v + 1e-9); return r != null ? r : r2(v + (R.length > 1 ? R[R.length - 1] - R[R.length - 2] : R[0])); };
+const prevRung = (R, v) => { for (let i = R.length - 1; i >= 0; i--) if (R[i] < v - 1e-9) return R[i]; return 0; };
+const rnd = (ex, v) => { const R = rungsOf(ex); return R ? (v > 0 ? snapRung(R, v) : 0) : roundStep(v, ex.step); };
+const downKg = (ex, W) => { const R = rungsOf(ex); return R ? prevRung(R, W) : roundStep(Math.max(0, W - (ex.step || 1)), ex.step); };
+const floorKg = (ex, v) => { const R = rungsOf(ex); if (R) { let k = 0; for (const r of R) if (r <= v + 1e-9) k = r; return k; } const st = ex.step > 0 ? ex.step : 1; return Math.max(0, r2(Math.floor(v / st + 1e-9) * st)); };
 function roundStep(v, step) { step = step > 0 ? step : 1; return Math.max(0, r2(Math.round(v / step) * step)); }
 /* mỗi lần lên đúng 1 nấc tạ của máy (bước tăng của bài), không tính theo % */
 /* BR-44.2: mức tăng theo chuẩn (quy tắc 2-for-2, NSCA/CSCS): thân trên 1–2,5 kg, thân dưới 2,5–5 kg, 2–10% mức đang tập; tối thiểu 1 nấc */
 function incFor(ex, W) {
+  const R = rungsOf(ex); if (R) return r2(nextRung(R, W) - W);   /* bảng cố định: tăng đúng một mức, không áp trần 10% vì mức đã là nấc nhỏ nhất có thật */
   const st = ex.step > 0 ? ex.step : 1, db = ex.each || isDb(ex);
   let inc = db ? 2 : ex.type === 'lower' ? (W >= 40 ? 5 : 2.5) : ex.type === 'iso' ? (W >= 20 ? 2 : 1) : 2.5;
   const cap = W > 0 ? r2(Math.floor(W * 0.1 / st + 1e-9) * st) : Infinity;   /* không quá 10%, làm tròn xuống theo nấc */
@@ -1831,12 +1853,12 @@ function suggestBase(ex) {
   const fill = r => Array(ex.sets).fill(r);
   if (!H.length || manualOverride(ex, H)) {
     if (ex.currentKg != null) return { kind: 'start', label: 'BẮT ĐẦU', kg: ex.currentKg, reps: fill(tgt),
-      text: `Tập ở <strong>${fmt(ex.currentKg)} kg</strong>, mục tiêu ${ex.sets}×${tgt}. Đạt đủ là tuần sau tăng lên ${fmt(roundStep(ex.currentKg + incFor(ex, ex.currentKg), ex.step))} kg.` };
+      text: `Tập ở <strong>${fmt(ex.currentKg)} kg</strong>, mục tiêu ${ex.sets}×${tgt}. Đạt đủ là tuần sau tăng lên ${fmt(rnd(ex, ex.currentKg + incFor(ex, ex.currentKg)))} kg.` };
     return { kind: 'new', label: 'BUỔI ĐẦU', kg: null, reps: fill(tgt),
       text: `Chọn mức tạ làm được <strong>${tgt} rep</strong> mà vẫn còn dư 2–3 rep, hoặc điền “Mức tạ đang tập” trong Giáo án.` };
   }
   const W = wt(H[0]);
-  if (isDeload()) { const kg = roundStep(W * 0.9, ex.step); return { kind: 'deload', label: 'DELOAD', kg, base: W, reps: fill(tgt),
+  if (isDeload()) { const kg = rnd(ex, W * 0.9); return { kind: 'deload', label: 'DELOAD', kg, base: W, reps: fill(tgt),
     text: `Tuần deload: <strong>${fmt(kg)} kg</strong>, vẫn giữ nguyên số set. Tuần sau quay lại ${fmt(W)} kg.` }; }
   return state.settings.progMode === 'double' ? suggestDouble(ex, H, W) : suggestLinear(ex, H, W);
 }
@@ -1850,7 +1872,7 @@ function suggest(ex) {
 }
 function suggestP(ex) {
   const sg = suggestBase(ex), pi = painOf(ex); if (!pi) return sg;
-  const p = pi.p, area = esc(p.area.toLowerCase()), st = ex.step > 0 ? ex.step : 1, ref = sg.kind === 'deload' && sg.base > 0 ? sg.base : sg.kg, low = ref > 0 ? Math.max(0, r2(Math.floor(ref * 0.8 / st + 1e-9) * st)) : sg.kg; /* deload + đau lấy mức giảm thấp hơn = min(90%, 80%) của mức gốc = 80% mức gốc, không nhân dồn 0,9×0,8 */
+  const p = pi.p, area = esc(p.area.toLowerCase()), st = ex.step > 0 ? ex.step : 1, ref = sg.kind === 'deload' && sg.base > 0 ? sg.base : sg.kg, low = ref > 0 ? floorKg(ex, ref * 0.8) : sg.kg; /* deload + đau lấy mức giảm thấp hơn = min(90%, 80%) của mức gốc = 80% mức gốc, không nhân dồn 0,9×0,8 */
   if (pi.kind === 'return') return { ...sg, kind: 'pain', label: 'QUAY LẠI', kg: low, pain: p,
     text: `Mới hết đau ${area}: buổi đầu quay lại tập khoảng 80%${low > 0 ? ` còn <strong>${fmt(low)} kg</strong>` : ''}, sau đó tăng dần như bình thường. Đau lại thì dừng bài.` };
   if (p.level >= 2) return { ...sg, kind: 'pain', label: 'NÊN BỎ', skip: true, pain: p,
@@ -1863,7 +1885,7 @@ function suggestLinear(ex, H, W) {
   const ok = h => h.sets.filter(s => (s.kg || 0) >= W && s.reps >= tgt).length >= ex.sets;
   const low = h => h.sets.some(s => (s.kg || 0) >= W && s.reps < ex.repMin);
   const need = (PACE[state.settings.pace] || PACE.std).need;
-  const nextKg = roundStep(W + incFor(ex, W), ex.step);
+  const nextKg = rnd(ex, W + incFor(ex, W));
   /* có set hỏng rep thì giữ thêm 1 buổi; mọi set đều dễ thì không phải chờ buổi thứ 2 */
   const wsA = a.sets.filter(x => !x.dr), failA = wsA.some(x => x.ef === 'f'), easyA = wsA.length > 0 && wsA.every(x => x.ef === 'e');
   if (ok(a) && failA) return { kind: 'hold', label: 'GIỮ', kg: W, reps: fill(tgt), failHold: true, text: `Đủ ${ex.sets}×${tgt} ở ${fmt(W)} kg nhưng có set <strong>hỏng rep</strong>. Giữ mức này thêm 1 buổi cho chắc rồi mới lên ${fmt(nextKg)} kg.` };
@@ -1877,11 +1899,11 @@ function suggestLinear(ex, H, W) {
   }
   if (ok(a)) return { kind: 'almost', label: 'SẮP TĂNG', kg: W, next: nextKg, reps: fill(tgt), text: `Đạt đủ rep 1 tuần. Đạt thêm 1 tuần ở <strong>${fmt(W)} kg</strong> là lên ${fmt(nextKg)} kg (tốc độ Thận trọng).` };
   if (c && wt(b) === W && wt(c) === W && !ok(b) && !ok(c) && repsAt(a, W) <= repsAt(c, W)) {
-    const kg = roundStep(W * 0.9, ex.step);
+    const kg = rnd(ex, W * 0.9);
     return { kind: 'down', label: 'GIẢM', kg, reps: fill(tgt), text: `3 buổi liền chưa tiến bộ ở ${fmt(W)} kg. Giảm khoảng 10% còn <strong>${fmt(kg)} kg</strong>, tăng dần lại, hoặc đổi biến thể bài.` };
   }
   if (low(a) && b && wt(b) === W && low(b)) {
-    const kg = roundStep(Math.max(0, W - (ex.step || 1)), ex.step);
+    const kg = downKg(ex, W);
     return { kind: 'down', label: 'GIẢM', kg, reps: fill(tgt), text: `2 buổi liền có set dưới ${ex.repMin} rep. Giảm 1 nấc còn <strong>${fmt(kg)} kg</strong> để giữ form chuẩn.` };
   }
   const reps = Array.from({ length: ex.sets }, (_, i) => Math.min(tgt, ((a.sets[i] || a.sets[a.sets.length - 1]).reps || ex.repMin) + 1));
@@ -1891,12 +1913,12 @@ function suggestDouble(ex, H, W) {
   const [a, b, c] = H, fill = r => Array(ex.sets).fill(r);
   const top = h => h.sets.filter(s => (s.kg || 0) >= W && s.reps >= ex.repMax).length >= ex.sets;
   const low = h => h.sets.some(s => (s.kg || 0) >= W && s.reps < ex.repMin);
-  if (top(a) && b && wt(b) === W && top(b)) { const kg = roundStep(W + incFor(ex, W), ex.step);
+  if (top(a) && b && wt(b) === W && top(b)) { const kg = rnd(ex, W + incFor(ex, W));
     return { kind: 'up', label: 'TĂNG TẠ', kg, prev: W, reps: fill(ex.repMin), text: `Đạt ${ex.repMax} rep mọi set trong 2 buổi liên tiếp. Lên <strong>${fmt(kg)} kg</strong>; rep tụt về khoảng ${ex.repMin} là bình thường.` }; }
   if (top(a)) return { kind: 'almost', label: 'SẮP TĂNG', kg: W, reps: fill(ex.repMax), text: `Đã đạt ${ex.repMax} rep mọi set. Giữ <strong>${fmt(W)} kg</strong> thêm 1 buổi; đạt lại là tăng tạ.` };
-  if (c && wt(b) === W && wt(c) === W && repsAt(a, W) <= repsAt(c, W)) { const kg = roundStep(W * 0.9, ex.step);
+  if (c && wt(b) === W && wt(c) === W && repsAt(a, W) <= repsAt(c, W)) { const kg = rnd(ex, W * 0.9);
     return { kind: 'down', label: 'GIẢM', kg, reps: fill(ex.repMax), text: `3 buổi liền chưa tăng rep ở ${fmt(W)} kg. Giảm khoảng 10% còn <strong>${fmt(kg)} kg</strong> rồi tăng dần lại.` }; }
-  if (low(a) && b && wt(b) === W && low(b)) { const kg = roundStep(Math.max(0, W - (ex.step || 1)), ex.step);
+  if (low(a) && b && wt(b) === W && low(b)) { const kg = downKg(ex, W);
     return { kind: 'down', label: 'GIẢM', kg, reps: fill(ex.repMin), text: `2 buổi liền có set dưới ${ex.repMin} rep. Giảm 1 nấc còn <strong>${fmt(kg)} kg</strong>.` }; }
   const reps = Array.from({ length: ex.sets }, (_, i) => Math.min(ex.repMax, ((a.sets[i] || a.sets[a.sets.length - 1]).reps || ex.repMin) + 1));
   return { kind: 'hold', label: 'GIỮ', kg: W, reps, text: `Giữ <strong>${fmt(W)} kg</strong>, cố thêm 1 rep mỗi set (mục tiêu ${ex.repMax}).` };
@@ -1917,9 +1939,9 @@ function roadmap(ex, weeks = 8) {
     const dl = isDl(i);
     let kg;
     if (i === 0) kg = dl0 ? sg.kg : base;
-    else if (dl) kg = roundStep(base * 0.9, ex.step);
+    else if (dl) kg = rnd(ex, base * 0.9);
     else {
-      if (!isDl(i - 1)) { streak++; if (streak >= pace.need) { base = roundStep(base + incFor(ex, base), ex.step); streak = 0; } }
+      if (!isDl(i - 1)) { streak++; if (streak >= pace.need) { base = rnd(ex, base + incFor(ex, base)); streak = 0; } }
       kg = base;
     }
     if (ex.targetKg && hitWeek == null && !dl && kg >= ex.targetKg) hitWeek = i;
@@ -2391,7 +2413,9 @@ const NB_EQ = [['máy Smith', 2.5], ['tạ đòn', 2.5], ['tạ đơn', 2], ['c�
 function nbName() { const n = ui.nb || {}; if (!n.mv) return ''; return n.mv + (n.va ? ' ' + n.va : '') + (n.eq ? ' ' + n.eq : ''); }
 function nbHtml() {
   const n = ui.nb || {}, ch = (k, arr) => `<div class="qpick">${arr.map(v => `<button type="button" data-act="nb" data-k="${k}" data-v="${esc(v)}" aria-pressed="${n[k] === v}">${esc(v)}</button>`).join('')}</div>`;
-  let h = `<div class="nbl">1 · Vùng cơ</div><div class="zpick">${ZONES.map(([b, zs]) => `<div class="zrow"><span class="zb">${b}</span><div class="qpick">${zs.map(([z]) => `<button type="button" data-act="nbz" data-v="${esc(z)}" aria-pressed="${n.z === z}">${esc(ZSHORT(b, z))}</button>`).join('')}</div></div>`).join('')}</div>`;
+  const am = ui.draft && ui.draft.altOf ? findEx(ui.draft.altOf) : null, mainB = am ? (ZBIG[zoneOf(am)] || am.muscle) : null;
+  const ZS = mainB ? [...ZONES.filter(([b]) => b === mainB), ...ZONES.filter(([b]) => b !== mainB)] : ZONES;   /* bài thay thế: cùng nhóm cơ chính xếp trước */
+  let h = `${am ? `<p class="fhint">Bài thay thế nên cùng nhóm cơ chính (${esc(mainB)}). Nhóm khác vẫn chọn được.</p>` : ''}<div class="nbl">1 · Vùng cơ</div><div class="zpick">${ZS.map(([b, zs]) => `<div class="zrow"><span class="zb">${b}</span><div class="qpick">${zs.map(([z]) => `<button type="button" data-act="nbz" data-v="${esc(z)}" aria-pressed="${n.z === z}">${esc(ZSHORT(b, z))}</button>`).join('')}</div></div>`).join('')}</div>`;
   if (!n.z) return h + `<p class="fhint">Chọn vùng cơ để xem các bài có sẵn.</p>`;
   const L = LIB2.filter(x => x[1] === n.z), dd = ui.draft && ui.draft.isNew && !ui.draft.altOf ? findDay(ui.draft.dayId) : null;   /* BR-39.8: dụng cụ đang có trong ngày xếp trước */
   const eqs = new Set(dd ? dd.exercises.map(e => eqOf(e.name)).filter(Boolean) : []), inDay = new Set(dd ? dd.exercises.flatMap(e => [e.name, ...(e.alts || []).map(a => a.name)]) : []);
@@ -2407,7 +2431,8 @@ function applyLibPick(name) {
   const ty = $('#f-type'); if (ty && ty.value !== lib[2]) { ty.value = lib[2]; ty.dispatchEvent(new Event('change', { bubbles: true })); }
   if ($('#f-warm')) $('#f-warm').checked = true;
   const db = /tạ đơn|dumbbell/i.test(name); if ($('#f-each')) { $('#f-each').checked = db; $$('.u-kg').forEach(x => x.textContent = db ? 'kg/tay' : 'kg'); }
-  if ($('#f-step')) $('#f-step').value = fmtIn(db ? 2 : TYPES[lib[2]].step);
+  if ($('#f-step')) $('#f-step').value = fmtIn(db ? 2.5 : TYPES[lib[2]].step);
+  if ($('#f-method')) $('#f-method').value = guessMethod(name);
   $$('[data-act="zlib"]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === name));
 }
 /* vùng cơ 4 tuần qua: tìm vùng bị bỏ quên */
@@ -2471,6 +2496,14 @@ function angleName(name, fam, key) {   /* tên bài sau khi đổi góc: ưu ti�
 const SECZ = { 'Ngực trên': ['Vai trước', 'Tay sau đầu ngoài'], 'Ngực giữa': ['Vai trước', 'Tay sau đầu ngoài'], 'Ngực dưới': ['Tay sau đầu ngoài', 'Vai trước'], 'Vai trước': ['Tay sau đầu ngoài', 'Vai giữa'],
   'Xô': ['Bắp tay trước', 'Lưng giữa'], 'Lưng giữa': ['Bắp tay trước', 'Vai sau'], 'Đùi trước': ['Mông lớn'], 'Đùi sau': ['Mông lớn'], 'Mông lớn': ['Đùi sau'], 'Lưng dưới': ['Đùi sau', 'Mông lớn'], 'Tay sau đầu ngoài': ['Ngực giữa', 'Vai trước'] };
 const secOf = ex => ex.type === 'iso' ? [] : (SECZ[zoneOf(ex)] || []).filter(z => z !== zoneOf(ex));
+/* nhóm cơ phụ (nhóm lớn) của bài: ex.sec nếu HLV đã lưu, ngược lại suy ra từ vùng phụ (SECZ); tối đa 3, khác nhóm chính */
+const secLine = ex => { const g = secGroups(ex); return `Chính: ${esc(ex.muscle)}${g.length ? ' · Phụ: ' + esc(g.join(', ')) : ''}`; };
+const secGroups = ex => {
+  if (!ex) return [];
+  const main = ex.zone ? ZBIG[ex.zone] || ex.muscle : ex.muscle;
+  const src = Array.isArray(ex.sec) ? ex.sec : secOf(ex).map(z => ZBIG[z]);
+  return [...new Set(src.filter(g => MUSCLES.includes(g) && g !== 'Khác' && g !== main && g !== ex.muscle))].slice(0, 3);
+};
 function dayLoad(exs) {
   const z = {}, g = k => z[k] || (z[k] = { d: 0, s: 0, n: 0 });
   for (const e of exs || []) { const m = zoneOf(e); if (!m) continue; const n = +e.sets || 0, v = g(m); v.d += n; v.n++; for (const s of secOf(e)) g(s).s += n / 2; }
@@ -2500,6 +2533,21 @@ function missingZones(day, days) {   /* BR-39.8: vùng chính còn trống của
 }
 const ALTF = { press: ['fly', 'cfly', 'tri'], fly: ['press', 'cfly'], cfly: ['fly', 'press'], pull: ['sap'], sap: ['pull'], ohp: ['front'], front: ['ohp'], row: ['rear'] };
 const AXO = { 'Góc': 0, 'Dụng cụ': 1, 'Động tác': 2, 'Tay cầm': 3, 'Biến thể': 4 };
+/* gợi ý giáo án theo ngày (nhắc mềm, không chặn). Ngưỡng là suy luận từ khối lượng set, độ tin cậy thấp đến trung bình: ghi rõ là gợi ý của app */
+const RULE_MIN = 3, RULE_MAX = 8, RULE_SAME = 4;
+function planRules(day) {
+  const ex = (day && day.exercises) || [], n = ex.length, out = [];
+  if (!n) return out;
+  if (n < RULE_MIN) out.push({ kind: 'it', dayId: day.id, n });
+  if (n > RULE_MAX) out.push({ kind: 'nhieu', dayId: day.id, n });
+  const by = {}; for (const e of ex) by[e.muscle] = (by[e.muscle] || 0) + 1;
+  for (const m of Object.keys(by).sort()) if (m !== 'Khác' && by[m] >= RULE_SAME) out.push({ kind: 'don-nhom', dayId: day.id, muscle: m, n: by[m] });
+  return out;
+}
+const ruleSig = days => (days || []).flatMap(d => planRules(d).map(r => `${r.dayId}:${r.kind}${r.muscle ? ':' + r.muscle : ''}`)).sort().join('|');
+const ruleText = (r, day) => r.kind === 'it' ? [`Ngày ${day.name}: ${r.n} bài, buổi hơi ít`, `Thường từ ${RULE_MIN} bài trở lên là vừa một buổi.`]
+  : r.kind === 'nhieu' ? [`Ngày ${day.name}: ${r.n} bài, buổi dài và khó giữ chất lượng`, `Thường không quá ${RULE_MAX} bài một buổi; cân nhắc chia sang ngày khác.`]
+  : [`Ngày ${day.name}: ${r.n} bài cùng nhóm ${r.muscle}`, 'Dồn nhiều bài vào một nhóm cơ trong một ngày; cân nhắc chia bớt sang ngày khác.'];
 function variantsOf(ex, day, days) {   /* BR-39.9: cùng động tác, đổi góc / dụng cụ / tay cầm; hoặc đổi kiểu động tác cùng vùng */
   const f = famOf(ex), z0 = zoneOf(ex), eq = eqOf(ex.name), all = (day && day.exercises) || [];
   const miss = new Set(day ? missingZones(day, days).filter(m => !m.elsewhere).map(m => m.zone) : []);
@@ -2992,9 +3040,9 @@ function warmSets(ex, W, kind) {
   const st = ex.step > 0 ? ex.step : 1;
   const scheme = kind === 'feel' ? [[0.6, 8]] : ex.type === 'iso' ? [[0.5, 12], [0.7, 6]] : W >= 40 ? [[0.5, 10], [0.7, 5], [0.85, 2]] : [[0.5, 10], [0.75, 5]];
   const out = [];
-  for (const [p, r] of scheme) { const kg = roundStep(W * p, st); if (kg > 0 && kg < W && !out.some(o => o.kg === kg)) out.push({ kg, reps: r }); }
+  for (const [p, r] of scheme) { const kg = rnd(ex, W * p); if (kg > 0 && kg < W && !out.some(o => o.kg === kg)) out.push({ kg, reps: r }); }
   /* tạ quá nhẹ so với bước tăng: vẫn có 1 set khởi động ở nấc thấp hơn, hoặc nấc nhẹ nhất */
-  if (!out.length) { const kg = r2(Math.floor((W - 1e-9) / st) * st); out.push({ kg: kg > 0 ? kg : Math.min(W, st), reps: 12, light: !(kg > 0) }); }
+  if (!out.length) { const R = rungsOf(ex), kg = R ? prevRung(R, W) : r2(Math.floor((W - 1e-9) / st) * st); out.push({ kg: kg > 0 ? kg : Math.min(W, R ? R[0] : st), reps: 12, light: !(kg > 0) }); }
   return out;
 }
 /* mức tạ làm việc để tính khởi động: set đầu có số kg, nếu chưa có thì lấy gợi ý hoặc lần tập trước */
@@ -3086,7 +3134,8 @@ const isDrop = x => !!(x && x.dr);
 const workSets = en => en.sets.filter(x => !x.dr);
 function dropKgs(ex, base) {
   const st = ex.step > 0 ? ex.step : 1; let prev = base;
-  return DROP_PCT.map(p => { if (!(base > 0)) return null; let kg = roundStep(base * p, st); if (kg >= prev) kg = r2(prev - st); kg = Math.max(0, kg); prev = kg; return kg; });
+  const R = rungsOf(ex);
+  return DROP_PCT.map(p => { if (!(base > 0)) return null; let kg = rnd(ex, base * p); if (kg >= prev) kg = R ? prevRung(R, prev) : r2(prev - st); kg = Math.max(0, kg); prev = kg; return kg; });
 }
 function makeDrops(ex, base) { return dropKgs(ex, base).map((kg, k) => ({ kg, reps: DROP_REPS, done: false, dr: k + 1 })); }
 /* mức tạ chính đổi: các set drop chưa tập và chưa tự sửa sẽ tính lại theo */
@@ -3561,6 +3610,11 @@ function balHtml(d) {
   if (W.length > 2) h += `<p class="bal-more">+${W.length - 2} cảnh báo khác</p>`;
   return h + `<button type="button" class="bal-lnk bal-ack" data-act="bal-ack" data-day="${d.id}">Đã hiểu, ẩn cảnh báo của ngày này</button>`;
 }
+function rulesHtml(d) {
+  if (planLocked()) return '';
+  const R = planRules(d); if (!R.length) return '';
+  return R.map(r => { const [t, p] = ruleText(r, d); return `<div class="bal-w bw-rule"><span class="wi">i</span><div><b>${esc(t)}</b><p>${esc(p)} Đây là gợi ý của app, không phải khuyến nghị chính thức.</p></div></div>`; }).join('');
+}
 function angTagHtml(ex) { const os = angOpts(ex); if (!os.length) return ''; const o = os.find(a => a[0] === angleOf(ex)); return o ? `<span class="angm">${esc(o[1])} → ${esc(zoneOf(ex) || o[2])}</span>` : ''; }
 function angBoxHtml(d) {
   const os = angOpts(d); if (!os.length) return ''; const cur = angleOf(d);
@@ -3568,6 +3622,7 @@ function angBoxHtml(d) {
 }
 function angRefresh() { const box = $('#f-angbox'), d = ui.draft; if (!box || !d) return; box.innerHTML = angBoxHtml({ ...d, name: ($('#f-name') || {}).value || d.name, zone: ($('#f-zone') || {}).value || null, type: ($('#f-type') || {}).value || d.type }); }
 function balPrev() {   /* BR-39.4: xem trước số set theo vùng khi thêm/sửa bài */
+  secRefresh();
   const box = $('#bal-prev'), d = ui.draft; if (!box) return; box.innerHTML = '';
   if (!d || d.altOf || planLocked()) return; const day = findDay(d.dayId); if (!day) return;
   const nm = (($('#f-name') || {}).value || '').trim(), zn = ($('#f-zone') || {}).value || null; if (!nm && !zn) return;
@@ -3667,12 +3722,12 @@ function viewPlan() {
       <span class="pnum">${String(pos + 1).padStart(2, '0')}</span>
       <span class="t"><b>${esc(d.name)}</b><span class="pmeta">${d.exercises.length} bài · ${d.exercises.reduce((a, e) => a + e.sets + (e.dropSet ? 3 : 0), 0)} set · ${minTxt(dayEst(d.exercises))}</span>
         ${ms.length ? `<span class="pmus">${ms.slice(0, 4).map(m => `<i>${esc(m)}</i>`).join('')}</span>` : ''}</span>
-      <span class="pside">${balWarnN(d) ? `<span class="balb">${balWarnN(d)} cảnh báo</span>` : ''}${isBest ? '<span class="ptag">Gợi ý</span>' : ''}${st ? `<span class="rs ${st.k}">${st.t}</span>` : ''}${nUp ? `<span class="upb">▲ ${nUp} lên tạ</span>` : ''}<span class="last">${ls ? ago(ls.date) : 'Chưa tập'}</span></span>${ICON.chev}</button>`;
+      <span class="pside">${balWarnN(d) ? `<span class="balb">${balWarnN(d)} cảnh báo</span>` : ''}${!planLocked() && planRules(d).length ? `<span class="balb">${planRules(d).length} gợi ý</span>` : ''}${isBest ? '<span class="ptag">Gợi ý</span>' : ''}${st ? `<span class="rs ${st.k}">${st.t}</span>` : ''}${nUp ? `<span class="upb">▲ ${nUp} lên tạ</span>` : ''}<span class="last">${ls ? ago(ls.date) : 'Chưa tập'}</span></span>${ICON.chev}</button>`;
     if (!open && d.exercises.length) h += `<div class="segbar" aria-hidden="true">${sgs.map((g, j) => `<i class="${g.kind}" style="--j:${j}"></i>`).join('')}</div>`;
     if (open) {
       const mus = ms.filter(m => !NOREC.includes(m));
       if (mus.length) h += `<div class="mpain"><span class="mpain-h">Cơ chưa hồi phục? Chạm để báo, chạm lại để bỏ</span><div class="mpain-l">${mus.map(m => { const on = musclePainOf(m); return `<button type="button" class="mp ${on ? 'on' : ''}" data-act="mpain" data-m="${esc(m)}" aria-pressed="${!!on}">${esc(m)}${on ? ` · chưa phục hồi · ${hrsAgo(on.at)}` : ''}</button>`; }).join('')}</div></div>`;
-      h += balHtml(d);   /* BR-39.4–39.6 */
+      h += balHtml(d) + rulesHtml(d);   /* BR-39.4–39.6; gợi ý giáo án */
       h += `<ol class="exl">`;
       d.exercises.forEach((ex, j) => {
         const b = baseKg(ex), sg = sgs[j], alts = ex.alts || [], openA = !!(ui.altOpen || {})[ex.id], due = rotDue(ex), pick = due ? rotPick(ex) : null;
@@ -3680,7 +3735,7 @@ function viewPlan() {
         if (slotName(ex) || alts.length) h += `<div class="slotl">${esc(slotName(ex) || ex.muscle)}${due ? `<button type="button" class="rot" data-act="rot-open">⟳ Đến lúc đổi bài</button>` : ''}</div>`;
         const sub = b == null ? '<span class="none">Điền mức tạ</span>' : SG_TAG[sg.kind] && sg.kind !== 'start' ? `<span class="sgs">${sgShort(ex, sg)}</span>` : ex.targetKg ? `<span style="color:var(--muted)">mục tiêu ${fmt(ex.targetKg)}</span>` : '';   /* BR-44.3 */
         h += `<div class="exr"><span class="exn">${j + 1}</span><button type="button" class="exr-main" data-act="edit-ex" data-day="${d.id}" data-id="${ex.id}">${thumbHtml(ex)}
-          <span class="t"><span class="n">${esc(ex.name)}${ex.each ? '<span class="dbtag">MỖI TAY</span>' : ''}${ex.hold ? ' <span class="chip">HLV khoá</span>' : ''}</span><span class="m">${esc(ex.muscle)} · ${ex.sets}×${ex.repTarget}${ex.dropSet ? ' + 3 drop' : ''} · nghỉ ${fmtDur(restOf(ex) * 1000)}</span>${ex.hlvNote ? `<span class="m">HLV: ${esc(ex.hlvNote)}</span>` : ''}${angTagHtml(ex)}</span>
+          <span class="t"><span class="n">${esc(ex.name)}${ex.each ? '<span class="dbtag">MỖI TAY</span>' : ''}${ex.hold ? ' <span class="chip">HLV khoá</span>' : ''}</span><span class="m">${secLine(ex)}${methodTag(ex) ? ' · ' + methodTag(ex) : ''} · ${ex.sets}×${ex.repTarget}${ex.dropSet ? ' + 3 drop' : ''} · nghỉ ${fmtDur(restOf(ex) * 1000)}</span>${ex.hlvNote ? `<span class="m">HLV: ${esc(ex.hlvNote)}</span>` : ''}${angTagHtml(ex)}</span>
           <span class="exr-kg"><b>${kgHtml(b, ex)}</b>${sub}${spark(ex)}</span></button>
           <div class="mv"><button type="button" data-act="move-ex" data-day="${d.id}" data-id="${ex.id}" data-d="-1" aria-label="Đưa lên" ${j === 0 ? 'disabled' : ''}>${ICON.up}</button>
           <button type="button" data-act="move-ex" data-day="${d.id}" data-id="${ex.id}" data-d="1" aria-label="Đưa xuống" ${j === d.exercises.length - 1 ? 'disabled' : ''}>${ICON.down}</button></div></div>`;
@@ -3813,6 +3868,14 @@ function dayNameSheet(day) {
     <div class="sh-actions"><button class="btn gold big" data-act="save-day" data-id="${day ? day.id : ''}">Lưu</button><button class="btn ghost" data-act="close-sheet">Huỷ</button></div>`);
 }
 const restOpts = (v, type) => `<option value="0" ${!(v > 0) ? 'selected' : ''}>Tự động · ${fmtDur(restMode().rest[type || 'upper'] * 1000)} (nhịp ${restMode().label})</option>` + [...new Set([30, 45, 60, 75, 90, 120, 150, 180, 240, ...(v > 0 ? [+v] : [])])].sort((a, b) => a - b).map(s => `<option value="${s}" ${s === v ? 'selected' : ''}>${s < 60 ? s + ' giây' : fmtDur(s * 1000) + ' phút'}</option>`).join('');
+/* nhóm cơ chính (từ vùng cơ) và chip chọn nhóm cơ phụ trong form bài (máy HLV) */
+const secCur = d => d.secTouched ? (d.sec || []) : secGroups({ ...d, sec: undefined, zone: ($('#f-zone') || {}).value || d.zone, muscle: d.muscle });
+function secBoxHtml(d) {
+  const zn = ($('#f-zone') || {}).value || d.zone || (d.name ? zoneOf(d) : ''), main = ZBIG[zn] || d.muscle, cur = secCur({ ...d, zone: zn || undefined, muscle: main });
+  return `<div class="f"><span>Nhóm cơ chính · phụ <span class="unit">chính: ${esc(main && main !== 'Khác' ? main : 'chưa rõ')}</span></span>
+    <div class="chips" id="f-sec">${MUSCLES.filter(m => m !== 'Khác' && m !== main).map(m => `<button type="button" class="chip" data-act="sec-toggle" data-m="${esc(m)}" aria-pressed="${cur.includes(m)}">${esc(m)}</button>`).join('')}</div></div>`;
+}
+function secRefresh() { const box = $('#f-secbox'), d = ui.draft; if (!box || !d) return; readDraft(); box.innerHTML = secBoxHtml(d); }
 function exSheet() {
   const d = ui.draft; if (d.nameOrig === undefined) d.nameOrig = d.isNew ? '' : d.name;
   ui.nb = ui.nb || {}; if (!ui.nb.z) ui.nb.z = d.zone || (d.name ? zoneOf(d) : '') || '';
@@ -3827,6 +3890,10 @@ function exSheet() {
       ${am ? '' : `<label class="f full">Ô bài · kiểu động tác<input class="inp" id="f-slot" maxlength="40" value="${esc(d.slot || '')}" placeholder="Ví dụ: Kéo dọc, Chèo ngang, Đẩy ngực trên"></label>`}
       <datalist id="lib">${LIB.map(l => `<option value="${esc(l[0])}">`).join('')}</datalist>
       <label class="f full"><span>Vùng cơ <span class="unit">nhóm lớn tự tính</span></span>${zoneSelect(d.zone || (d.name ? zoneOf(d) : '') || '')}</label>
+      <div class="full" id="f-secbox">${secBoxHtml(d)}</div>
+      <label class="f full"><span>Phương pháp tập <span class="unit">máy cụ thể hoặc tạ tay</span></span><select class="inp" id="f-method"><option value="">Chưa chọn (như cũ)</option>${[['may', 'Máy'], ['ta-tay', 'Tạ tay'], ['khac', 'Khác (tạ đòn, không tạ…)']].map(([v, l]) => `<option value="${v}" ${d.method === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+      <label class="f full"><span>Tên loại máy <span class="unit">khi chọn Máy</span></span><input class="inp" id="f-mname" maxlength="40" value="${esc(d.mname || '')}" placeholder="Ví dụ: Máy đạp chân"></label>
+      ${!d.isNew && d.method && machineOf(d) ? `<p class="fhint">Học viên đang dùng: <b>${esc(machineOf(d).name)}</b> (chỉ đọc)</p>` : ''}
       <div class="full" id="f-angbox">${angBoxHtml(d)}</div><div class="full" id="bal-prev"></div>
     </div></div>
     ${isBw(d) ? bwLadderHtml(d, d.isNew ? null : d.id) : ''}<div class="fsec ${isBw(d) ? 'bwhide' : ''}"><span class="eyebrow">Mức tạ</span><div class="formgrid">
@@ -3867,7 +3934,7 @@ function readDraft() {
   d.sets = num(v('#f-sets')); d.repTarget = num(v('#f-rtgt')); d.repMin = num(v('#f-rmin'));
   if ($('#f-rmax')) d.repMax = num(v('#f-rmax'));
   d.step = num(v('#f-step')); d.rest = +v('#f-rest'); d.dropSet = $('#f-drop').checked; d.warmup = $('#f-warm').checked; d.setup = (v('#f-setup') || '').trim();
-  d.curIn = num(v('#f-cur')); d.targetKg = num(v('#f-tgt')); if ($('#f-slot')) d.slot = v('#f-slot'); if ($('#f-each')) d.each = $('#f-each').checked;
+  d.method = v('#f-method') || undefined; d.mname = (v('#f-mname') || '').trim(); d.curIn = num(v('#f-cur')); d.targetKg = num(v('#f-tgt')); if ($('#f-slot')) d.slot = v('#f-slot'); if ($('#f-each')) d.each = $('#f-each').checked;
   if ($('#f-hold')) { d.hold = $('#f-hold').checked; d.hlvNote = (v('#f-hlvnote') || '').trim(); }
 }
 function roadHtml(ex, r) {
@@ -4534,7 +4601,7 @@ function coachData(st) {
     const B = [...(state.body || [])].filter(e => e.weight != null).sort((a, b) => a.date.localeCompare(b.date));
     return { n7: w7.length, sets7, vol7, nMonth: mo.length, total: S.length, last, lastSt: last ? sessStats(last) : null, lastQ: last ? sessQuality(last) : null,gap: last ? daysBetween(last.date, today) : null, active: !!state.active,
       ups: sg.filter(x => x.sg.kind === 'up'), almost: sg.filter(x => x.sg.kind === 'almost'), downs: sg.filter(x => x.sg.kind === 'down'),
-      pains: activePains(), nDays: state.days.length, ask: state.planAsk ? state.planAsk.t : 0, w: B.length ? B[B.length - 1] : null };
+      pains: activePains(), nDays: state.days.length, ask: state.planAsk ? state.planAsk.t : 0, rsig: ruleSig(state.days), rseen: (state.settings.ruleSeen || []), w: B.length ? B[B.length - 1] : null };
   });
 }
 async function coachSheet() {
@@ -4601,13 +4668,16 @@ function viewTeam() {
     if (c.active) todo.push(['up', '▶', `${nm} đang tập`, 'Mở để ghi set cùng học viên', r.p.id]);
     if (c.gap == null && c.nDays) todo.push(['gold', '!', `${nm} chưa tập buổi nào`, 'Đưa thẻ QR để học viên nối máy và nhận giáo án', r.p.id, 'share']);
     else if (c.gap >= 4) todo.push(['red', c.gap, `Nhắc ${nm}: ${c.gap} ngày chưa tập`, c.last ? `Lần cuối ${esc(c.last.dayName)} · ${dm(c.last.date)}` : '', r.p.id]);
+    { const hv = hvOfPid(r.p.id), held = !!(hv && ((state.settings.sync || {}).planHold || {})[hv]);
+      if (held) todo.push(['gold', '!', `Giáo án của ${nm} chưa gửi · có điều cần xem`, 'Chạm để xem và chọn Vẫn gửi', r.p.id, 'rule-ask']);
+      else if (c.rsig && !c.rseen.includes(c.rsig)) todo.push(['gold', 'i', `Giáo án của ${nm} có ${c.rsig.split('|').length} điều cần xem`, 'Gợi ý của app về số bài mỗi ngày và nhóm cơ', r.p.id, 'rule']); }
     if (planAskOpen(r.p.id, c)) todo.push(['gold', '✉', `${nm} đang chờ giáo án`, 'Học viên đã nhắc · mở hồ sơ để soạn và gửi giáo án', r.p.id]);   /* xin@hv */
     if (c.pains.length) todo.push(['red', '⚠', `${nm} đang đau ${c.pains.map(x => esc(x.area.toLowerCase())).join(', ')}`, 'App đã tự giảm tạ / bỏ bài liên quan', r.p.id]);
     if (c.rot) todo.push(['gold', '⟳', `${nm}: ${c.rot} ô bài nên đổi`, 'Đã giữ bài chính hơn 6 tuần', r.p.id]);
     if (!c.wpOk && c.nDays && c.total) todo.push(['gold', '✎', `Duyệt kế hoạch tuần cho ${nm}`, 'Chọn trọng tâm và mức tạ tuần này', r.p.id, 'plan']);
   }
   h += `<div class="sec-head" style="margin-top:6px"><h3 class="h">Việc cần làm</h3><span class="chip">${todo.length}</span></div>`;
-  h += todo.length ? todo.slice(0, 8).map(([k, ic, t, sub, id, act]) => `<button type="button" class="todo" data-act="${act === 'plan' ? 'coach-plan' : 'switch-profile'}" data-id="${id}"><span class="ti ${k}">${ic}</span><span style="min-width:0"><b>${t}</b><span class="s">${sub}</span></span><span class="go">›</span></button>`).join('')
+  h += todo.length ? todo.slice(0, 8).map(([k, ic, t, sub, id, act]) => `<button type="button" class="todo" data-act="${act === 'plan' ? 'coach-plan' : act === 'rule' ? 'rule-open' : act === 'rule-ask' ? 'rule-ask' : 'switch-profile'}" data-id="${id}"><span class="ti ${k}">${ic}</span><span style="min-width:0"><b>${t}</b><span class="s">${sub}</span></span><span class="go">›</span></button>`).join('')
     : '<div class="empty" style="padding:16px">Không có gì cần xử lý. Đội đang tập tốt.</div>';
   // bảng xếp hạng
   const lb = ui.lb || 'vol', val = c => lb === 'n7' ? c.n7 : lb === 'vol' ? c.vol7 : c.up28;
@@ -4783,7 +4853,7 @@ function unb64u(str) { str = str.replace(/-/g, '+').replace(/_/g, '/'); while (s
 /* ===== Đồng bộ hai chiều HLV ⇄ học viên =====
    Chỉ đụng tới đúng một hồ sơ. Buổi tập cộng dồn theo mã, mức tạ theo buổi mới nhất,
    cấu trúc giáo án theo HLV, ảnh cộng dồn, xoá có ghi dấu để máy kia xoá theo. */
-const SYNC_STRUCT = ['name', 'muscle', 'zone', 'type', 'sets', 'repTarget', 'repMin', 'repMax', 'dropSet', 'step', 'rest', 'restV', 'setup', 'each', 'warmup', 'targetKg', 'hold', 'hlvNote', 'angle', 'bw'];
+const SYNC_STRUCT = ['name', 'muscle', 'zone', 'type', 'sets', 'repTarget', 'repMin', 'repMax', 'dropSet', 'step', 'rest', 'restV', 'setup', 'each', 'warmup', 'targetKg', 'hold', 'hlvNote', 'angle', 'bw', 'sec', 'method', 'mname'];
 const sRev = s => s.finishedAt || s.startedAt || 0;
 function strHash(s) { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(36) + '_' + s.length.toString(36); }
 /* mã băm cũ có dấu “.” (máy chủ Drive từ chối) → đổi sang “_”; cùng nội dung thì cùng mã mới */
@@ -4826,7 +4896,7 @@ function cleanEx(x) {
   const type = TYPES[x.type] ? x.type : 'upper', repMin = cNum(x.repMin, 1, 50, 8), repMax = Math.max(repMin, cNum(x.repMax, 1, 50, 12));
   return { i: (Array.isArray(x.i) ? x.i : []).map(v => cStr(v, 40)).filter(Boolean).slice(0, 12), name: cStr(x.name || 'Bài tập', 80), muscle: MUSCLES.includes(x.muscle) ? x.muscle : 'Khác', zone: x.zone == null ? x.zone : cStr(x.zone, 40), type,
     sets: cNum(x.sets, 1, 10, 3), repTarget: cNum(x.repTarget, repMin, 50, Math.min(repMax, 10)), repMin, repMax, dropSet: !!x.dropSet, step: cNum(x.step, 0.25, 50, TYPES[type].step),
-    rest: cNum(x.rest, 0, 600, 0), restV: 2, setup: cStr(x.setup, 1000), each: !!x.each, warmup: x.warmup == null ? true : !!x.warmup, targetKg: x.targetKg == null ? null : cNum(x.targetKg, 0, 1000, null), hold: !!x.hold, hlvNote: cStr(x.hlvNote, 300), angle: x.angle ? cStr(x.angle, 8) : undefined, bw: x.bw && BW[x.bw] ? x.bw : undefined,
+    rest: cNum(x.rest, 0, 600, 0), restV: 2, setup: cStr(x.setup, 1000), each: !!x.each, warmup: x.warmup == null ? true : !!x.warmup, targetKg: x.targetKg == null ? null : cNum(x.targetKg, 0, 1000, null), hold: !!x.hold, hlvNote: cStr(x.hlvNote, 300), angle: x.angle ? cStr(x.angle, 8) : undefined, method: ['may', 'ta-tay', 'khac'].includes(x.method) ? x.method : undefined, mname: x.mname ? cStr(x.mname, 40) : undefined, sec: Array.isArray(x.sec) ? [...new Set(x.sec.filter(g => MUSCLES.includes(g) && g !== 'Khác'))].slice(0, 3) : undefined, bw: x.bw && BW[x.bw] ? x.bw : undefined,
     currentKg: x.currentKg == null ? null : cNum(x.currentKg, 0, 1000, null), kgSetAt: x.kgSetAt ? cNum(x.kgSetAt, 0, 9e15, 0) : 0, fs: !!x.fs,
     ph: (Array.isArray(x.ph) ? x.ph : []).map(v => cStr(normHash(v), 30)).slice(0, 12), o: cStr(x.o, 40), ms: /^\d{4}-\d\d-\d\d$/.test(x.ms || '') ? x.ms : '', l: Array.isArray(x.l) ? x.l.slice(0, 20).map(cleanEx) : [] };
 }
@@ -5510,6 +5580,7 @@ async function hubApplyAsk(pid, rec) {
   if (isHlv() && ui.tab === 'home' && !ui.coachLoading) loadCoach();
 }
 /* mục "đang chờ giáo án" ở Phòng HLV: có lời nhắc mà giáo án chưa có ngày hoặc chưa gửi lại sau lời nhắc */
+const hvOfPid = pid => { const e = Object.entries((state.settings.sync || {}).map || {}).find(([, p]) => p === pid); return e ? e[0] : ''; };
 function planAskOpen(pid, c) {
   if (!c || !c.ask) return false;
   const sy = state.settings.sync || {}, e = Object.entries(sy.map || {}).find(([, p]) => p === pid), at = e && sy.planAt ? sy.planAt[e[0]] || 0 : 0;
@@ -5520,7 +5591,8 @@ function planAskOpen(pid, c) {
    Mỗi bản ghi mang thời điểm sửa (t): bản mới hơn thắng. Máy HV mới nối lấy lại từ máy chủ và gộp với dữ liệu đã nhập; máy HLV chỉ nhận. */
 const CT_MSG = 'Số đo và ảnh body do học viên tự cập nhật. HLV chỉ xem.';
 const bodyLocked = () => histLocked();
-const CT_KIND = new Set(['do@hv', 'anh@hv', 'ho-so@hv']);
+const CT_KIND = new Set(['do@hv', 'anh@hv', 'ho-so@hv', 'may@hv', 'may-chon@hv']);
+const CT_QUIET = new Set(['ho-so@hv', 'may@hv', 'may-chon@hv']);   /* loại bản ghi không báo HLV "vừa cập nhật số đo" */
 const bodyU = e => e.u || (e.date ? parseYmd(e.date).getTime() : 0);
 const photoU = p => p.u || p.t || 0;
 const ctFields = () => [...BCORE, 'visceral'];
@@ -5533,7 +5605,36 @@ const ctBox = st => { st.sync = st.sync || { sent: {}, gone: {} }; return st.syn
 /* HV xoá số đo / ảnh: ghi dấu xoá để gửi lên máy chủ (và để bản cũ từ máy chủ không sống lại) */
 function ctGone(key) { if (hubRole() === 'hv') ctBox(state).gone[key] = Date.now(); }
 /* nhận một bản ghi cơ thể vào st. own = máy học viên (gộp theo thời điểm sửa); không own = máy HLV (máy chủ thay hẳn). Trả true nếu st đổi */
+const ctMayD = m => JSON.stringify({ name: m.name, kind: m.kind, mode: m.mode, rungs: m.rungs || [] });
+const ctPickD = st => JSON.stringify(Object.fromEntries(Object.entries(st.machinePick || {}).sort(([a], [b]) => a < b ? -1 : 1)));
+/* máy tập của học viên (may@hv mỗi máy một bản ghi, may-chon@hv một bản chung): bản mới hơn thắng; HLV chỉ nhận */
+function ctApplyMay(st, rec, own) {
+  const C = ctBox(st); let J = {}; try { J = JSON.parse(rec.d) || {}; } catch (e) {}
+  st.machines = st.machines || [];
+  if (rec.k === 'may@hv') {
+    const key = 'm:' + rec.id, i = st.machines.findIndex(x => x.id === rec.id), cur = i >= 0 ? st.machines[i] : null;
+    if (own && !rec.xoa && C.gone[key] && C.gone[key] >= rec.t) return false;
+    if (rec.xoa) {
+      if (!cur) return false; if (own && (cur.u || 0) > rec.t) { delete C.sent[key]; return false; }
+      st.machines.splice(i, 1); const pk = { ...(st.machinePick || {}) }; for (const k of Object.keys(pk)) if (pk[k] === rec.id) delete pk[k]; st.machinePick = pk; return true;
+    }
+    const mode = J.mode === 'tu-do' ? 'tu-do' : 'bang', R = Array.isArray(J.rungs) ? J.rungs.map(Number) : [];
+    if (mode === 'bang' && !validRungs(R)) return false;
+    const m = { id: rec.id, name: cStr(J.name, 60), kind: J.kind === 'ta-tay' ? 'ta-tay' : 'may', mode, rungs: mode === 'bang' ? R : undefined, u: rec.t };
+    if (!m.name) return false;
+    if (cur && (cur.u || 0) >= rec.t) { if (own && cur.u > rec.t) delete C.sent[key]; return false; }
+    if (i >= 0) st.machines[i] = m; else st.machines.push(m);
+    if (own) C.sent[key] = strHash(ctMayD(m));
+    return true;
+  }
+  if ((st.machinePickU || 0) >= rec.t) { if (own && st.machinePickU > rec.t) delete C.sent.mc; return false; }
+  const pk = {}; for (const [k, v] of Object.entries(J).slice(0, 200)) if (typeof v === 'string' && k.length <= 40 && v.length <= 40) pk[k] = v;
+  st.machinePick = pk; st.machinePickU = rec.t;
+  if (own) C.sent.mc = strHash(ctPickD(st));
+  return true;
+}
 async function ctApply(st, rec, own, hvId) {
+  if (rec.k === 'may@hv' || rec.k === 'may-chon@hv') return ctApplyMay(st, rec, own);
   const sc = (st.sync = st.sync || { sent: {}, gone: {} }), C = ctBox(st), key = rec.k === 'do@hv' ? 'd:' + rec.id : rec.k === 'anh@hv' ? 'a:' + rec.id : 'hs';
   let J = {}; try { J = JSON.parse(rec.d) || {}; } catch (e) {}
   st.body = st.body || []; st.bodyPhotos = st.bodyPhotos || [];
@@ -5625,6 +5726,8 @@ async function hubCtPush() {
     const add = (k, id, t, d, key) => { const hs = strHash(d); if (C.sent[key] !== hs) recs.push({ k, id, t, vai: 'hv', d, key, hs }); };
     for (const e of state.body) add('do@hv', e.id, bodyU(e), ctBodyD(e), 'd:' + e.id);
     if (state.settings.height || state.settings.sex) add('ho-so@hv', 'ho-so', state.settings.bodyU || 1, ctProfD(state), 'hs');
+    for (const m of state.machines || []) add('may@hv', m.id, m.u || 1, ctMayD(m), 'm:' + m.id);
+    if (Object.keys(state.machinePick || {}).length || state.machinePickU) add('may-chon@hv', 'may-chon', state.machinePickU || 1, ctPickD(state), 'mc');
     const ph = state.bodyPhotos.filter(p => C.sent['a:' + p.id] !== strHash(ctPhotoD(p))).slice(0, 5);
     if (ph.length) {
       const co = await hubCall('/s/anh/co', { hv: sy.i, hs: ph.map(p => p.photoId) });
@@ -5638,10 +5741,10 @@ async function hubCtPush() {
         add('anh@hv', p.id, photoU(p), ctPhotoD(p), 'a:' + p.id);
       }
     }
-    for (const [key, t] of Object.entries(C.gone)) if (C.sent[key] !== 'x' + t) recs.push({ k: key[0] === 'd' ? 'do@hv' : 'anh@hv', id: key.slice(2), t, vai: 'hv', xoa: 1, d: '{}', key, hs: 'x' + t });
-    const backfill = !C.init, fresh = recs.filter(r => !r.xoa && r.k !== 'ho-so@hv');
+    for (const [key, t] of Object.entries(C.gone)) if (C.sent[key] !== 'x' + t) recs.push({ k: key[0] === 'd' ? 'do@hv' : key[0] === 'm' ? 'may@hv' : 'anh@hv', id: key.slice(2), t, vai: 'hv', xoa: 1, d: '{}', key, hs: 'x' + t });
+    const backfill = !C.init, fresh = recs.filter(r => !r.xoa && !CT_QUIET.has(r.k));
     for (let i = 0; i < recs.length; i += 20) {
-      const part = recs.slice(i, i + 20), last = part.filter(r => !r.xoa && r.k !== 'ho-so@hv').pop();
+      const part = recs.slice(i, i + 20), last = part.filter(r => !r.xoa && !CT_QUIET.has(r.k)).pop();
       let ev = null;
       if (!backfill && last) { let J = {}; try { J = JSON.parse(last.d); } catch (e) {} ev = { title: `${sy.ten || 'Học viên'} vừa cập nhật số đo`, body: last.k === 'anh@hv' ? 'Có ảnh body mới' : [J.weight != null ? `${fmt(J.weight)} kg` : '', J.bodyFat != null ? `mỡ ${fmt(J.bodyFat)}%` : ''].filter(Boolean).join(' · ') || 'Có số đo mới', tag: 'co-the' }; }
       const r = await hubCall('/s/ghi', { hv: sy.i, recs: part.map(({ key, hs, ...x }) => x), ev, backfill });
@@ -5654,8 +5757,24 @@ async function hubCtPush() {
   } catch (e) { sy.lastErr = Date.now(); /* mất mạng: lần sau */ } finally { ctBusy = false; }
 }
 function hubPlanSoon() { clearTimeout(hubPlanT); hubPlanT = setTimeout(hubPushPlans, 1500); }
+/* báo gợi ý giáo án một lần cho mỗi bộ gợi ý (chữ ký) của từng hồ sơ */
+async function ruleMarkSeen(pid, st, sig) {
+  st.settings = st.settings || {}; st.settings.ruleSeen = [...(st.settings.ruleSeen || []).filter(x => x !== sig), sig].slice(-20);
+  if (pid === profiles.active) { save(); return; }
+  st.updatedAt = Date.now(); await LDB.put('kv', stateKey(pid), clone(st));
+}
+async function ruleSheet(pid, hvId, auto) {
+  const st = await profState(pid); if (!st) return; const p = profiles.list.find(x => x.id === pid), nm = p ? p.name : 'học viên';
+  const items = st.days.flatMap(d => planRules(d).map(r => ruleText(r, d)));
+  if (!items.length) return;
+  if (auto && !$('#sheet').hidden) { toast(`Giáo án của ${nm} chưa gửi · có điều cần xem`); return; }
+  openSheet(`<h3 class="sh-title">Giáo án của ${esc(nm)} có ${items.length} điều cần xem</h3>
+    <div class="todo-sheet">${items.map(([t, q]) => `<div class="banner"><span class="bi">i</span><div><b>${esc(t)}</b><p>${esc(q)}</p></div></div>`).join('')}</div>
+    <p class="sh-text">Đây là gợi ý của app, không phải khuyến nghị chính thức. Bạn vẫn gửi được giáo án như hiện tại.</p>
+    <div class="sh-actions"><button class="btn gold big" data-act="rule-send" data-id="${esc(pid)}" data-hv="${esc(hvId)}">Vẫn gửi</button><button class="btn" data-act="rule-open" data-id="${esc(pid)}">Xem giáo án</button><button class="btn ghost" data-act="close-sheet">Đóng</button></div>`);
+}
 /* quiet: gửi giáo án lần đầu khi chuyển học viên, không báo */
-async function hubPushPlans(quiet) {
+async function hubPushPlans(quiet, force) {
   if (hubRole() !== 'hlv') return;
   const sy = state.settings.sync, H = sy.planH || {};
   /* mất mạng hoặc máy chủ lỗi: không báo lỗi, bản chưa gửi giữ lại để lần lưu sau thử tiếp */
@@ -5665,9 +5784,14 @@ async function hubPushPlans(quiet) {
       const plan = await serPlan(st, false, {}), h = planKey(plan);
       if (H[hvId] === h) continue;
       if (!plan.length && H[hvId] === undefined) { H[hvId] = h; sy.planH = H; continue; }   /* chưa từng đồng bộ mà trống: không gửi giáo án trống đè bản trên máy chủ */
+      if (!quiet && force !== hvId && !hvId.startsWith('sl:')) {   /* gợi ý giáo án chưa báo: giữ bản gửi, báo HLV một lần */
+        if (sy.planHold && sy.planHold[hvId] === h) continue;   /* đang giữ đúng bản này: chờ HLV chọn Vẫn gửi hoặc sửa giáo án */
+        const sig = ruleSig(st.days);
+        if (sig && !((st.settings && st.settings.ruleSeen) || []).includes(sig)) { await ruleMarkSeen(pid, st, sig); sy.planHold = { ...(sy.planHold || {}), [hvId]: h }; save(); ruleSheet(pid, hvId, true); continue; }
+      }
       const ev = quiet ? null : { title: 'HLV vừa cập nhật giáo án', body: 'Mở app để xem bản mới', tag: 'plan' };
       const r = await hubCall('/s/ghi', { hv: hvId, recs: [{ k: 'plan@hlv', id: 'plan', t: Date.now(), vai: 'hlv', d: JSON.stringify({ plan }) }], ev, backfill: !!quiet });
-      if (r.s === 200) { H[hvId] = h; sy.planH = H; sy.planAt = { ...(sy.planAt || {}), [hvId]: Date.now() }; save(); if (ui.tab === 'plan') render(true); }
+      if (r.s === 200) { H[hvId] = h; sy.planH = H; if (sy.planHold) { delete sy.planHold[hvId]; } sy.planAt = { ...(sy.planAt || {}), [hvId]: Date.now() }; save(); if (ui.tab === 'plan') render(true); }
     }
   } catch (e) { /* giáo án vẫn còn trên máy */ }
 }
@@ -5695,8 +5819,28 @@ const planLocked = () => hubRole() !== 'hlv';   /* chỉ máy HLV sửa giáo á
 const PLAN_ACTS = new Set(['tpl-open', 'tpl-use', 'home-plan', 'bw-level', 'neg-add', 'ang-pick', 'bal-fix', 'var-add', 'add-day', 'rename-day', 'del-day', 'move-day', 'move-ex', 'add-ex', 'add-alt', 'make-main', 'rot-open', 'rot-hold', 'rot-swap', 'onb-sample', 'onb-new', 'prof-copy', 'lib-open', 'other-open', 'save-ex', 'del-ex']);
 const askHtml = () => { if (hubRole() !== 'hv') return ''; const I = askInfo(state.settings, Date.now()); return `<div class="stack" style="margin-top:18px"><button class="btn gold big" data-act="ask-plan"${I.locked ? ' disabled' : ''}>Nhắc HLV gửi giáo án</button>${I.at && I.locked ? `<p class="meta" style="margin:0">${I.pending ? 'Sẽ gửi khi có mạng' : 'Đã nhắc HLV lúc ' + hhmm(I.at)}</p>` : ''}</div>`; };
 const waitPlanHtml = () => `<div class="hero pempty"><div class="h1" style="font-size:24px">Chờ HLV gửi giáo án</div><p class="meta">Giáo án do HLV của bạn soạn và gửi. ${hubRole() ? 'Khi có giáo án mới, app tự nhận trong vài giây.' : 'Quét mã QR HLV hoặc thẻ học viên để nhận giáo án.'}</p>${hubRole() ? '' : '<div class="stack" style="margin-top:18px"><button class="btn gold big" data-act="qr-scan">Quét mã QR HLV hoặc thẻ học viên</button></div>'}${askHtml()}</div>`;
+/* máy tập của học viên: chọn máy cho bài (học viên chỉ chỉnh phần này và mức tạ) */
+function machineRowHtml(ex) {
+  if (ex.method !== 'may' && ex.method !== 'ta-tay') return '';
+  const list = (state.machines || []).filter(m => m.kind === ex.method), cur = machineOf(ex);
+  return `<label class="f full" style="margin-top:12px"><span>Máy tập của bạn <span class="unit">${ex.method === 'ta-tay' ? 'tạ tay' : 'máy'}</span></span><select class="inp" id="f-machine" data-id="${ex.id}"><option value="">${ex.method === 'ta-tay' ? 'Tạ tay (bảng mặc định 2,5 kg)' : 'Chưa chọn máy'}</option>${list.map(m => `<option value="${esc(m.id)}" ${cur && cur.id === m.id ? 'selected' : ''}>${esc(m.name)}</option>`).join('')}</select></label>
+    <div class="row" style="gap:8px;margin-top:6px"><button type="button" class="btn sm" data-act="machine-new" data-id="${ex.id}">+ Thêm máy</button>${cur ? `<button type="button" class="btn sm ghost" data-act="machine-edit" data-id="${ex.id}" data-m="${esc(cur.id)}">Sửa bảng máy này</button>` : ''}</div>`;
+}
+const parseRungs = txt => String(txt || '').split(/[\s;]+/).filter(Boolean).map(x => Number(x.replace(',', '.')));
+function machineSheet(exId, mid) {
+  const ex = findEx(exId); if (!ex) return;
+  const m = mid ? (state.machines || []).find(x => x.id === mid) : null, kind = m ? m.kind : ex.method;
+  const rungs = m ? m.rungs : kind === 'ta-tay' ? DB_RUNGS : null;
+  openSheet(`<h3 class="sh-title">${m ? 'Sửa máy tập' : 'Thêm máy tập'}</h3><p class="sh-text">${kind === 'ta-tay' ? 'Tạ tay: các mức kg mỗi tay có ở phòng tập của bạn.' : 'Máy: các mức kg của máy. Máy gắn đĩa tuỳ ý thì chọn "Tự do".'} Bảng cố định thì gợi ý tăng giảm và khởi động chỉ rơi vào các mức này; số bạn gõ tay luôn được giữ.</p>
+    <label class="f full"><span>Tên máy</span><input class="inp" id="m-name" maxlength="60" value="${esc(m ? m.name : '')}" placeholder="${kind === 'ta-tay' ? 'Ví dụ: Tạ tay phòng A' : 'Ví dụ: Leg press phòng A'}"></label>
+    <label class="f full"><span>Bảng khối lượng</span><select class="inp" id="m-mode"><option value="bang" ${!m || m.mode === 'bang' ? 'selected' : ''}>Cố định (danh sách mức)</option><option value="tu-do" ${m && m.mode === 'tu-do' ? 'selected' : ''}>Tự do (gắn đĩa tuỳ ý)</option></select></label>
+    <label class="f full"><span>Các mức kg <span class="unit">cách nhau bằng dấu cách</span></span><input class="inp" id="m-rungs" inputmode="decimal" value="${esc(rungs ? rungs.map(fmtIn).join(' ') : '')}" placeholder="5 10 15 20 25 …"></label>
+    <div class="formgrid"><label class="f"><span>Từ</span><input class="inp" id="m-from" inputmode="decimal" placeholder="5"></label><label class="f"><span>Đến</span><input class="inp" id="m-to" inputmode="decimal" placeholder="100"></label><label class="f"><span>Mỗi nấc</span><input class="inp" id="m-step" inputmode="decimal" placeholder="5"></label></div>
+    <button type="button" class="btn sm" data-act="m-gen">Tạo dãy từ Từ · Đến · Mỗi nấc</button>
+    <div class="sh-actions"><button class="btn gold big" data-act="m-save" data-id="${exId}" data-m="${esc(mid || '')}" data-kind="${kind}">Lưu máy</button>${m ? `<button class="btn ghost danger" data-act="m-del" data-id="${exId}" data-m="${esc(m.id)}">Xoá máy</button>` : ''}<button class="btn ghost" data-act="m-back" data-id="${exId}">Quay lại</button></div>`);
+}
 function kgSheet(ex) {
-  openSheet(`<h3 class="sh-title">${esc(shortName(ex.name))}</h3><p class="sh-text">Giáo án do HLV quản lý. Bạn chỉ chỉnh mức tạ đang tập.</p>
+  openSheet(`<h3 class="sh-title">${esc(shortName(ex.name))}</h3><p class="sh-text">Giáo án do HLV quản lý. Bạn chỉ chỉnh mức tạ đang tập.</p><p class="sh-text">${secLine(ex)}${methodTag(ex) ? ' · ' + methodTag(ex) : ''}</p>${machineRowHtml(ex)}
     <label class="f full" style="margin-top:12px"><span>Đang tập <span class="unit u-kg">${ex.each ? 'kg/tay' : 'kg'}</span></span><input class="inp kg" id="f-cur" inputmode="decimal" value="${fmtIn(baseKg(ex))}"></label>
     <div class="sh-actions"><button class="btn gold big" data-act="save-kg" data-id="${ex.id}">Lưu</button><button class="btn ghost" data-act="close-sheet">Huỷ</button></div>`);
 }
@@ -5938,6 +6082,9 @@ const handlers = {
       onOk: () => { const k = state.active && state.active.entries.indexOf(en); if (k == null || k < 0) return; state.active.entries.splice(k, 1); save(); closeSheet(); render(true); toast('Đã bỏ ' + shortName(en.name) + ' khỏi buổi này'); } }); },
   'profiles': () => profilesSheet(),
   'switch-profile': async t => { await switchProfile(t.dataset.id); },
+  'rule-open': async t => { const pid = t.dataset.id, st = await profState(pid); if (st) await ruleMarkSeen(pid, st, ruleSig(st.days)); closeSheet(); await switchProfile(pid); ui.tab = 'plan'; render(); },
+  'rule-ask': t => { const pid = t.dataset.id; ruleSheet(pid, hvOfPid(pid), false); },
+  'rule-send': async t => { closeSheet(); await hubPushPlans(false, t.dataset.hv); toast('Đã gửi giáo án'); },
   'prof-add': () => profAddSheet(),
   'qpick-p': t => { $('#f-pname').value = t.dataset.v; },
   'prof-create': async t => {
@@ -5977,8 +6124,8 @@ const handlers = {
   'step': t => {
     const { e, s, f } = t.dataset; const set = getSet(+e, s); if (!set) return;
     const ex = exOrSnap(state.active.entries[+e]);
-    const d = +t.dataset.d * (f === 'kg' ? (ex.step > 0 ? ex.step : 1) : 1);
-    set[f] = Math.max(0, r2((set[f] ?? 0) + d)); if (f === 'kg' || f === 'reps') set.man = 1;
+    const R = f === 'kg' ? rungsOf(ex) : null, d = +t.dataset.d * (f === 'kg' ? (ex.step > 0 ? ex.step : 1) : 1);
+    set[f] = R ? (+t.dataset.d > 0 ? nextRung(R, set[f] ?? 0) : prevRung(R, set[f] ?? 0)) : Math.max(0, r2((set[f] ?? 0) + d)); if (f === 'kg' || f === 'reps') set.man = 1;
     const inp = $(`input[data-bind="set"][data-e="${e}"][data-s="${s}"][data-f="${f}"]`); if (inp) inp.value = fmtIn(set[f]);
     if (f === 'kg') { refreshWarm(+e); if (isDrop(set)) set.m = 1; else if (syncDrops(state.active.entries[+e])) state.active.entries[+e].sets.forEach((d, k) => { if (d.dr) { const ip = $(`input[data-bind="set"][data-e="${e}"][data-s="${k}"][data-f="kg"]`); if (ip) ip.value = fmtIn(d.kg); } }); }
     sfx('step'); vibe(6);
@@ -6160,15 +6307,43 @@ const handlers = {
     const changedKg = d.curIn != null && d.curIn !== prevBase;
     const repMax = Math.max(Math.round(d.repTarget), Math.round(d.repMax || 12));
     const ex = { id: d.id, name: d.name, muscle: d.muscle, type: d.type, sets: Math.round(d.sets), repTarget: Math.round(d.repTarget), repMin: Math.round(d.repMin), repMax,
-      dropSet: d.dropSet, warmup: d.warmup, step: d.step, rest: d.rest, setup: d.setup, photos: d.photos, zone: d.zone || null, angle: angOpts(d).length ? angleOf(d) : undefined, hold: !!d.hold, hlvNote: d.hlvNote || '', gid: d.name === d.nameOrig ? d.gid : (LIB_GID[d.name] || undefined), cues: d.cues || '', vid: d.vid || null, vlink: d.vlink || '', targetKg: d.targetKg, each: !!d.each, restV: 2,
+      dropSet: d.dropSet, warmup: d.warmup, step: d.step, rest: d.rest, setup: d.setup, photos: d.photos, zone: d.zone || null, method: d.method || undefined, mname: d.mname || undefined, sec: secCur({ ...d, zone: d.zone || undefined }), angle: angOpts(d).length ? angleOf(d) : undefined, hold: !!d.hold, hlvNote: d.hlvNote || '', gid: d.name === d.nameOrig ? d.gid : (LIB_GID[d.name] || undefined), cues: d.cues || '', vid: d.vid || null, vlink: d.vlink || '', targetKg: d.targetKg, each: !!d.each, restV: 2,
       ...(d.altOf ? {} : { alts: d.alts || [], slot: (d.slot || '').trim(), mainSince: d.mainSince || ymd() }),
       currentKg: changedKg ? d.curIn : (d.isNew ? null : d.currentKg), kgSetAt: changedKg ? Date.now() : (d.kgSetAt || null) };
     [...d.orig, ...d.added].filter(id => !d.photos.includes(id)).forEach(id => LDB.del('photos', id));
     if (d.altOf) { const m = findEx(d.altOf); m.alts = m.alts || []; if (d.isNew) m.alts.push(ex); else { const k = m.alts.findIndex(a => a.id === d.id); m.alts[k] = ex; } ui.altOpen = { ...(ui.altOpen || {}), [m.id]: true }; }
     else if (d.isNew) day.exercises.push(ex); else { const i = day.exercises.findIndex(e => e.id === d.id); day.exercises[i] = ex; }
     syncActive(d.isNew && !d.altOf ? { add: ex.id } : null);
-    ui.openDay = day.id; ui.draft = null; save(); closeSheet(); render(true); toast('Đã lưu bài tập');
+    ui.openDay = day.id; ui.draft = null; save(); closeSheet(); render(true);
+    { const am = d.altOf ? findEx(d.altOf) : null; toast(am && am.muscle !== ex.muscle ? 'Đã lưu · Bài thay thế khác nhóm cơ chính' : 'Đã lưu bài tập'); }
     if (!d.isNew && !!d.each !== !!d.eachOrig && exHistory(d.id).length) eachConvSheet(ex, !!d.eachOrig);
+  },
+  'machine-new': t => machineSheet(t.dataset.id, ''),
+  'machine-edit': t => machineSheet(t.dataset.id, t.dataset.m),
+  'm-back': t => { const ex = findEx(t.dataset.id); if (ex) kgSheet(ex); },
+  'm-gen': () => { const a = num($('#m-from').value), b = num($('#m-to').value), st = num($('#m-step').value);
+    if (!(a > 0 && b >= a && st > 0) || (b - a) / st > 59) { toast('Điền Từ, Đến, Mỗi nấc hợp lệ (tối đa 60 mức)'); return; }
+    const out = []; for (let x = a; x <= b + 1e-9; x = r2(x + st)) out.push(x); $('#m-rungs').value = out.map(fmtIn).join(' '); $('#m-mode').value = 'bang'; },
+  'm-save': t => {
+    const name = ($('#m-name').value || '').trim(), mode = $('#m-mode').value, R = parseRungs($('#m-rungs').value), ex = findEx(t.dataset.id); if (!ex) return;
+    if (!name) { toast('Nhập tên máy'); return; }
+    if (mode === 'bang' && !validRungs(R)) { toast('Bảng khối lượng không hợp lệ: các mức phải lớn hơn 0, tăng dần, không trùng'); return; }
+    state.machines = state.machines || []; const now = Date.now(), mid = t.dataset.m;
+    const m = { id: mid || uid(), name: name.slice(0, 60), kind: t.dataset.kind === 'ta-tay' ? 'ta-tay' : 'may', mode: mode === 'tu-do' ? 'tu-do' : 'bang', rungs: mode === 'bang' ? R : undefined, u: now };
+    const i = state.machines.findIndex(x => x.id === m.id); if (i >= 0) state.machines[i] = m; else state.machines.push(m);
+    state.machinePick = { ...(state.machinePick || {}), [ex.id]: m.id }; state.machinePickU = now;
+    save(); kgSheet(ex); toast('Đã lưu máy tập');
+  },
+  'm-del': t => {
+    const ex = findEx(t.dataset.id), id = t.dataset.m; if (!ex) return;
+    state.machines = (state.machines || []).filter(m => m.id !== id); const pk = { ...(state.machinePick || {}) };
+    for (const k of Object.keys(pk)) if (pk[k] === id) delete pk[k];
+    state.machinePick = pk; state.machinePickU = Date.now(); ctGone('m:' + id); save(); kgSheet(ex); toast('Đã xoá máy tập');
+  },
+  'sec-toggle': t => {
+    const d = ui.draft; if (!d) return; readDraft();
+    const cur = secCur({ ...d, zone: d.zone || undefined }), m = t.dataset.m;
+    d.sec = cur.includes(m) ? cur.filter(x => x !== m) : [...cur, m].slice(0, 3); d.secTouched = true; secRefresh();
   },
   'save-kg': t => {   /* BR-35.3: học viên chỉ chỉnh mức tạ đang tập, không phải giáo án */
     const ex = findEx(t.dataset.id), v = num($('#f-cur').value); if (!ex) return;
@@ -6201,7 +6376,7 @@ const handlers = {
   'wp-focus': t => { ui.wpDraft.focus = t.dataset.k; weekPlanSheet(); },
   'wp-dec': t => { ui.wpDraft.dec[t.dataset.id] = t.dataset.v; weekPlanSheet(); },
   'wp-step': t => { const D = ui.wpDraft, id = t.dataset.id, ex = findEx(id); const r = wpBuild().find(x => x.ex.id === id); if (!r) return;
-    const cur = D.dec[id] === 'custom' ? D.custom[id] : wpKg(r); D.custom[id] = Math.max(0, r2((cur ?? 0) + +t.dataset.d * (ex.step > 0 ? ex.step : 1))); D.dec[id] = 'custom'; weekPlanSheet(); },
+    const cur = D.dec[id] === 'custom' ? D.custom[id] : wpKg(r); { const R = rungsOf(ex); D.custom[id] = R ? (+t.dataset.d > 0 ? nextRung(R, cur ?? 0) : prevRung(R, cur ?? 0)) : Math.max(0, r2((cur ?? 0) + +t.dataset.d * (ex.step > 0 ? ex.step : 1))); } D.dec[id] = 'custom'; weekPlanSheet(); },
   'wp-approve': () => {
     const D = ui.wpDraft, rows = wpBuild(), kg = {};
     for (const r of rows) { const k = wpKg(r); if (k != null) kg[r.ex.id] = k; }
@@ -6364,6 +6539,11 @@ document.addEventListener('change', async e => {
   }
   if (ui.draft && ['f-zone', 'f-type', 'f-name'].includes(t.id)) { angRefresh(); balPrev(); }
   if (t.id === 'f-each') { $$('.u-kg').forEach(x => x.textContent = t.checked ? 'kg/tay' : 'kg'); }
+  if (t.id === 'f-machine') {   /* học viên chọn máy cho bài; nhớ cho các buổi sau */
+    const id = t.dataset.id, pk = { ...(state.machinePick || {}) }; if (t.value) pk[id] = t.value; else delete pk[id];
+    state.machinePick = pk; state.machinePickU = Date.now(); save(); const ex = findEx(id); if (ex) kgSheet(ex); toast(t.value ? 'Đã chọn máy cho bài' : 'Đã bỏ chọn máy'); return;
+  }
+  if (t.id === 'f-method' && ui.draft && ui.draft.isNew && t.value === 'ta-tay' && $('#f-step')) $('#f-step').value = fmtIn(2.5);
   if (t.id === 'f-type' && ui.draft) { const ty = TYPES[t.value]; { const cur = +$('#f-rest').value; $('#f-rest').innerHTML = restOpts(cur, t.value); } if (ui.draft.isNew) { $('#f-step').value = fmtIn(ty.step); } draftRoad(); }
   if (t.dataset && t.dataset.bind === 'cmp') { ui['cmp' + t.dataset.k] = t.value; render(true); }
   if ((t.id === 'f-photo-cam' || t.id === 'f-photo-lib') && ui.draft) {

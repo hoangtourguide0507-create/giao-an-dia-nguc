@@ -170,3 +170,68 @@ test('giao-an.nhac-hlv.may-chua-vai-khong-nut · máy chưa vai chỉ có Quét 
   await expect(app.act('qr-scan')).toBeVisible();
   await expect(app.act('ask-plan')).toHaveCount(0);
 });
+
+test('giao-an.nhom-co.dong-bo.offline · nhóm cơ phụ HLV đặt đi theo giáo án sang máy HV; HV chỉ đọc', async ({ app, hub, device }) => {
+  const P = basicPlan();
+  P.bench.sec = ['Tay sau', 'Bụng'];
+  const { hv } = await pair(app, hub, device, { hlvDays: P.days });
+  await expect.poll(async () => (await hv.state()).days.flatMap(d => d.exercises).find(e => e.name === P.bench.name)?.sec, { timeout: 30000 }).toEqual(['Tay sau', 'Bụng']);
+  await hv.tab('plan');
+  await hv.view().locator('[data-act="toggle-day"]').first().click();
+  await expect(hv.view()).toContainText('Phụ: Tay sau, Bụng');
+  await expect(hv.act('sec-toggle')).toHaveCount(0);
+});
+
+test('giao-an.goi-y.hv-khong-thay · máy HV có ngày 2 bài: không có gợi ý giáo án', async ({ app }) => {
+  const P = basicPlan();
+  await app.seed({ state: state({ days: [day('Ngắn', [P.bench, P.lat])], settings: { sync: { s: 'https://gadn-push.test', dk: 'dk-test', i: 'lan', ten: 'Lan' } } }) });
+  await app.tab('plan');
+  await app.view().locator('[data-act="toggle-day"]').first().click();
+  await expect(app.view()).not.toContainText('buổi hơi ít');
+});
+
+test('hlv.nhac-luat · giáo án sai luật: giữ bản gửi, báo một lần; Vẫn gửi thì học viên nhận', async ({ app, hub, device }) => {
+  const P = basicPlan();
+  const short = day('Ngắn', [P.bench, P.lat]);
+  const { hv } = await pair(app, hub, device, { hlvDays: [short] });
+  await app.tab('home');
+  await expect.poll(async () => app.view().innerText(), { timeout: 45000 }).toMatch(/Giáo án của Lan (chưa gửi · có điều cần xem|có 1 điều cần xem)/);
+  const held = /chưa gửi/.test(await app.view().innerText());
+  if (held) {
+    expect((await hv.state()).days).toHaveLength(0);
+    await app.view().locator('[data-act="rule-ask"]').first().click();
+    await expect(app.sheet()).toContainText('gợi ý của app, không phải khuyến nghị chính thức');
+    await app.click('rule-send');
+  }
+  await expect.poll(async () => (await hv.state()).days.length, { timeout: 45000 }).toBe(1);
+});
+
+test('phuong-phap-tap.dong-bo.hlv-chi-doc · HV thêm máy → HLV thấy; HLV đổi giáo án thì lựa chọn máy của HV còn nguyên', async ({ app, hub, device }) => {
+  test.setTimeout(120000);
+  const P = basicPlan();
+  P.bench.method = 'may'; P.bench.mname = 'Máy đẩy ngực';
+  const { hv } = await pair(app, hub, device, { hlvDays: P.days });
+  await expect.poll(async () => (await hv.state()).days.length, { timeout: 30000 }).toBe(2);
+  const bench = (await hv.state()).days.flatMap(d => d.exercises).find(e => e.name === P.bench.name);
+  expect(bench.method).toBe('may');
+  await hv.tab('plan');
+  await hv.view().locator('[data-act="toggle-day"]').first().click();
+  await hv.view().locator(`[data-act="edit-ex"][data-id="${bench.id}"]`).click();
+  await hv.click('machine-new');
+  await hv.page.fill('#m-name', 'Máy phòng A');
+  await hv.page.fill('#m-rungs', '10 20 30');
+  await hv.click('m-save');
+  await expect.poll(async () => ((await app.idb('kv', 'state:p2')) || {}).machines?.length, { timeout: 45000 }).toBe(1);
+  expect((await app.idb('kv', 'state:p2')).machines[0].name).toBe('Máy phòng A');
+  const pick = (await hv.state()).machinePick[bench.id];
+  expect(pick).toBeTruthy();
+  await hv.page.keyboard.press('Escape');   /* đóng bảng đang mở: máy HV tạm dừng kéo giáo án khi đang sửa */
+  /* HLV đổi giáo án: thêm một ngày */
+  await app.page.evaluate(() => window.__sota.switchProfile('p2'));
+  await app.tab('plan');
+  await app.click('add-day');
+  await app.page.fill('#f-dayname', 'Chân');
+  await app.click('save-day');
+  await expect.poll(async () => (await hv.state()).days.length, { timeout: 45000 }).toBe(3);
+  expect((await hv.state()).machinePick[bench.id]).toBe(pick);
+});

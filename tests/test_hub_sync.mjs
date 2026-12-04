@@ -162,6 +162,20 @@ ok(sent.length === 0, 'thong-bao.xin-giao-an.hv-khong-nhan · gửi bù (backfil
 ok(!sent.some(x => x.url === subLan.endpoint), 'thong-bao.xin-giao-an.hv-khong-nhan · máy học viên không nhận thông báo');
 sent.splice(0, sent.length, ...sentTruoc);
 
+// máy tập của học viên (may@hv, may-chon@hv): học viên ghi, HLV chỉ đọc, máy chọn có id cố định
+const may = (id, t, d = '{"name":"Leg press","kind":"may","mode":"bang","rungs":[10,20,30]}') => ({ k: 'may@hv', id, t, vai: 'hv', d });
+ok((await api('/s/ghi', { hv: 'lan-7k3f', recs: [may('m1', T + 40000), { k: 'may-chon@hv', id: 'may-chon', t: T + 40000, vai: 'hv', d: '{"b1":"m1"}' }] }, V('lan-7k3f', dkMoi))).s === 200, 'phuong-phap-tap.dong-bo.offline · học viên ghi may@hv và may-chon@hv');
+ok((await api('/s/ghi', { hv: 'lan-7k3f', recs: [may('m2', T + 41000)] }, H)).s === 403, 'phuong-phap-tap.dong-bo.sai-phia · HLV ghi may@hv → 403');
+ok((await api('/s/ghi', { hv: 'lan-7k3f', recs: [{ k: 'may-chon@hv', id: 'khac', t: T + 41000, vai: 'hv', d: '{}' }] }, V('lan-7k3f', dkMoi))).s === 403, 'phuong-phap-tap.dong-bo.sai-phia · may-chon@hv id khác may-chon → 403');
+{ const r = await api('/s/doi?hv=lan-7k3f&since=0', null, H, 'GET');
+  ok(r.j.recs.some(x => x.k === 'may@hv' && x.id === 'm1') && r.j.recs.some(x => x.k === 'may-chon@hv'), 'phuong-phap-tap.dong-bo.hlv-chi-doc · HLV đọc được máy tập của học viên');
+  const r2 = await api('/s/doi?hv=lan-7k3f&since=0', null, V('lan-7k3f', dkMoi), 'GET');
+  ok(r2.j.recs.some(x => x.k === 'may@hv'), 'phuong-phap-tap.dong-bo.resync-may-moi · học viên máy mới lấy lại được máy tập'); }
+{ const sentTruoc2 = sent.splice(0);
+  await api('/s/ghi', { hv: 'lan-7k3f', recs: [may('m1', T + 50000)] }, V('lan-7k3f', dkMoi));
+  ok(sent.length === 0, 'máy tập không tự báo HLV khi không có ev');
+  sent.splice(0, sent.length, ...sentTruoc2); }
+
 // ---------- 8. Hồ sơ HLV tự tập: sao lưu một chiều ----------
 ok((await api('/s/tv/them', { id: 'hlv-tu-tap', ten: 'HLV', kieu: 'sl', skh: shaFull(kLan) }, H)).s === 200, 'Tạo hồ sơ sao lưu một chiều của HLV');
 const slRec = await api('/s/ghi', { hv: 'sl:hlv-tu-tap', recs: [buoi('t1', T)], ev: { title: 'x', body: 'y', tag: 't1' } }, H);

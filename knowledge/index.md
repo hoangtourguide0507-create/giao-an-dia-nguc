@@ -23,6 +23,8 @@ Bundle OKF v0.2. Hành vi kiểm thử được ở `/openspec/specs/`; tài li�
 * [0006 Gộp vào main cục bộ trước, "Duyệt PA-x" chỉ chặn việc đẩy main; đặt tên change](decisions/0006-gop-cuc-bo-duyet-de-day.md) - Task gộp vào main trên máy khi review/QA xong; lệnh "Duyệt PA-x" là cổng đẩy main lên GitHub; change id pa-<số>-<động-từ>-<tên> từ PA-63, mã BR mới từ BR-51.
 * [0007 Bỏ cách duyệt theo phương án (PA), triển khai trực tiếp qua OpenSpec + OKF](decisions/0007-bo-pa-trien-khai-truc-tiep.md) - Không còn nhánh/mã PA, "Duyệt PA-x", "Duyệt lại vX" hay mốc vN; change OpenSpec mã động từ, chủ repo chỉ duyệt proposal, build xong và main xanh thì archive và đẩy main ngay.
 * [0008 Máy chưa có vai bám giáo án HLV, không tự soạn giáo án](decisions/0008-may-chua-vai-bam-giao-an-hlv.md) - Chỉ máy HLV soạn giáo án; máy HV và máy chưa vai chỉ nhận giáo án HLV gửi.
+* [0009 Gợi ý giáo án theo đối chiếu y khoa, không theo luật cứng](decisions/0009-goi-y-giao-an-theo-doi-chieu-y-khoa.md) - Số bài mỗi ngày và số bài cùng nhóm cơ chính chỉ là nhắc mềm 3 / 8 / 4.
+* [0010 Bảng khối lượng theo máy tập của học viên](decisions/0010-bang-khoi-luong-may-tap.md) - Học viên khai báo máy và bảng khối lượng; gợi ý tạ bám bảng cố định.
 
 # Domain
 

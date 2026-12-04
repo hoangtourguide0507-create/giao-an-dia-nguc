@@ -85,7 +85,7 @@ test.describe('bài tập', () => {
     await expect(page.locator('#f-name')).toHaveValue('Đẩy ngực dốc lên tạ đơn (Incline dumbbell press)');
     await expect(page.locator('#f-zone')).toHaveValue('Ngực trên');
     await expect(page.locator('#f-each')).toBeChecked();
-    await expect(page.locator('#f-step')).toHaveValue('2');
+    await expect(page.locator('#f-step')).toHaveValue('2,5');
     /* nhập mức tạ đang tập → hiện lộ trình 8 tuần */
     await page.fill('#f-cur', '16');
     await page.locator('#f-cur').dispatchEvent('input');
@@ -96,7 +96,7 @@ test.describe('bài tập', () => {
     await app.click('save-ex');
     await expect(app.toast()).toHaveText('Đã lưu bài tập');
     const e = (await app.state()).days[0].exercises[0];
-    expect(e).toMatchObject({ name: 'Đẩy ngực dốc lên tạ đơn (Incline dumbbell press)', muscle: 'Ngực', zone: 'Ngực trên', type: 'upper', each: true, step: 2, currentKg: 16, targetKg: 20, sets: 3, repTarget: 10 });
+    expect(e).toMatchObject({ name: 'Đẩy ngực dốc lên tạ đơn (Incline dumbbell press)', muscle: 'Ngực', zone: 'Ngực trên', type: 'upper', each: true, step: 2.5, method: 'ta-tay', currentKg: 16, targetKg: 20, sets: 3, repTarget: 10 });
     expect(e.kgSetAt).toBeGreaterThan(0);
     await expect(app.view()).toContainText('MỖI TAY');
   });
@@ -362,4 +362,46 @@ test.describe('kho bài, nhóm cơ, tạ đơn', () => {
     await app.sheet().locator(`[data-act="db-set"][data-id="${b.id}"][data-m="total"]`).click();
     expect((await app.state()).days[0].exercises[1]).toMatchObject({ each: false, currentKg: 40 });
   });
+});
+
+test('giao-an.nhom-co.hlv-sua-phu · HLV bỏ Vai, thêm Bụng vào nhóm phụ; thẻ bài ghi Chính · Phụ', async ({ app }) => {
+  const P = basicPlan();
+  await app.seed({ state: state({ days: P.days }) });
+  await app.tab('plan');
+  await app.view().locator(`[data-act="toggle-day"][data-id="${P.chest.id}"]`).click();
+  await app.view().locator(`[data-act="edit-ex"][data-id="${P.bench.id}"]`).click();
+  await expect(app.sheet().locator('[data-act="sec-toggle"][data-m="Vai"]')).toHaveAttribute('aria-pressed', 'true');
+  await app.sheet().locator('[data-act="sec-toggle"][data-m="Vai"]').click();
+  await app.sheet().locator('[data-act="sec-toggle"][data-m="Bụng"]').click();
+  await app.click('save-ex');
+  const ex = (await app.state()).days.find(d => d.id === P.chest.id).exercises.find(e => e.id === P.bench.id);
+  expect(ex.sec).toEqual(['Tay sau', 'Bụng']);
+  await expect(app.view()).toContainText('Chính: Ngực · Phụ: Tay sau, Bụng');
+});
+
+test('giao-an.goi-y.it-bai · máy HLV: ngày 2 bài có gợi ý "buổi hơi ít", vẫn thêm bài được', async ({ app }) => {
+  const P = basicPlan();
+  await app.seed({ state: state({ days: [day('Ngắn', [P.bench, P.lat])] }) });
+  await app.tab('plan');
+  await app.view().locator('[data-act="toggle-day"]').first().click();
+  await expect(app.view()).toContainText('buổi hơi ít');
+  await expect(app.view()).toContainText('gợi ý của app, không phải khuyến nghị chính thức');
+});
+
+test('giao-an.thay-the.goi-y-cung-nhom · bài thay thế: nhóm cơ chính xếp trước; khác nhóm vẫn lưu kèm lời nhắc', async ({ app, page }) => {
+  const P = basicPlan();
+  await app.seed({ state: state({ days: P.days }) });
+  await app.tab('plan');
+  await app.view().locator(`[data-act="toggle-day"][data-id="${P.chest.id}"]`).click();
+  await app.view().locator(`[data-act="alts-toggle"][data-id="${P.bench.id}"]`).click();
+  await app.view().locator(`[data-act="add-alt"][data-id="${P.bench.id}"]`).click();
+  await expect(app.sheet()).toContainText('Bài thay thế nên cùng nhóm cơ chính (Ngực)');
+  const rows = await app.sheet().locator('.zpick .zb').allInnerTexts();
+  expect(rows[0]).toBe('Ngực');
+  await page.fill('#f-name', 'Kéo xô lạ');
+  await page.selectOption('#f-zone', 'Xô');
+  await app.click('save-ex');
+  await expect(app.toast()).toContainText('Bài thay thế khác nhóm cơ chính');
+  const alt = (await app.state()).days.find(d => d.id === P.chest.id).exercises.find(e => e.id === P.bench.id).alts[0];
+  expect(alt.name).toBe('Kéo xô lạ');
 });

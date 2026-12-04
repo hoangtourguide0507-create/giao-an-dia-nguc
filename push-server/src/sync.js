@@ -14,7 +14,7 @@ import { handleAdmin } from './admin.js';
 const enc = new TextEncoder();
 export const MAX_DEV = 5, MAX_RECS = 200, PAGE = 500, MAX_BUOI = 256 * 1024, MAX_PLAN = 1024 * 1024, MAX_CT = 4096;
 /* BR-37: thông tin cơ thể do học viên ghi, HLV chỉ đọc: số đo (do@hv, mỗi lần đo một bản ghi), ảnh body (anh@hv, ảnh nằm ở kho /s/anh), chiều cao/giới tính (ho-so@hv) */
-const CT_KINDS = new Set(['do@hv', 'anh@hv', 'ho-so@hv']);
+const CT_KINDS = new Set(['do@hv', 'anh@hv', 'ho-so@hv', 'may@hv', 'may-chon@hv']);   /* may@hv: máy tập của học viên (mỗi máy một bản ghi); may-chon@hv: máy chọn cho từng bài (id cố định may-chon) */
 const ID_RE = /^[a-z0-9-]{3,40}$/;
 const XIN_GAP = 12 * 3600e3;   /* lời nhắc xin giáo án: không báo thêm trong 12 giờ sau lời nhắc trước */
 const MAX_IMG = 1200000, MAX_PK = 5, CHAL_MS = 5 * 60000, IMG_RE = /^[A-Za-z0-9_-]{4,64}$/;
@@ -139,7 +139,7 @@ async function ghi(ctx, q, auth) {
     const k = String(r.k || ''), id = String(r.id || ''), t = Number(r.t), d = String(r.d ?? '');
     if (!id || id.length > 80 || !Number.isFinite(t)) return fail(400, 'Bản ghi không hợp lệ');
     if ((k === 'plan@hlv' && !H) || (k === 'plan@hv' && H)) return fail(403, 'Bản ghi này thuộc phía khác');
-    if (CT_KINDS.has(k) && (H || (k === 'ho-so@hv' && id !== 'ho-so'))) return fail(403, 'Bản ghi này thuộc phía khác');   /* BR-37 */
+    if (CT_KINDS.has(k) && (H || (k === 'ho-so@hv' && id !== 'ho-so') || (k === 'may-chon@hv' && id !== 'may-chon'))) return fail(403, 'Bản ghi này thuộc phía khác');   /* BR-37 */
     if (k === 'dau@hv' && (H || id !== 'dau')) return fail(403, 'Bản ghi này thuộc phía khác');
     if (k === 'xin@hv' && (H || id !== 'xin')) return fail(403, 'Bản ghi này thuộc phía khác');   /* học viên nhắc HLV gửi giáo án; HLV chỉ đọc */   /* BR-37 (cơ còn đau): học viên báo cơ còn đau, HLV chỉ đọc */
     /* BR-28.11: tên hồ sơ tập của HLV, chỉ HLV ghi, chỉ vào hồ sơ sl:… */
