@@ -5,8 +5,8 @@ import vm from 'node:vm';
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const fn = name => { const a = html.indexOf(name); if (a < 0) return ''; const b = html.indexOf('\n}', a); return html.slice(a, b + 2); };
 const line = start => { const a = html.indexOf(start); return a < 0 ? '' : html.slice(a, html.indexOf('\n', a)); };
-const code = [line('const r2 = '), line('const isDb = '), line('function roundStep('), fn('function incFor('), line('const SG_TAG = '), fn('function sgShort(')].join('\n');
-const A = vm.runInNewContext(code + `\n;({ incFor, sgShort: typeof sgShort === 'function' ? sgShort : null, fmt: v => String(v).replace('.', ','), U: () => ' kg' })`, { fmt: v => String(v).replace('.', ','), U: ex => ex && ex.each ? ' kg/tay' : ' kg' });
+const code = [line('const r2 = '), line('const isDb = '), line('const DB_RUNGS'), line('const validRungs'), line('const machineOf'), fn('function rungsOf('), line('function snapRung'), line('const nextRung'), line('const prevRung'), line('const rnd = '), line('function roundStep('), fn('function incFor('), line('const SG_TAG = '), fn('function sgShort(')].join('\n');
+const A = vm.runInNewContext(code + `\n;({ incFor, sgShort: typeof sgShort === 'function' ? sgShort : null, fmt: v => String(v).replace('.', ','), U: () => ' kg' })`, { state: {}, fmt: v => String(v).replace('.', ','), U: ex => ex && ex.each ? ' kg/tay' : ' kg' });
 
 let fail = 0;
 const ok = (name, cond, got) => { if (cond) console.log('  ok  ' + name); else { fail++; console.log('  FAIL ' + name + (got !== undefined ? ' → ' + JSON.stringify(got) : '')); } };

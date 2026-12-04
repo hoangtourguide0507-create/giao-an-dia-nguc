@@ -24,4 +24,6 @@ node tests/test_vai_khoa_giao_an.mjs >/dev/null 2>&1 && echo "✓ khoá giáo á
 node tests/test_nhac_giao_an.mjs >/dev/null 2>&1 && echo "✓ học viên nhắc HLV gửi giáo án (xin@hv)" || { echo "✗ học viên nhắc HLV gửi giáo án (xin@hv)"; FAIL=1; }
 node tests/test_nhom_co_phu.mjs >/dev/null 2>&1 && echo "✓ nhóm cơ chính và phụ (giao-an.nhom-co)" || { echo "✗ nhóm cơ chính và phụ (giao-an.nhom-co)"; FAIL=1; }
 node tests/test_quy_tac_giao_an.mjs >/dev/null 2>&1 && echo "✓ gợi ý giáo án theo ngày (giao-an.goi-y)" || { echo "✗ gợi ý giáo án theo ngày (giao-an.goi-y)"; FAIL=1; }
+node tests/test_bang_khoi_luong.mjs >/dev/null 2>&1 && echo "✓ bảng khối lượng của máy (phuong-phap-tap)" || { echo "✗ bảng khối lượng của máy (phuong-phap-tap)"; FAIL=1; }
+node tests/test_may_tap_dong_bo.mjs >/dev/null 2>&1 && echo "✓ máy tập đồng bộ (phuong-phap-tap.dong-bo)" || { echo "✗ máy tập đồng bộ (phuong-phap-tap.dong-bo)"; FAIL=1; }
 exit $FAIL

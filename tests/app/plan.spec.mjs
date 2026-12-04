@@ -85,7 +85,7 @@ test.describe('bài tập', () => {
     await expect(page.locator('#f-name')).toHaveValue('Đẩy ngực dốc lên tạ đơn (Incline dumbbell press)');
     await expect(page.locator('#f-zone')).toHaveValue('Ngực trên');
     await expect(page.locator('#f-each')).toBeChecked();
-    await expect(page.locator('#f-step')).toHaveValue('2');
+    await expect(page.locator('#f-step')).toHaveValue('2,5');
     /* nhập mức tạ đang tập → hiện lộ trình 8 tuần */
     await page.fill('#f-cur', '16');
     await page.locator('#f-cur').dispatchEvent('input');
@@ -96,7 +96,7 @@ test.describe('bài tập', () => {
     await app.click('save-ex');
     await expect(app.toast()).toHaveText('Đã lưu bài tập');
     const e = (await app.state()).days[0].exercises[0];
-    expect(e).toMatchObject({ name: 'Đẩy ngực dốc lên tạ đơn (Incline dumbbell press)', muscle: 'Ngực', zone: 'Ngực trên', type: 'upper', each: true, step: 2, currentKg: 16, targetKg: 20, sets: 3, repTarget: 10 });
+    expect(e).toMatchObject({ name: 'Đẩy ngực dốc lên tạ đơn (Incline dumbbell press)', muscle: 'Ngực', zone: 'Ngực trên', type: 'upper', each: true, step: 2.5, method: 'ta-tay', currentKg: 16, targetKg: 20, sets: 3, repTarget: 10 });
     expect(e.kgSetAt).toBeGreaterThan(0);
     await expect(app.view()).toContainText('MỖI TAY');
   });

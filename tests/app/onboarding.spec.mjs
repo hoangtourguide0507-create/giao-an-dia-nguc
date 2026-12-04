@@ -27,9 +27,9 @@ test('khoi-dau.chao-mung.hlv · máy HLV dùng giáo án mẫu 4 ngày: tạo đ
   expect(st.days.every(d => d.exercises.length === 5)).toBe(true);
   const bench = st.days[1].exercises[0];
   expect(bench).toMatchObject({ name: 'Đẩy ngực tạ đòn (Bench press)', muscle: 'Ngực', type: 'upper', sets: 3, repTarget: 10, step: 2.5, warmup: true });
-  /* bài tạ đơn tự ghi kg mỗi tay, bước 2 kg */
+  /* bài tạ đơn tự ghi kg mỗi tay, bước 2,5 kg (khoi-dau.mau.bon-ngay) */
   const db = st.days[0].exercises.find(e => /Dumbbell row/.test(e.name));
-  expect(db).toMatchObject({ each: true, step: 2 });
+  expect(db).toMatchObject({ each: true, step: 2.5, method: 'ta-tay' });
   await expect(app.view()).toContainText('Tôi · 4 ngày tập · 20 bài');
   await app.flushed();
   expect((await app.idb('kv', 'state')).days).toHaveLength(4);

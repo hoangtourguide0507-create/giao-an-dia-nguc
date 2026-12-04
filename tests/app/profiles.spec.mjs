@@ -60,6 +60,8 @@ test('HLV sao chép giáo án từ học viên khác (thêm / thay toàn bộ), 
   await expect(app.toast()).toContainText('Đã chép 2 ngày tập');
   await expect.poll(async () => (await app.state()).days.length).toBe(3);
   expect((await app.state()).days.map(d => d.name)).toEqual(['Cũ', 'Ngực + Tay sau', 'Lưng + Tay trước']);
+  /* giáo án có ngày 1 bài: hộp nhắc gợi ý giáo án hiện một lần, đóng lại rồi làm tiếp */
+  if (await app.sheet().filter({ hasText: 'điều cần xem' }).waitFor({ timeout: 4000 }).then(() => true, () => false)) await page.keyboard.press('Escape');
   await page.locator('.who').click();
   await app.click('prof-copy');
   await app.sheet().locator('[data-act="prof-copy-go"][data-m="replace"]').click();
