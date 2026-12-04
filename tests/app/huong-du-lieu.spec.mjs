@@ -153,3 +153,20 @@ test('BR-35.8 · tập bài thay thế vẫn tính cùng ô: tổng quan HLV g�
   expect(r.ov[0].ex[0]).toMatchObject({ best: 40, lastKg: 16 });
   expect(r.q).toMatchObject({ plan: 3, done: 3, label: 'Tốt' });
 });
+
+test('giao-an.nhac-hlv.hv-bam-nut · HV chưa có giáo án bấm nhắc → khoá nút, HLV thấy "đang chờ giáo án" trong Phòng HLV', async ({ app, hub, device }) => {
+  const { hv } = await pair(app, hub, device, { hlvDays: [] });
+  await hv.tab('plan');
+  await expect(hv.view()).toContainText('Chờ HLV gửi giáo án');
+  await hv.click('ask-plan');
+  await expect(hv.view()).toContainText('Đã nhắc HLV lúc');
+  await expect(hv.act('ask-plan')).toBeDisabled();
+  await app.tab('home');
+  await expect.poll(async () => app.view().innerText(), { timeout: 45000 }).toContain('Lan đang chờ giáo án');
+});
+
+test('giao-an.nhac-hlv.may-chua-vai-khong-nut · máy chưa vai chỉ có Quét QR, không có nút nhắc HLV', async ({ app }) => {
+  await app.goto();
+  await expect(app.act('qr-scan')).toBeVisible();
+  await expect(app.act('ask-plan')).toHaveCount(0);
+});
