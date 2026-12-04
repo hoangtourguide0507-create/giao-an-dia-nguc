@@ -3,11 +3,13 @@ type: Decision
 title: 0006 Gộp vào main cục bộ trước, "Duyệt PA-x" chỉ chặn việc đẩy main; đặt tên change
 description: Task gộp vào main trên máy khi review/QA xong; lệnh "Duyệt PA-x" là cổng đẩy main lên GitHub; change id pa-<số>-<động-từ>-<tên> từ PA-63, mã BR mới từ BR-51.
 tags: [decision, workflow, release, naming]
-status: stable
+status: deprecated
 generated: { by: claude-opus-5-5, at: 2026-12-04T06:00:00Z }
 verified:
   - { by: human:owner, at: 2026-12-04T06:00:00Z }
 ---
+
+> **Đã thay bằng [Quyết định 0007](/decisions/0007-bo-pa-trien-khai-truc-tiep.md) (04/12/2026).** Giữ lại làm lịch sử.
 
 # Context
 

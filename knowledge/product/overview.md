@@ -30,7 +30,7 @@ cơ thể và ảnh trước/sau. Một máy HLV quản lý tối đa 8 hồ sơ
 - Dữ liệu ở IndexedDB trên máy; máy chủ duy nhất là Worker của HLV — [Kiến trúc hiện tại](/product/kien-truc-hien-tai.md).
 - Mọi chữ tiếng Việt, số định dạng Việt (`42,5`); app chỉ gợi ý, không thay HLV hay bác sĩ.
 - Con số tập luyện/dinh dưỡng/chấn thương qua agent `kiem-chung-y-khoa` trước khi đưa vào app.
-- Chỉ `main` lên remote; GitHub Pages dựng từ `main` /(root) — [Quyết định 0002](/decisions/0002-hook-chi-day-main.md), [0004](/decisions/0004-github-pages-main-root.md).
+- Chỉ `main` lên remote; GitHub Pages dựng từ `main` /(root); `main` xanh thì đẩy ngay — [Quyết định 0002](/decisions/0002-hook-chi-day-main.md), [0004](/decisions/0004-github-pages-main-root.md), [0007](/decisions/0007-bo-pa-trien-khai-truc-tiep.md).
 
 # Hành vi
 
@@ -39,6 +39,7 @@ Hành vi kiểm thử được nằm trong `openspec/specs/<capability>/spec.md`
 
 # Lịch sử
 
-Từ 18/10/2026 làm theo cây phương án PA-1 … PA-62 (mốc duyệt v1 … v47 trong
-`docs/adr/0001-bo-nhanh-moc.md`). Từ 04/12/2026 chuyển sang OpenSpec + OKF (change
-`setup-openspec-okf`, [Quyết định 0003](/decisions/0003-chuyen-tai-lieu-sang-openspec-okf.md)).
+Từ 18/10 tới 02/12/2026 thay đổi đi theo cách duyệt phương án (PA-1 … PA-62, mốc v1 … v47) — ánh
+xạ sang capability hiện tại ở [Lịch sử PA](/product/lich-su-pa.md). Từ 04/12/2026 tài liệu chuyển sang
+OpenSpec + OKF ([Quyết định 0003](/decisions/0003-chuyen-tai-lieu-sang-openspec-okf.md)) và bỏ hẳn cách
+duyệt PA: change OpenSpec, triển khai trực tiếp ([Quyết định 0007](/decisions/0007-bo-pa-trien-khai-truc-tiep.md)).

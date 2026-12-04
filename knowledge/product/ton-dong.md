@@ -40,26 +40,41 @@ Hết hiệu lực vì tính năng đã gỡ (không chuyển thành việc): VD
 
 - BR-32.6: ghi chú HLV cho từng buổi; so thời lượng với thời gian dự kiến.
 - BR-28.6: ảnh máy tập của hồ sơ HLV và học viên chưa đồng bộ qua máy chủ (chờ cách gắn ảnh vào bài).
-- BR-24.7 / PA-34: thông báo đẩy chưa kiểm trên iPhone thật; học viên chưa tải trước dữ liệu bằng service worker khi nhận thông báo.
-- PA-45 · 2: banner "HLV vừa chỉnh giáo án" mới ở Lịch tập, chưa ở Trang chủ; HLV chưa thấy học viên đã nhận giáo án (cần ack từ máy chủ).
+- BR-24.7 / [PA-34](/product/lich-su-pa.md): thông báo đẩy chưa kiểm trên iPhone thật; học viên chưa tải trước dữ liệu bằng service worker khi nhận thông báo.
+- [PA-45](/product/lich-su-pa.md) · 2: banner "HLV vừa chỉnh giáo án" mới ở Lịch tập, chưa ở Trang chủ; HLV chưa thấy học viên đã nhận giáo án (cần ack từ máy chủ).
 - BR-39: Playwright `tests/app/can-vung-co.spec.mjs` chưa viết (logic có `tests/test_can_vung_co.mjs`).
 - Ngưỡng BR-32.4, BR-39, BR-40 là mặc định, chờ `kiem-chung-y-khoa` đối chiếu.
+
+# Nợ dọn: tên PA còn trong mã và test
+
+Cách duyệt PA đã bỏ ([Quyết định 0007](/decisions/0007-bo-pa-trien-khai-truc-tiep.md)); change
+`drop-pa-flow` chỉ sửa tài liệu nên các chỗ dưới chưa đổi (đếm 04/12/2026). Khi dọn: đổi chú thích
+`PA-xx` thành mã scenario / capability, tên file theo capability, giữ ánh xạ ở [Lịch sử PA](/product/lich-su-pa.md).
+
+- `index.html`: 76 chú thích / tên khối nhắc `PA-xx` (ví dụ `/* BR-49.4 */`, `/* PA-19: … */`).
+- `push-server/src/`: `sync.js` (4), `admin.js` (2), `index.js` (1), `dedupe.js` (1).
+- Tên file test: `tests/test_hub_pa33b.mjs`, `tests/app/pa40.spec.mjs`; `tests/chay.sh` gọi `test_hub_pa33b.mjs`.
+- Tiêu đề / chú thích test nhắc `PA-xx`: `tests/test_hub_sync.mjs` (4), `tests/app/hub.spec.mjs` (9),
+  `tests/app/weekplan.spec.mjs` (3), `edge`, `notify`, `body`, `settings` (2 mỗi file), và 1 chỗ ở
+  `chatluong-buoi`, `lichsu-hlv`, `misc`, `plan`, `progress`, `giaoan-hlv`, `theodoi-hlv`, `session`
+  (`tests/app/`), `tests/helpers/notify.mjs`, 12 file `tests/test_*.mjs` (BR-39 … BR-50, dedupe).
+- Mockup: `thiet-ke/pa22-mockup.html`, `thiet-ke/pa50-demo.html`.
 
 # Yêu cầu đã bỏ (không có requirement trong openspec/specs)
 
 | Mã | Nội dung | Bỏ ở |
 |---|---|---|
-| BR-12.4 | Chế độ HLV bật/tắt, "Tôi vẫn tự tập / Chỉ làm HLV" | PA-38 (thay bằng vai của máy) |
-| BR-13 | Gửi & nhận giáo án bằng mã QR / Zalo / ảnh mã, link `#nhap=` | PA-19 (chỉ còn thông báo "mã kiểu cũ", giữ ở spec `tai-khoan`) |
-| BR-14 | Đồng bộ qua Google Drive, mã `GAL1` | PA-35 |
-| BR-15 | Sao lưu & khôi phục file, nhắc sao lưu | PA-36 |
-| BR-17 | Báo cáo tháng (PNG, CSV) | PA-14 |
-| BR-18, BR-11.6 | Chạy trong claude.ai: đồng bộ tài khoản Claude, thẻ lưu trữ | PA-41 |
-| BR-21 | Tài khoản tên + mật khẩu qua Apps Script | PA-35 |
-| BR-23 | Chia sẻ kết quả buổi với PT bằng link/QR | PA-36 |
-| BR-24.4 (khôi phục), BR-24.5, BR-24.17 | Khôi phục bằng Face ID/passkey, khôi phục thủ công, chuyển học viên có sẵn | PA-40, PA-41 |
-| BR-34.1 | Giáo án riêng của học viên gửi về máy HLV | PA-46 (giáo án một chiều) |
-| BR-06.6 (phần) | Nhắc sao lưu định kỳ trong Việc cần làm | PA-36 |
-| BR-20.2 (phần) | Đọc file sao lưu cũ | PA-36 |
+| BR-12.4 | Chế độ HLV bật/tắt, "Tôi vẫn tự tập / Chỉ làm HLV" | [PA-38](/product/lich-su-pa.md) (thay bằng vai của máy) |
+| BR-13 | Gửi & nhận giáo án bằng mã QR / Zalo / ảnh mã, link `#nhap=` | [PA-19](/product/lich-su-pa.md) (chỉ còn thông báo "mã kiểu cũ", giữ ở spec `tai-khoan`) |
+| BR-14 | Đồng bộ qua Google Drive, mã `GAL1` | [PA-35](/product/lich-su-pa.md) |
+| BR-15 | Sao lưu & khôi phục file, nhắc sao lưu | [PA-36](/product/lich-su-pa.md) |
+| BR-17 | Báo cáo tháng (PNG, CSV) | [PA-14](/product/lich-su-pa.md) |
+| BR-18, BR-11.6 | Chạy trong claude.ai: đồng bộ tài khoản Claude, thẻ lưu trữ | [PA-41](/product/lich-su-pa.md) |
+| BR-21 | Tài khoản tên + mật khẩu qua Apps Script | [PA-35](/product/lich-su-pa.md) |
+| BR-23 | Chia sẻ kết quả buổi với PT bằng link/QR | [PA-36](/product/lich-su-pa.md) |
+| BR-24.4 (khôi phục), BR-24.5, BR-24.17 | Khôi phục bằng Face ID/passkey, khôi phục thủ công, chuyển học viên có sẵn | [PA-40](/product/lich-su-pa.md), [PA-41](/product/lich-su-pa.md) |
+| BR-34.1 | Giáo án riêng của học viên gửi về máy HLV | [PA-46](/product/lich-su-pa.md) (giáo án một chiều) |
+| BR-06.6 (phần) | Nhắc sao lưu định kỳ trong Việc cần làm | [PA-36](/product/lich-su-pa.md) |
+| BR-20.2 (phần) | Đọc file sao lưu cũ | [PA-36](/product/lich-su-pa.md) |
 
-Ghi chú: máy chủ vẫn còn đường passkey `/s/pk/*` (PA-33b) dù app đã bỏ dùng (BR-27.5).
+Ghi chú: máy chủ vẫn còn đường passkey `/s/pk/*` ([PA-33b](/product/lich-su-pa.md)) dù app đã bỏ dùng (BR-27.5).

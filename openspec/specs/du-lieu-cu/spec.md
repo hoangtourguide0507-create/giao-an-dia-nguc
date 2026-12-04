@@ -1,7 +1,7 @@
 # du-lieu-cu
 
 ## Purpose
-Mở dữ liệu của bản cũ không mất dữ liệu: bổ sung trường, chuyển đổi một lần (có cờ), sửa trường hỏng, dọn khoá của tính năng đã gỡ. Playbook: [Thêm bước chuyển dữ liệu](/knowledge/playbooks/chuyen-doi-du-lieu.md). Kho dữ liệu: [Trạng thái hồ sơ](/knowledge/data/state-ho-so.md).
+Mở dữ liệu của bản cũ không mất dữ liệu: bổ sung trường, chuyển đổi một lần (có cờ), sửa trường hỏng, dọn khoá của tính năng đã gỡ. Playbook: [Thêm bước chuyển dữ liệu](/knowledge/playbooks/chuyen-doi-du-lieu.md). Kho dữ liệu: [Trạng thái hồ sơ](/knowledge/data/state-ho-so.md). Nguồn gốc từng cờ chuyển đổi: [Lịch sử PA](/knowledge/product/lich-su-pa.md).
 
 ## Requirements
 
@@ -19,7 +19,7 @@ Mở dữ liệu của bản cũ không mất dữ liệu: bổ sung trường, 
 - **THEN** `bodyPhotos` là mảng rỗng và app không lỗi
 
 ### Requirement: Chuyển đổi một lần có cờ
-App SHALL chạy mỗi chuyển đổi một lần duy nhất theo cờ: mọi bài về 3 set (`sets3`, PA-10), bật khởi động mọi bài (`warmAll`, PA-11), cách báo cũ Phím tắt iPhone → thông báo của app, giao diện cũ → Hổ Phách (`skin22`, PA-22), tốc độ Thận trọng / Tăng theo rep → mặc định (`mig29`, cả khi nạp gói đồng bộ cũ), gắn lại buổi cũ thiếu bài (`mig31`), bỏ chế độ HLV cũ (`mig30`), tên bài "tự trọng" → tên mới (BR-20.1, BR-25.6, BR-33.5, BR-48.3).
+App SHALL chạy mỗi chuyển đổi một lần duy nhất theo cờ: mọi bài về 3 set (`sets3`), bật khởi động mọi bài (`warmAll`), cách báo cũ Phím tắt iPhone → thông báo của app, giao diện cũ → Hổ Phách (`skin22`), tốc độ Thận trọng / Tăng theo rep → mặc định (`mig29`, cả khi nạp gói đồng bộ cũ), gắn lại buổi cũ thiếu bài (`mig31`), bỏ chế độ HLV cũ (`mig30`), tên bài "tự trọng" → tên mới (BR-20.1, BR-25.6, BR-33.5, BR-48.3).
 
 #### Scenario: du-lieu-cu.mot-lan.sets3
 - **GIVEN** dữ liệu đã có cờ `sets3` và một bài 5 set do người dùng đặt sau đó
@@ -32,7 +32,7 @@ App SHALL chạy mỗi chuyển đổi một lần duy nhất theo cờ: mọi b
 - **THEN** buổi được gắn bài và ngày theo tên, cờ `mig31` được đặt
 
 ### Requirement: Dọn khoá của tính năng đã gỡ
-Khi khởi động, app SHALL xoá khoá của tính năng đã gỡ (Drive, tài khoản mật khẩu, sao lưu file, Phím tắt, ntfy, lịch cũ, hoàn tác đồng bộ; danh sách khoá đầy đủ ở [Trạng thái hồ sơ](/knowledge/data/state-ho-so.md)) mà không động tới buổi tập, giáo án, số đo, ảnh (PA-37, PA-41).
+Khi khởi động, app SHALL xoá khoá của tính năng đã gỡ (Drive, tài khoản mật khẩu, sao lưu file, Phím tắt, ntfy, lịch cũ, hoàn tác đồng bộ; danh sách khoá đầy đủ ở [Trạng thái hồ sơ](/knowledge/data/state-ho-so.md)) mà không động tới buổi tập, giáo án, số đo, ảnh.
 
 #### Scenario: du-lieu-cu.don.giu-buoi
 - **GIVEN** trạng thái cũ có `drv`, `lastBackupAt` và 20 buổi

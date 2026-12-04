@@ -9,6 +9,8 @@ verified:
   - { by: human:owner, at: 2026-12-04T06:00:00Z }
 ---
 
+> Điểm 4 (đặt tên `pa-<số>`, mã BR mới) và phần nói về "Duyệt PA-x" đã thay bằng [Quyết định 0007](/decisions/0007-bo-pa-trien-khai-truc-tiep.md) (04/12/2026).
+
 # Context
 
 Quy trình cũ (từ 21/10/2026): BR → BA → chủ repo xác nhận → test → code, ghi vào epic theo ngày

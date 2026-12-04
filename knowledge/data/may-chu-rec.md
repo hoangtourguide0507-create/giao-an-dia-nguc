@@ -18,7 +18,7 @@ Nguồn: `push-server/src/sync.js` (`CREATE TABLE`), gắn vào `Hub.fetch` qua 
 | `rec` | `hv, k, id, seq, t, vai, xoa, d` | bản ghi đồng bộ; khoá `(hv, k, id)`; `seq` tăng toàn phòng; bản `t` cũ hơn bị từ chối |
 | `meta` | `k, v` | bộ đếm |
 | `img` | `hv, h, n, d, at` | ảnh base64 ≤ 1,2 MB; hạn mức 400 MB/học viên, 4 GB/phòng |
-| `chal`, `pk` | | passkey PA-33b — app đã bỏ dùng (BR-27.5), máy chủ vẫn còn |
+| `chal`, `pk` | | passkey [PA-33b](/product/lich-su-pa.md) — app đã bỏ dùng (BR-27.5), máy chủ vẫn còn |
 
 Loại bản ghi `k`: `buoi:<id>` (buổi tập, ≤ 256 KB), `plan@hlv` (giáo án HLV → HV, ≤ 1 MB),
 `plan@hv` (máy chủ còn nhận nhưng app không tạo, BR-35.5), `do@hv` (số đo), `anh@hv` (ảnh body),
@@ -34,8 +34,8 @@ Khoá chính như trên; kéo theo `seq` (`GET /s/doi?since=<seq>`, phân trang 
 
 # Versions
 
-- PA-33: `tv`, `tb`, `rec`, `meta`; PA-33b: `img`, `chal`, `pk`; PA-40: `dau@hv`; PA-44:
-  `ten@hlv`; PA-46: admin; PA-48: `do@hv`, `anh@hv`, `ho-so@hv`.
+- [PA-33](/product/lich-su-pa.md): `tv`, `tb`, `rec`, `meta`; [PA-33b](/product/lich-su-pa.md): `img`, `chal`, `pk`; [PA-40](/product/lich-su-pa.md): `dau@hv`; [PA-44](/product/lich-su-pa.md):
+  `ten@hlv`; [PA-46](/product/lich-su-pa.md): admin; [PA-48](/product/lich-su-pa.md): `do@hv`, `anh@hv`, `ho-so@hv`.
 - Đổi máy chủ phải triển khai Worker trước khi phát hành app cần nó; app cũ gặp 400/403 chỉ bỏ
   qua bước tương ứng — [Playbook máy chủ](/playbooks/trien-khai-may-chu.md).
 

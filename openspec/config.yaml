@@ -21,17 +21,19 @@ context: |
   - Con số về tập luyện, dinh dưỡng, chấn thương phải qua agent kiem-chung-y-khoa trước khi duyệt.
   - Cổng bắt buộc: bash tests/chay.sh (Node, vài giây). Playwright (tests/app/*.spec.mjs, Chromium
     khung iPhone 13) chạy theo file liên quan, không chạy trong môi trường cloud.
-  - GitHub Pages dựng từ main /(root); chỉ main được đẩy lên remote.
+  - GitHub Pages dựng từ main /(root); chỉ main được đẩy lên remote, đẩy ngay khi main xanh.
 
-  Đổi giữa PA cũ và change: mã change dạng pa-<số>-<động-từ-tên> (ví dụ pa-63-add-ghi-chu-buoi);
-  mã yêu cầu cũ BR-xx.y vẫn ghi trong chữ requirement để tra cứu; BR mới tiếp tục đánh số BR-51…
+  Quy trình (/knowledge/decisions/0007-bo-pa-trien-khai-truc-tiep.md): không còn phương án PA; mã change
+  kebab bắt đầu bằng động từ (add-, fix-, change-, remove-); chủ repo chỉ duyệt proposal, build xong và
+  main xanh thì archive và đẩy main ngay. Không cấp mã BR mới: requirement nhận diện bằng capability +
+  mã scenario; mã BR-xx.y cũ giữ trong chữ requirement để tra. Lịch sử PA: /knowledge/product/lich-su-pa.md.
 
 rules:
   proposal:
     - Viết bằng tiếng Việt; mục Why nêu ai gặp vấn đề, dẫn khái niệm trong /knowledge/domain/
     - Nêu hành vi offline và khi có/không có máy chủ đồng bộ; liệt kê rõ ngoài phạm vi
     - Nêu vai bị ảnh hưởng (máy không vai, HLV, HV) và dữ liệu cũ (chuyển đổi gì, cờ mig nào)
-    - Ghi mã BR mới (BR-51 trở đi) cho mỗi yêu cầu mới
+    - Mã change kebab bắt đầu bằng động từ; không dùng mã PA, không cấp mã BR mới
   design:
     - Chỉ ra khối trong index.html (tên hàm/khối, không ghi số dòng), trường dữ liệu mới, CACHE mới
     - Đổi push-server/ thì ghi thứ tự triển khai Worker và hành vi của app cũ

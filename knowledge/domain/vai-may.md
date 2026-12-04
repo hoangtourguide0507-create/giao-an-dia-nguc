@@ -23,6 +23,6 @@ sources:
 | Sửa số đo/ảnh | có | có | chỉ hồ sơ HLV (`bodyLocked`) |
 | Thư viện hình | tải/xoá | chỉ trạng thái | tải/xoá |
 
-Vai lấy từ [mã QR](/domain/ma-qr.md); chế độ HLV kiểu công tắc cũ đã bỏ (PA-38).
+Vai lấy từ [mã QR](/domain/ma-qr.md); chế độ HLV kiểu công tắc cũ đã bỏ ([PA-38](/product/lich-su-pa.md)).
 
 Hành vi kiểm thử được: `openspec/specs/nguoi-tap/spec.md`.

@@ -4,11 +4,12 @@ okf_version: "0.2"
 
 # Giáo Án Địa Ngục — kho tri thức
 
-Bundle OKF v0.2. Hành vi kiểm thử được ở `/openspec/specs/`; tài liệu cũ (lưu trữ) ở `docs/`. Mốc duyệt vN: `docs/adr/0001-bo-nhanh-moc.md`.
+Bundle OKF v0.2. Hành vi kiểm thử được ở `/openspec/specs/`; tài liệu cũ (lưu trữ) ở `docs/`. Lịch sử phương án PA và mốc v1–v47: [Lịch sử PA](product/lich-su-pa.md).
 
 # Product
 
-* [Kiến trúc hiện tại (as-is)](product/kien-truc-hien-tai.md) - Bản đồ module, kho dữ liệu, luồng chính, kiểm thử và nợ kỹ thuật của app trên main tại mốc v47 (PA-62).
+* [Kiến trúc hiện tại (as-is)](product/kien-truc-hien-tai.md) - Bản đồ module, kho dữ liệu, luồng chính, kiểm thử và nợ kỹ thuật của app trên main tại mốc v47 (commit 41d2051).
+* [Lịch sử phương án PA-1 … PA-62 và nơi chúng nằm bây giờ](product/lich-su-pa.md) - Bảng ánh xạ mọi phương án (PA) cũ sang trạng thái, mốc duyệt vN + SHA, mã BR và capability OpenSpec hiện tại; cách làm PA đã bỏ từ 04/12/2026.
 * [Giáo Án Địa Ngục](product/overview.md) - Sổ tay tập tạ PWA tiếng Việt cho người tự tập, học viên và HLV, chạy offline, đồng bộ qua máy chủ Cloudflare của HLV.
 * [Tồn đọng — vấn đề mở, việc chưa làm, yêu cầu đã bỏ](product/ton-dong.md) - Các vấn đề VD-xx còn mở, các mục "chưa làm" trong BR/SA và các nhóm BR đã bỏ, chuyển từ docs/VAN-DE-VA-CHIEN-LUOC.md và docs/BR.md.
 
@@ -20,6 +21,7 @@ Bundle OKF v0.2. Hành vi kiểm thử được ở `/openspec/specs/`; tài li�
 * [0004 GitHub Pages dựng từ main /(root)](decisions/0004-github-pages-main-root.md) - Pages tiếp tục phục vụ thẳng thư mục gốc của main (không build vào docs/); docs/ là tài liệu; thêm .nojekyll và robots.txt.
 * [0005 Giữ bảng mốc duyệt vN trong ADR 0001](decisions/0005-moc-duyet-giu-adr-0001.md) - Mỗi lần chủ repo duyệt và main được phát hành, thêm một dòng vN | SHA | ngày | nội dung vào docs/adr/0001-bo-nhanh-moc.md; "Duyệt lại vX" giữ như cũ.
 * [0006 Gộp vào main cục bộ trước, "Duyệt PA-x" chỉ chặn việc đẩy main; đặt tên change](decisions/0006-gop-cuc-bo-duyet-de-day.md) - Task gộp vào main trên máy khi review/QA xong; lệnh "Duyệt PA-x" là cổng đẩy main lên GitHub; change id pa-<số>-<động-từ>-<tên> từ PA-63, mã BR mới từ BR-51.
+* [0007 Bỏ cách duyệt theo phương án (PA), triển khai trực tiếp qua OpenSpec + OKF](decisions/0007-bo-pa-trien-khai-truc-tiep.md) - Không còn nhánh/mã PA, "Duyệt PA-x", "Duyệt lại vX" hay mốc vN; change OpenSpec mã động từ, chủ repo chỉ duyệt proposal, build xong và main xanh thì archive và đẩy main ngay.
 
 # Domain
 
@@ -57,6 +59,6 @@ Bundle OKF v0.2. Hành vi kiểm thử được ở `/openspec/specs/`; tài li�
 # Playbooks
 
 * [Thêm bước chuyển đổi dữ liệu cũ](playbooks/chuyen-doi-du-lieu.md) - Cách đổi định dạng dữ liệu mà máy người dùng (và máy chưa cập nhật) không mất dữ liệu.
-* [Phát hành lên GitHub Pages](playbooks/phat-hanh.md) - Sau lệnh "Duyệt PA-x" - kiểm main cục bộ đã gộp, đẩy main, chờ Pages dựng, ghi mốc vN.
-* [Quy trình một thay đổi (OpenSpec change)](playbooks/quy-trinh-change.md) - Từ yêu cầu của chủ repo tới main - proposal, design, tasks, cổng duyệt, nhánh việc cục bộ, gộp, phát hành.
+* [Phát hành lên GitHub Pages (triển khai trực tiếp)](playbooks/phat-hanh.md) - Sau khi change gộp vào main cục bộ và kiểm sau gộp xanh - archive, đẩy main, kiểm Pages; quay lui bằng git revert.
+* [Quy trình một thay đổi (OpenSpec change, triển khai trực tiếp)](playbooks/quy-trinh-change.md) - Từ yêu cầu của chủ repo tới main - proposal được duyệt, design, tasks, nhánh task cục bộ, gộp, kiểm, archive, đẩy main.
 * [Sửa và triển khai máy chủ push-server](playbooks/trien-khai-may-chu.md) - Kiểm và triển khai Cloudflare Worker push-server/ trước khi phát hành app cần nó.

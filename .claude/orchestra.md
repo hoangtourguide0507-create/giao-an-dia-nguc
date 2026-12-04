@@ -12,11 +12,11 @@ Viết tài liệu, chữ giao diện, tên test bằng **tiếng Việt**.
 - what it is / who uses it: sổ tay tập tạ PWA offline cho người tự tập, học viên (HV) và huấn
   luyện viên (HLV); máy HLV quản lý ≤ 8 hồ sơ, đồng bộ với máy HV qua Cloudflare Worker của HLV.
   Xem `knowledge/product/overview.md`, `knowledge/product/kien-truc-hien-tai.md`.
-- status: running (từ 10/2026; mốc v47 = PA-62, `CACHE` `gadn-v101`)
+- status: running (từ 10/2026; `CACHE` `gadn-v101`; lịch sử PA-1 … PA-62 ở `knowledge/product/lich-su-pa.md`)
 
 ## Stack and hard constraints
 Lệch khỏi stack mặc định được chấp nhận theo `knowledge/decisions/0001-giu-kien-truc-mot-file.md`;
-quy trình nhánh/duyệt: `knowledge/decisions/0002`, `0006`.
+quy trình nhánh/phát hành: `knowledge/decisions/0002`, `0007` (bỏ PA, triển khai trực tiếp).
 - Không commit trực tiếp vào `main` (hook pre-commit, trừ lúc gộp); nhánh task chỉ ở máy.
 - Toàn bộ app là **một file `index.html`** (HTML + CSS + một IIFE `'use strict'`); `sw.js` là
   service worker viết tay. Không Vite/TypeScript/Preact/Tailwind/Dexie, không bước build, không
@@ -48,7 +48,7 @@ quy trình nhánh/duyệt: `knowledge/decisions/0002`, `0006`.
 | e2e ports | 4173 (`PORT` env, `scripts/serve.mjs`); fixture `hub` mở máy chủ test riêng mỗi test (`tests/hub_server.mjs`) |
 | build | none (không có bước build) |
 | main check (after each merge) | hook post-merge chạy `bash tests/chay.sh` (`git config orchestra.autobuildcmd`); đọc `.autobuild/status.json` |
-| deploy | `git push origin main` → GitHub Pages "Deploy from a branch" `main` / `(root)`; rồi ghi mốc vN vào `docs/adr/0001-bo-nhanh-moc.md` |
+| deploy | `openspec archive <id>` → `git push origin main` → GitHub Pages "Deploy from a branch" `main` / `(root)` (không chờ duyệt, không ghi mốc) |
 | spec validate | `openspec validate --specs --strict` · `openspec validate <id> --strict` (CLI 1.17.0, `/opt/homebrew/bin/openspec`) |
 | knowledge validate | `npm run check:okf` |
 | local preview | `PORT=<cổng> node scripts/serve.mjs` trong worktree → http://localhost:<cổng>/ (service worker chỉ đăng ký trên https) |
@@ -59,19 +59,19 @@ quy trình nhánh/duyệt: `knowledge/decisions/0002`, `0006`.
 | BR (PO) | `openspec/changes/<id>/proposal.md` (thay phần BR của epic) | `openspec validate <id> --strict` |
 | phases / roadmap (PO) | `knowledge/product/ton-dong.md` (tồn đọng VD-xx) + `.orchestra/state.md` | `npm run check:okf` |
 | EA (SA) | `openspec/changes/<id>/design.md` (+ `ui.md` khi có giao diện) | `openspec validate <id> --strict` |
-| decisions (SA) | `knowledge/decisions/NNNN-<slug>.md` (mốc phát hành vẫn ở `docs/adr/0001-bo-nhanh-moc.md`) | `npm run check:okf` |
+| decisions (SA) | `knowledge/decisions/NNNN-<slug>.md` (`docs/adr/` đã lưu trữ) | `npm run check:okf` |
 | knowledge base (SA) | `knowledge/` (OKF 0.2) | `npm run check:okf` |
 | specs (TL) | `openspec/changes/<id>/specs/<capability>/spec.md` (delta) | `openspec validate <id> --strict` |
 | tasks (TL) | `openspec/changes/<id>/tasks.md` | `openspec validate <id> --strict` |
 | archive / main specs (SA) | `openspec archive <id>` → `openspec/specs/` (23 capability) | `openspec validate --specs --strict` |
 
-Change id: `pa-<số>-<động-từ>-<tên>` (số PA tiếp từ 63, để "Duyệt PA-63" chỉ đúng một change);
-change nền tảng / sửa lỗi ngoài PA: `fix-<tên>`, `setup-<tên>`. Mã BR mới tiếp từ BR-51.
+Change id: kebab bắt đầu bằng động từ (`add-…`, `fix-…`, `change-…`, `remove-…`); không dùng `pa-<số>`.
+Không cấp mã BR mới: requirement nhận diện bằng capability + mã scenario.
 
 ## Ownership
 - SA-only paths (devs never edit): `openspec/specs/`, `openspec/config.yaml`, `knowledge/`,
   `.claude/orchestra.md`, `docs/adr/`, `openspec/changes/<id>/{proposal,design,ui}.md`.
-- never edit (anyone): `docs/BR.md`, `docs/SA.md`, `docs/epics/`, `docs/VAN-DE-VA-CHIEN-LUOC.md`
+- never edit (anyone): `docs/BR.md`, `docs/SA.md`, `docs/epics/`, `docs/VAN-DE-VA-CHIEN-LUOC.md`, `docs/adr/0001-bo-nhanh-moc.md`
   (lưu trữ, chỉ đọc); `exdb-1.bin`, `exdb-2.bin`; `CNAME`.
 - secrets / files never to commit: mã HLV `GAH1.*`, thẻ `GAV1.*` thật, `ADMIN_KEY`, secret Cloudflare
   (`HLV_HASH`, `ADMIN_HASH`), `.dev.vars` / `.wrangler/` của `push-server/`, `.claude/settings.local.json`.
@@ -98,10 +98,11 @@ của chúng do orch-tl/orch-dev và orch-devops đảm nhiệm. Agent còn lạ
 - Không đo coverage; không viết test chỉ để phủ dòng.
 
 ## Deploy
-- how: task gộp `--no-ff` vào `main` cục bộ (không chờ duyệt) → post-merge chạy `bash tests/chay.sh` →
-  "Duyệt PA-x" (chỉ chặn việc đẩy) → `git push origin main` →
-  GitHub Pages dựng từ `main` / `(root)` (`.nojekyll`, `robots.txt`, `CNAME gym.fiddle.vn`) → mốc vN.
+- how (triển khai trực tiếp, quyết định 0007): task gộp `--no-ff` vào `main` cục bộ → post-merge chạy
+  `bash tests/chay.sh` → `openspec validate --all --strict` + `npm run check:okf` xanh → `openspec archive <id>` →
+  `git push origin main` ngay → GitHub Pages dựng từ `main` / `(root)` (`.nojekyll`, `robots.txt`, `CNAME gym.fiddle.vn`).
+  Quay lui: `git revert -m 1 <commit gộp>`, gộp, kiểm xanh, đẩy.
 - playbook: `knowledge/playbooks/phat-hanh.md` (máy chủ: `knowledge/playbooks/trien-khai-may-chu.md`)
 - site URL to check: https://gym.fiddle.vn/sw.js (dòng `CACHE` phải là bản mới)
-- preconditions: chủ repo nhắn "Duyệt PA-x" (hoặc qua cổng deploy); `.autobuild/status.json` ok;
+- preconditions: proposal đã được chủ repo duyệt trước khi build (cổng duy nhất); `.autobuild/status.json` ok;
   `CACHE` đã tăng nếu đổi `index.html`; Worker đã triển khai nếu change cần máy chủ mới.
