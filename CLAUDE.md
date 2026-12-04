@@ -1,35 +1,48 @@
 # Quy trình làm việc với repo này
 
-> Từ 21/10/2026: mọi thay đổi đi theo quy trình **BR → BA → anh xác nhận → test → code** và ghi vào **epic theo ngày** — xem [`docs/README.md`](docs/README.md). `docs/BR.md` và `docs/SA.md` luôn phải phản ánh app trên `main`; PA nào đổi hành vi phải sửa hai file này trong chính PA đó.
+> Từ 04/12/2026: mỗi thay đổi là một **OpenSpec change** trong `openspec/changes/<id>/`
+> (proposal = BR, design = SA/EA, tasks), hành vi hiện tại nằm ở `openspec/specs/`, tri thức
+> (kiến trúc, dữ liệu, quyết định, playbook) ở `knowledge/` — xem [`docs/README.md`](docs/README.md)
+> và hồ sơ dự án [`.claude/orchestra.md`](.claude/orchestra.md). `docs/BR.md`, `docs/SA.md`,
+> `docs/epics/`, `docs/VAN-DE-VA-CHIEN-LUOC.md` đã **lưu trữ, chỉ đọc**.
 
-## Duyệt theo cây phương án
-- `main` là bản chính thức, GitHub Pages dựng app từ `main` / `(root)` (Source: *Deploy from a branch*).
-- **Không commit trực tiếp vào `main`.** Mọi thay đổi commit trên nhánh rồi mới `git merge --no-ff` vào `main`. Hook `.git/hooks/pre-commit` chặn commit trên `main` (trừ lúc đang merge). Không dùng hook `post-merge`.
-- **Sau mỗi lần `git merge` vào `main`, agent tự chạy `bash tests/chay.sh`** (bộ nhẹ, vài giây) ngay trong cùng lượt, không chờ nhắc. Đỏ thì báo cáo ngay, chưa đẩy `main` lên GitHub, sửa nguyên nhân (không làm yếu test) bằng commit trên nhánh rồi gộp lại. Không tự chạy cả bộ Playwright sau khi gộp.
-- Mỗi yêu cầu thay đổi là một nhánh riêng `pa-<số>-<tên-ngắn>`, rẽ từ `main` (hoặc từ một PA khác khi chủ repo yêu cầu rẽ tiếp).
-- Nhánh `pa-<số>-<tên>` chỉ gộp vào `main` khi chủ repo nhắn "Duyệt PA-x". Gộp bằng `git merge --no-ff`.
-- Nhánh khác (tài liệu, ADR, sửa lỗi ngoài PA…) gộp vào `main` không cần lệnh duyệt, cũng bằng `git merge --no-ff`.
-- Mốc duyệt không dùng nhánh nữa: mỗi lần duyệt, thêm một dòng vào bảng trong [`docs/adr/0001-bo-nhanh-moc.md`](docs/adr/0001-bo-nhanh-moc.md) với SHA của `main` tại thời điểm đó.
-- "Duyệt lại vX": tra SHA của `vX` trong bảng ADR, đưa cây file của `main` về đúng cây file của SHA đó bằng một commit mới (không `push --force`, không xoá lịch sử), tăng `CACHE` trong `sw.js`, rồi thêm dòng mốc mới trỏ vào commit đó.
-- Bản xem thử của một nhánh: `https://raw.githack.com/hoangtourguide0507-create/giao-an-dia-nguc/<nhánh>/index.html`.
+## Thay đổi và cổng duyệt
+- Mỗi yêu cầu = một change, mã `pa-<số>-<động-từ>-<tên>` (số PA tiếp từ 63, ví dụ
+  `pa-63-add-ghi-chu-buoi`); sửa lỗi / việc nền ngoài PA: `fix-<tên>`, `setup-<tên>`. Mã BR mới tiếp từ BR-51.
+- Cổng của chủ repo: duyệt proposal (BR) → duyệt design/ui (EA) → duyệt tasks (plan) → **"Duyệt PA-x"** (deploy).
+  Chưa qua cổng thì không viết code. Con số chuyên môn qua agent `kiem-chung-y-khoa` trước cổng EA.
+- `openspec validate <id> --strict`, `openspec validate --specs --strict` và `npm run check:okf` phải xanh trước mỗi cổng.
+- Change xong: `openspec archive <id>` (delta gộp vào `openspec/specs/`), cập nhật `knowledge/` và `knowledge/log.md`.
+
+## Nhánh, gộp, phát hành
+- `main` là bản chính thức; GitHub Pages dựng app từ `main` / `(root)` (Deploy from a branch, `CNAME` gym.fiddle.vn).
+- **Không commit trực tiếp vào `main`.** Hook `.git/hooks/pre-commit` chặn commit trên `main` (trừ lúc đang merge). Mỗi task là một nhánh/worktree **chỉ ở máy** rẽ từ `main`, gộp bằng `git merge --no-ff`.
+- **Chỉ `main` được đẩy lên GitHub** (hook `pre-push` chặn nhánh khác). Xem thử trên máy: `PORT=<cổng> node scripts/serve.mjs` trong worktree.
+- Hook `post-merge` tự chạy `bash tests/chay.sh` sau mỗi lần gộp (kết quả `.autobuild/status.json`). Đỏ thì **không đẩy `main`**; sửa nguyên nhân (không làm yếu test) bằng commit trên nhánh rồi gộp lại.
+- Nhánh task của một change gộp vào `main` **cục bộ** khi review/QA xong (không chờ duyệt); `main` chỉ được **đẩy lên GitHub (phát hành)** khi chủ repo nhắn "Duyệt PA-x" (cổng deploy). Change không được duyệt thì `git revert -m 1 <merge>` trước lần đẩy kế tiếp (`knowledge/decisions/0006-gop-cuc-bo-duyet-de-day.md`). Việc khác (tài liệu, sửa lỗi ngoài PA) gộp không cần lệnh duyệt nhưng vẫn qua `bash tests/chay.sh` và chỉ lên GitHub cùng lần đẩy `main` kế tiếp.
+- Mốc duyệt: mỗi lần duyệt và phát hành, thêm một dòng vào bảng trong [`docs/adr/0001-bo-nhanh-moc.md`](docs/adr/0001-bo-nhanh-moc.md) với SHA của `main`.
+- "Duyệt lại vX": tra SHA của `vX` trong bảng ADR, đưa cây file của `main` về đúng cây file của SHA đó bằng một commit mới (không `push --force`, không xoá lịch sử), tăng `CACHE` trong `sw.js`, rồi thêm dòng mốc mới.
+- Playbook: `knowledge/playbooks/quy-trinh-change.md`, `knowledge/playbooks/phat-hanh.md`.
 
 ## Khi sửa app
-- App là một file `index.html` (toàn bộ JS trong một IIFE), `sw.js` là service worker.
+- App là một file `index.html` (toàn bộ JS trong một IIFE), `sw.js` là service worker; không bước build (`knowledge/decisions/0001-giu-kien-truc-mot-file.md`).
 - Mỗi lần đổi `index.html` thì tăng `CACHE` trong `sw.js` để điện thoại nhận bản mới.
-- Kiểm tra cú pháp bằng `npm run check` và chạy `bash tests/chay.sh` (nhẹ, vài giây). Test giao diện Playwright chạy riêng, theo file liên quan (xem mục Kiểm thử). Không đo coverage.
-- Giao diện và nội dung viết bằng tiếng Việt.
+- Dữ liệu cũ phải mở được: đổi định dạng dữ liệu cần bước chuyển trong `loadState` / `migrateEx` / `normState` và test "mở dữ liệu bản cũ".
+- Đổi `push-server/` phải tương thích app cũ; Worker triển khai trước khi phát hành app.
+- Kiểm tra cú pháp bằng `npm run check` và chạy `bash tests/chay.sh` (nhẹ, vài giây). Test giao diện Playwright chạy riêng, theo file liên quan. Không đo coverage.
+- Giao diện, nội dung, tài liệu và tên test viết bằng tiếng Việt.
 
 ## Kiểm thử
-- `bash tests/chay.sh`: bộ nhẹ, không dùng trình duyệt — kiểm cú pháp, service worker và 3 kiểm thử máy chủ (push-server, hub-sync, passkey/ảnh). Phải xanh trước khi đẩy nhánh và trước khi gộp.
-- Từ 24/10/2026 Playwright **không còn nằm trong cổng bắt buộc** (bộ Python `tests/test_pa*.py` và `chuan_bi.py` đã xoá). `npm run test:app` là bộ giao diện duy nhất, chạy trên Chromium với khung nhìn iPhone 13 (không cần iPhone thật hay WebKit); khi PA đụng giao diện thì chạy file liên quan: `npx playwright test <tên-file>`; cả bộ chỉ chạy khi chủ repo yêu cầu.
-- **Playwright chỉ viết hoặc chạy trên local hoặc remote** (phiên trên máy chủ, tương tác qua điện thoại được). **Trong môi trường cloud (container tạm của claude.ai/code) không viết và không chạy Playwright**, dù yêu cầu có nói gì — `tests/app/*.spec.mjs`, `npm run test:app`. Khi đó báo cáo ghi rõ phần Playwright chưa làm, để chủ repo chạy trên local hoặc remote. Các kiểm tra nhẹ (`npm run check`, `npm run test:sw`) vẫn chạy được trên cloud. Chi tiết: [README](README.md#quy-tắc-cho-ai-test-playwright).
-- **PA gỡ hoặc đổi tính năng phải dọn test trong chính PA đó**: xoá test, helper và dữ liệu giả của tính năng đã bỏ (đừng giữ test chỉ khẳng định "không còn X"; việc dọn dữ liệu cũ thì giữ test migration). Điều kiện xong: `grep -rni <tên tính năng> tests/` không còn dòng nào ngoài test migration, và `docs/SA.md` §12 khớp.
-- Tính năng mới: thêm hoặc sửa `tests/app/<nhóm>.spec.mjs` (khi làm trên local hoặc remote; trên cloud thì chỉ ghi nhận việc này là còn lại). Ưu tiên test logic thuần bằng Node thay vì dựng cả trình duyệt khi có thể.
+- `bash tests/chay.sh`: bộ nhẹ, không dùng trình duyệt — cú pháp, service worker, máy chủ (push-server, hub-sync, passkey/ảnh, dedupe) và test logic thuần BR-39…BR-50. **Phải xanh** trước khi gộp và trước khi đẩy `main`.
+- Tên test chứa mã scenario `<capability>.<hành-vi>.<biến-thể>` của spec (test cũ giữ mã BR tới khi sửa).
+- Playwright **không nằm trong cổng bắt buộc**. `npm run test:app` là bộ giao diện duy nhất, chạy trên Chromium với khung nhìn iPhone 13; khi change đụng giao diện thì chạy file liên quan: `npx playwright test <tên-file>`; cả bộ chỉ chạy khi chủ repo yêu cầu.
+- **Playwright chỉ viết hoặc chạy trên local hoặc remote**. **Trong môi trường cloud (container tạm của claude.ai/code) không viết và không chạy Playwright**, dù yêu cầu có nói gì — `tests/app/*.spec.mjs`, `npm run test:app`. Khi đó báo cáo ghi rõ phần Playwright chưa làm. Các kiểm tra nhẹ (`npm run check`, `bash tests/chay.sh`) vẫn chạy được trên cloud. Chi tiết: [README](README.md#quy-tắc-cho-ai-test-playwright).
+- **Change gỡ hoặc đổi tính năng phải dọn test trong chính change đó**: xoá test, helper và dữ liệu giả của tính năng đã bỏ (giữ test migration). Điều kiện xong: `grep -rni <tên tính năng> tests/` không còn dòng nào ngoài test migration, và spec liên quan có requirement REMOVED.
+- Tính năng mới: ưu tiên test logic thuần bằng Node (thêm vào `tests/chay.sh`); thêm hoặc sửa `tests/app/<nhóm>.spec.mjs` khi làm trên local hoặc remote.
 
 ## Agent của dự án (`.claude/agents/`)
-- `trien-khai-pa`: làm một yêu cầu thay đổi thành nhánh PA, kiểm thử, đẩy, trả link xem thử.
-- `duyet-pa`: "Duyệt PA-x", "Duyệt lại vX", theo dõi bản dựng GitHub Pages.
-- `kiem-thu`: kiểm tra độc lập một nhánh trước khi duyệt, tái hiện lỗi chủ repo báo.
 - `kiem-chung-y-khoa`: đối chiếu số liệu tập luyện / dinh dưỡng / chấn thương với nguồn chuyên môn trước khi đưa vào app.
 - `may-chu`: máy chủ đồng bộ và thông báo trên Cloudflare Worker (`push-server/`).
-- `ux-ui`: giao diện, màu sắc, hiệu ứng; phân tích ảnh/clip mẫu và làm theo.
+- `ux-ui`: phân tích ảnh/clip mẫu giao diện, màu sắc, hiệu ứng.
+- `kiem-thu`: kiểm tra độc lập một nhánh task / change trước khi duyệt, tái hiện lỗi chủ repo báo.
+- Làm change và phát hành do các vai orchestra đảm nhiệm (TL/dev, devops); agent `trien-khai-pa`, `duyet-pa` đã xoá (04/12/2026).

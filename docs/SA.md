@@ -1,3 +1,5 @@
+> **ĐÃ LƯU TRỮ — CHỈ ĐỌC (04/12/2026).** Kiến trúc, dữ liệu, quyết định, playbook nay ở kho tri thức [`knowledge/`](../knowledge/index.md) (bắt đầu từ [kiến trúc hiện tại](../knowledge/product/kien-truc-hien-tai.md)). Không sửa file này.
+
 # SA tổng — Kiến trúc giải pháp Giáo Án Địa Ngục
 
 > Mô tả cách app trên `main` sau PA-22 (+ PA-15: tài liệu, test, dọn mã chết) được xây dựng. Yêu cầu nghiệp vụ: [BR.md](BR.md). Điểm chưa ổn kỹ thuật: [VAN-DE-VA-CHIEN-LUOC.md](VAN-DE-VA-CHIEN-LUOC.md).

@@ -6,7 +6,8 @@
     "test": "npm run test:sw && npm run test:app",
     "test:app": "playwright test",
     "test:sw": "node --test tests/sw/*.test.mjs",
-    "check": "node scripts/check-syntax.mjs"
+    "check": "node scripts/check-syntax.mjs",
+    "check:okf": "node ~/.claude/skills/orchestra/scripts/check-okf.mjs knowledge"
   },
   "devDependencies": {
     "@playwright/test": "^1.64.1"

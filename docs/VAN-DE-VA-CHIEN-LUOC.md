@@ -1,3 +1,5 @@
+> **ĐÃ LƯU TRỮ — CHỈ ĐỌC (04/12/2026).** Vấn đề còn mở (VD-xx) nay ở [`knowledge/product/ton-dong.md`](../knowledge/product/ton-dong.md); mã mới tiếp từ VD-37. Không sửa file này.
+
 # Điểm chưa ổn & chiến lược phát triển tiếp
 
 > Kiểm kê ngày 21/10/2026, **cập nhật 22/10/2026** sau khi gộp `main` (PA-14 → PA-22: bỏ báo cáo tháng, Drive, thông báo, tài khoản, giao diện mới). Mỗi vấn đề có mã `VD-xx` để dẫn chiếu từ epic/test. Dòng **✅ Đã xử lý** và **⚪ Hết hiệu lực** được giữ lại để không dùng lại mã.

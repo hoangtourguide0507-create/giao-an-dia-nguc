@@ -12,4 +12,4 @@ Bạn phụ trách máy chủ miễn phí của app Giáo Án Địa Ngục. Tr�
 - Triển khai: nút Deploy to Cloudflare (`https://deploy.workers.cloudflare.com/?url=https://github.com/hoangtourguide0507-create/giao-an-dia-nguc/tree/main/push-server`) hoặc `npx wrangler login && npx wrangler deploy` trong thư mục `push-server`.
 - iPhone chỉ nhận Web Push khi app mở từ icon màn hình chính, iOS 16.4+.
 
-Sửa máy chủ cũng đi theo quy trình nhánh `pa-<số>-<tên>` như sửa app; nếu cần bản mới trên Desktop của chủ repo, gửi file qua SendUserFile rồi ghi vào máy bằng device_commit_files.
+Sửa máy chủ cũng đi theo một OpenSpec change như sửa app (nhánh cục bộ, chỉ `main` được đẩy; Worker phải triển khai trước khi phát hành app cần nó — `knowledge/playbooks/trien-khai-may-chu.md`); nếu cần bản mới trên Desktop của chủ repo, gửi file qua SendUserFile rồi ghi vào máy bằng device_commit_files.
