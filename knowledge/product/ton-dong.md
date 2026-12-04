@@ -45,21 +45,6 @@ Hết hiệu lực vì tính năng đã gỡ (không chuyển thành việc): VD
 - BR-39: Playwright `tests/app/can-vung-co.spec.mjs` chưa viết (logic có `tests/test_can_vung_co.mjs`).
 - Ngưỡng BR-32.4, BR-39, BR-40 là mặc định, chờ `kiem-chung-y-khoa` đối chiếu.
 
-# Nợ dọn: tên PA còn trong mã và test
-
-Cách duyệt PA đã bỏ ([Quyết định 0007](/decisions/0007-bo-pa-trien-khai-truc-tiep.md)); change
-`drop-pa-flow` chỉ sửa tài liệu nên các chỗ dưới chưa đổi (đếm 04/12/2026). Khi dọn: đổi chú thích
-`PA-xx` thành mã scenario / capability, tên file theo capability, giữ ánh xạ ở [Lịch sử PA](/product/lich-su-pa.md).
-
-- `index.html`: 76 chú thích / tên khối nhắc `PA-xx` (ví dụ `/* BR-49.4 */`, `/* PA-19: … */`).
-- `push-server/src/`: `sync.js` (4), `admin.js` (2), `index.js` (1), `dedupe.js` (1).
-- Tên file test: `tests/test_hub_pa33b.mjs`, `tests/app/pa40.spec.mjs`; `tests/chay.sh` gọi `test_hub_pa33b.mjs`.
-- Tiêu đề / chú thích test nhắc `PA-xx`: `tests/test_hub_sync.mjs` (4), `tests/app/hub.spec.mjs` (9),
-  `tests/app/weekplan.spec.mjs` (3), `edge`, `notify`, `body`, `settings` (2 mỗi file), và 1 chỗ ở
-  `chatluong-buoi`, `lichsu-hlv`, `misc`, `plan`, `progress`, `giaoan-hlv`, `theodoi-hlv`, `session`
-  (`tests/app/`), `tests/helpers/notify.mjs`, 12 file `tests/test_*.mjs` (BR-39 … BR-50, dedupe).
-- Mockup: `thiet-ke/pa22-mockup.html`, `thiet-ke/pa50-demo.html`.
-
 # Yêu cầu đã bỏ (không có requirement trong openspec/specs)
 
 | Mã | Nội dung | Bỏ ở |

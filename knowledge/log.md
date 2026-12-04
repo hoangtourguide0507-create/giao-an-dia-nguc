@@ -2,6 +2,7 @@
 
 ## 2026-12-04
 
+- remove-pa-references: dọn tên PA khỏi chú thích `index.html`, `push-server`, tên/tiêu đề test và hai mockup `thiet-ke/` (đổi tên theo nội dung); xoá mục "Nợ dọn" khỏi `ton-dong.md`. Không đổi hành vi.
 - drop-pa-flow: bỏ cách duyệt theo phương án (PA) — thêm quyết định 0007 (triển khai trực tiếp, mã change động từ, không mã BR mới), 0005 và 0006 chuyển deprecated; thêm `product/lich-su-pa.md` (PA-1 … PA-62 → mốc, BR, capability); nhắc PA trong specs/knowledge chuyển thành liên kết tới bảng ánh xạ; viết lại playbook phát hành, quy trình change; `ton-dong.md` thêm nợ dọn tên PA trong mã/test; ADR 0001 lưu trữ.
 
 - setup-openspec-okf (vòng 2, theo trả lời của chủ repo): quyết định 0001–0005 chuyển stable (chủ repo duyệt); thêm 0006 (gộp main cục bộ, "Duyệt PA-x" chỉ chặn đẩy; tên change pa-<số>-…, BR-51); playbook phát hành / quy trình change cập nhật; xoá agent trien-khai-pa, duyet-pa.

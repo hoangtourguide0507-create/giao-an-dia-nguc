@@ -1,9 +1,9 @@
 /**
- * PA-46 · quản trị dữ liệu giáo án trên máy chủ (/s/admin/*). Chỉ chủ repo dùng, bằng curl.
+ * Quản trị dữ liệu giáo án trên máy chủ (/s/admin/*). Chỉ chủ repo dùng, bằng curl.
  * Xác thực:  Authorization: Bearer a.<ADMIN_KEY>   (băm SHA-256 phải khớp secret env.ADMIN_HASH)
  * Chưa đặt ADMIN_HASH thì mọi đường /s/admin/* đều bị từ chối (tắt mặc định).
  * D1 chỉ đọc (cả hai đường): GET /s/admin/buoi?tu=&den=[&ct=1] (ct=1 kèm từng bài, từng set: kg, rep, cảm giác) — set mỗi nhóm cơ và buổi trùng ngày+tên trong khoảng ngày.
- * Ghi (PA-46 D3, đã được chủ repo cho phép 24/10): POST /s/admin/gan-nhom-co { chay_thu, doi:[{hv,buoi,bai,den,t}] } — chỉ đổi `muscle` 'Khác' → nhóm cơ đích của bài trong buổi cũ.
+ * Ghi (đã được chủ repo cho phép 24/10): POST /s/admin/gan-nhom-co { chay_thu, doi:[{hv,buoi,bai,den,t}] } — chỉ đổi `muscle` 'Khác' → nhóm cơ đích của bài trong buổi cũ.
  * D1 chỉ đọc: GET /s/admin/giao-an[?d=1]  — báo cáo bài trùng của mọi bản ghi plan@*; d=1 kèm nội dung gốc (để sao lưu).
  */
 import { sha, nextSeq } from './sync.js';

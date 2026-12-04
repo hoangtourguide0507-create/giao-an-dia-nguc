@@ -1,5 +1,5 @@
 /**
- * PA-46 · tìm và gộp bài trùng trong giáo án (BR-33.2). Hàm thuần, không đụng máy chủ.
+ * Tìm và gộp bài trùng trong giáo án (BR-33.2). Hàm thuần, không đụng máy chủ.
  * Giáo án = [{ n: tên ngày, e: [bài] }]; bài có i (các khoá nhận diện), name, currentKg, kgSetAt, ph (ảnh), hlvNote, l (bài thay thế).
  * Trong một ngày, hai bài là một nếu `i` giao nhau hoặc cùng tên (không phân biệt hoa thường, bỏ khoảng trắng thừa).
  */

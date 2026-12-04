@@ -25,7 +25,7 @@ sources:
 | PWA | `manifest.webmanifest`, `icon-*.png`, `apple-touch-icon.png` | `display: standalone` |
 | Gói hình offline | `exdb-1.bin`, `exdb-2.bin` | định dạng GAP1 — [Thư viện hình](/data/thu-vien-hinh.md) |
 | Máy chủ | `push-server/src/index.js` (Web Push, Durable Object `Hub`), `sync.js` (đồng bộ `/s/*`), `admin.js` (báo cáo giáo án chỉ đọc), `dedupe.js` | Cloudflare Worker của HLV; `push-server/HUONG-DAN.md` |
-| Thiết kế tham khảo | `thiet-ke/pa22-mockup.html`, `thiet-ke/pa50-demo.html` | không phát hành |
+| Thiết kế tham khảo | `thiet-ke/mockup-thiet-ke-lai.html`, `thiet-ke/demo-can-vung-co.html` | không phát hành |
 | Kiểm thử | `tests/`, `scripts/check-syntax.mjs`, `scripts/serve.mjs`, `playwright.config.mjs` | xem dưới |
 
 # Khối trong script chính (tìm theo tên, không theo số dòng)
@@ -62,7 +62,7 @@ người tập & HLV (`viewTeam`, `weekPlanSheet`) → đồng bộ (`hubSync`, 
 # Kiểm thử (đếm ngày 04/12/2026)
 
 - `bash tests/chay.sh` (cổng bắt buộc, ~1,5 giây, chỉ Node): 16 bước — cú pháp, `sw.js`
-  (`tests/sw/*.test.mjs`), máy chủ (`test_push_server`, `test_hub_sync`, `test_hub_pa33b`,
+  (`tests/sw/*.test.mjs`), máy chủ (`test_push_server`, `test_hub_sync`, `test_hub_anh_passkey`,
   `test_dedupe_plan`) và 10 test logic thuần BR-39 … BR-50. Xanh.
 - Playwright `tests/app/*.spec.mjs`: 29 file, 248 khai báo `test(`, 0 `fixme`; Chromium khung
   iPhone 13, đồng hồ giả 21/10/2026 09:00 +07; fixture `hub` chạy `push-server/src/index.js`

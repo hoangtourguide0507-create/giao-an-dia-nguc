@@ -30,4 +30,4 @@ Tối, nhấn vàng/cam, cảm giác app thành viên phòng gym cao cấp; ch�
 
 # Kiểm tra
 
-Playwright khung 390×844 (và 360 px), chụp cả 2 giao diện, tự xem chữ tràn, nút đè, tương phản. Mockup tham khảo: `thiet-ke/pa22-mockup.html`, `thiet-ke/pa50-demo.html`.
+Playwright khung 390×844 (và 360 px), chụp cả 2 giao diện, tự xem chữ tràn, nút đè, tương phản. Mockup tham khảo: `thiet-ke/mockup-thiet-ke-lai.html`, `thiet-ke/demo-can-vung-co.html`.
