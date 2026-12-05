@@ -3,7 +3,7 @@ schema: spec-driven
 # Bối cảnh dự án cho mọi artifact OpenSpec. Kho tri thức: /knowledge/index.md
 context: |
   Giáo Án Địa Ngục là sổ tay tập tạ PWA (offline, giao diện tiếng Việt) cho người tự tập,
-  học viên và huấn luyện viên (HLV): ghi set, gợi ý mức tạ theo tuần, gợi ý buổi theo độ hồi
+  học viên và huấn luyện viên (HLV): ghi set, gợi ý mức tạ theo rep (tăng khi đạt rep tối đa 2 buổi liền), gợi ý buổi theo độ hồi
   phục nhóm cơ, theo dõi cơ thể; máy HLV quản lý tối đa 8 hồ sơ và đồng bộ với máy học viên
   qua máy chủ Cloudflare Worker của HLV (push-server/). Đang chạy thật tại https://gym.fiddle.vn.
 

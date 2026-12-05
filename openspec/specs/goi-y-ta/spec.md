@@ -1,7 +1,7 @@
 # goi-y-ta
 
 ## Purpose
-Gợi ý mức tạ từng bài theo lịch sử, chu kỳ deload, đau, kế hoạch tuần và khoá của HLV; mức tăng theo chuẩn; lộ trình; nhãn ngắn. Khái niệm: [Gợi ý mức tạ](/knowledge/domain/goi-y-ta.md), [Chu kỳ & deload](/knowledge/domain/chu-ky.md). Bài không tạ / trợ lực: spec `bai-khong-ta`.
+Gợi ý mức tạ từng bài theo lịch sử và khoảng rep (tăng theo rep), chu kỳ deload, đau và khoá của HLV; mức tăng theo chuẩn; nhãn ngắn. Khái niệm: [Gợi ý mức tạ](/knowledge/domain/goi-y-ta.md), [Chu kỳ & deload](/knowledge/domain/chu-ky.md). Bài không tạ / trợ lực: spec `bai-khong-ta`.
 
 ## Requirements
 
@@ -20,37 +20,6 @@ Bài chưa có lịch sử SHALL được gợi ý "BẮT ĐẦU" ở mức đan
 - **GIVEN** bài mới, không có mức đang tập, không có lịch sử
 - **WHEN** app tính gợi ý
 - **THEN** nhãn là "BUỔI ĐẦU"
-
-### Requirement: Tăng theo tuần
-Với chế độ mặc định, app SHALL quyết định theo thứ tự ("đạt" = đủ số set ở ≥ W với rep ≥ mục tiêu): đạt nhưng có set Hỏng → GIỮ thêm 1 buổi; đạt và đã qua 6 ngày kể từ buổi đầu tiên ở W → TĂNG TẠ W + 1 mức tăng, rep mục tiêu giảm 2 (không dưới tối thiểu); đạt mà chưa đủ 6 ngày → ĐÃ ĐẠT, hẹn ngày tăng; 3 buổi liền ở W không đạt và không tiến bộ rep → GIẢM ~10%; 2 buổi liền ở W có set dưới rep tối thiểu → GIẢM 1 nấc; còn lại → GIỮ W, mục tiêu mỗi set +1 rep (tối đa rep mục tiêu) (BR-05.2).
-
-#### Scenario: goi-y-ta.tuan.tang
-- **GIVEN** bài lớn thân trên W = 40 kg, đạt 3×10, buổi đầu ở 40 kg là 7 ngày trước
-- **WHEN** app tính gợi ý
-- **THEN** nhãn TĂNG TẠ 42,5 kg, rep mục tiêu 8
-
-#### Scenario: goi-y-ta.tuan.chua-du-6-ngay
-- **GIVEN** đạt ở W nhưng buổi đầu ở W là 3 ngày trước
-- **WHEN** app tính gợi ý
-- **THEN** nhãn ĐÃ ĐẠT kèm ngày sẽ tăng
-
-#### Scenario: goi-y-ta.tuan.hong
-- **GIVEN** đạt ở W nhưng một set chấm Hỏng
-- **WHEN** app tính gợi ý
-- **THEN** nhãn GIỮ ở W
-
-#### Scenario: goi-y-ta.tuan.giam-1-nac
-- **GIVEN** 2 buổi liền ở W có set dưới rep tối thiểu
-- **WHEN** app tính gợi ý
-- **THEN** nhãn GIẢM, mức W − 1 nấc
-
-### Requirement: Tăng theo rep chỉ cho dữ liệu cũ
-Chế độ tăng theo rep (double progression) SHALL không có chỗ chọn trên giao diện; dữ liệu cũ đã chọn chế độ này (và tốc độ Thận trọng) được chuyển về Tăng theo tuần / Chuẩn một lần (cờ `mig29`); mã tính vẫn giữ: đạt rep tối đa mọi set 2 buổi liền → tăng 1 mức (rep về tối thiểu); 1 buổi → SẮP TĂNG; 3 buổi không tăng rep → giảm ~10%; 2 buổi dưới tối thiểu → giảm 1 nấc; còn lại giữ, +1 rep/set (BR-05.3).
-
-#### Scenario: goi-y-ta.double.chuyen-mot-lan
-- **GIVEN** dữ liệu cũ có `progMode: 'double'` và chưa có cờ `mig29`
-- **WHEN** app mở
-- **THEN** `progMode` là `linear` và cờ `mig29` được đặt
 
 ### Requirement: Tuần deload
 Tuần deload (tuần thứ 7 của chu kỳ) SHALL gợi ý DELOAD ~90% W (làm tròn theo nấc), giữ nguyên số set; hết 1 tuần deload mà chưa bấm "Xong deload" thì app tự sang chu kỳ mới với ngày bắt đầu = thứ Hai đầu tiên sau tuần deload (BR-05.4).
@@ -73,16 +42,8 @@ Bài bị ảnh hưởng bởi đau SHALL được gợi ý: đau nhẹ → gi�
 - **WHEN** app tính gợi ý
 - **THEN** mức gợi ý 15 kg
 
-### Requirement: Kế hoạch tuần đã duyệt ghi đè
-Kế hoạch tuần đã duyệt SHALL ghi đè mức tạ gợi ý với nhãn "ĐÃ DUYỆT" / "TĂNG TẠ" và ghi rõ "bạn chọn giữ mức cũ" hoặc "bạn tự chỉnh" (BR-05.6).
-
-#### Scenario: goi-y-ta.ke-hoach.giu-muc-cu
-- **GIVEN** kế hoạch tuần duyệt "Giữ 40 kg" cho bài
-- **WHEN** app tính gợi ý trong tuần
-- **THEN** mức là 40 kg kèm "bạn chọn giữ mức cũ"
-
 ### Requirement: Khoá mức tạ của HLV
-Bài bị HLV khoá (`hold`) SHALL không tự lên tạ: gợi ý là GIỮ ở mức hiện tại và bỏ qua kế hoạch tuần; bỏ khoá thì gợi ý trở lại bình thường; chỉ máy HLV đặt khoá; học viên thấy chip "HLV khoá" trong Lịch tập (BR-30.1).
+Bài bị HLV khoá (`hold`) SHALL không tự lên tạ: gợi ý là GIỮ ở mức hiện tại; bỏ khoá thì gợi ý trở lại bình thường; chỉ máy HLV đặt khoá; học viên thấy chip "HLV khoá" trong Lịch tập (BR-30.1).
 
 #### Scenario: goi-y-ta.khoa.giu
 - **GIVEN** bài đủ điều kiện TĂNG TẠ và có `hold: true`
@@ -102,7 +63,7 @@ Bài tạ đơn ghi mỗi tay SHALL ghi "kg/tay" trong lời gợi ý (BR-05.7).
 - **THEN** lời gợi ý có "kg/tay"
 
 ### Requirement: Mức tăng theo chuẩn
-Mức tăng khi đủ điều kiện lên tạ SHALL theo chuẩn 2-for-2 (NSCA/CSCS): thân trên +2,5 kg; tạ đơn +2 kg/tay; thân dưới +5 kg khi đang ≥ 40 kg, dưới 40 kg +2,5 kg; cô lập +2 kg khi ≥ 20 kg, dưới đó +1 kg; không quá 10% mức đang tập (làm tròn xuống theo nấc), tối thiểu 1 nấc; lộ trình 8 tuần và Kế hoạch tuần dùng cùng mức tăng (BR-44.2).
+Mức tăng khi đủ điều kiện lên tạ SHALL theo chuẩn 2-for-2 (NSCA/CSCS): thân trên +2,5 kg; tạ đơn +2 kg/tay; thân dưới +5 kg khi đang ≥ 40 kg, dưới 40 kg +2,5 kg; cô lập +2 kg khi ≥ 20 kg, dưới đó +1 kg; không quá 10% mức đang tập (làm tròn xuống theo nấc), tối thiểu 1 nấc (BR-44.2).
 
 #### Scenario: goi-y-ta.muc-tang.than-duoi
 - **GIVEN** bài lớn chân/hông W = 60 kg đủ điều kiện tăng
@@ -122,10 +83,35 @@ App SHALL dùng nhãn ngắn "Nên tăng tạ · +5 kg", "Sắp tăng", "Giữ m
 - **WHEN** Lịch tập hiện dòng bài
 - **THEN** nhãn ghi "Nên tăng tạ · +5 kg"
 
-### Requirement: Lộ trình
-Lộ trình SHALL giả định tuần nào cũng đạt: tăng mỗi `need` tuần (Chuẩn 1, Thận trọng 2) một mức tăng; mỗi 6 tuần có 1 tuần deload (90%), tuần sau quay lại; dự kiến tuần đạt mục tiêu (tối đa 156 tuần); bài không tạ, máy trợ lực và bài 0 kg không có lộ trình kg (BR-05.8, BR-45.3, BR-46.3).
+### Requirement: Tăng theo rep
+App SHALL gợi ý mức tạ theo khoảng rep tối thiểu–tối đa của bài (mặc định 8–12), không theo lịch tuần: giữ mức và thêm rep mỗi buổi; mọi set đạt rep tối đa 2 buổi liền thì TĂNG 1 mức tăng (rep về tối thiểu); 1 buổi thì SẮP TĂNG; buổi gần nhất có set Hỏng thì GIỮ thêm 1 buổi; luật GIẢM giữ như cũ (3 buổi không tăng rep → ~10%, 2 buổi dưới rep tối thiểu → 1 nấc). Lời gợi ý SHALL không hẹn "tuần này / tuần sau".
 
-#### Scenario: goi-y-ta.lo-trinh.deload
-- **GIVEN** bài 40 kg, chu kỳ đang ở tuần 6
-- **WHEN** app dựng lộ trình 8 tuần
-- **THEN** tuần kế tiếp là tuần deload ở ~90%, tuần sau đó quay lại mức trước deload
+#### Scenario: goi-y-ta.rep.tang
+- **GIVEN** bài thân trên rep 8–12, W = 40 kg, 2 buổi liền mọi set 12 rep
+- **WHEN** app tính gợi ý
+- **THEN** nhãn TĂNG TẠ 42,5 kg, rep mục tiêu 8
+
+#### Scenario: goi-y-ta.rep.khong-theo-tuan
+- **GIVEN** 2 buổi liền mọi set 12 rep ở 40 kg, cách nhau 1 ngày
+- **WHEN** app tính gợi ý
+- **THEN** nhãn TĂNG TẠ (không chờ đủ 6 ngày)
+
+#### Scenario: goi-y-ta.rep.chua-du-rep
+- **GIVEN** bài rep 8–12, 2 tuần liền đạt 3×10 ở 40 kg
+- **WHEN** app tính gợi ý
+- **THEN** không TĂNG TẠ, giữ 40 kg
+
+#### Scenario: goi-y-ta.rep.sap-tang
+- **GIVEN** buổi gần nhất mọi set 12 rep ở 40 kg, buổi trước chưa đạt
+- **WHEN** app tính gợi ý
+- **THEN** nhãn SẮP TĂNG ở 40 kg
+
+#### Scenario: goi-y-ta.rep.hong
+- **GIVEN** buổi gần nhất mọi set 12 rep ở 40 kg nhưng có set chấm Hỏng
+- **WHEN** app tính gợi ý
+- **THEN** nhãn GIỮ ở 40 kg
+
+#### Scenario: goi-y-ta.rep.giu
+- **GIVEN** buổi gần nhất 9, 9, 8 rep ở 40 kg (rep 8–12)
+- **WHEN** app tính gợi ý
+- **THEN** nhãn GIỮ, mục tiêu 10, 10, 9 rep

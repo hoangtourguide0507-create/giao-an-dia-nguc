@@ -43,7 +43,7 @@ Trang chủ SHALL có thẻ Tuần này (số buổi / mục tiêu = max(số ng
 - **THEN** thẻ Tuần này ghi 1/3 buổi
 
 ### Requirement: Việc cần làm
-Trang chủ SHALL gom nhắc việc thành thẻ lật ngang có chấm trang (đủ cả trong chuông) theo thứ tự: máy chưa có vai mà có nhiều hồ sơ (quét QR HLV); kế hoạch tuần chưa duyệt; tuần deload ("Xong deload, bắt đầu chu kỳ mới" đặt lại ngày bắt đầu chu kỳ); cơ thể chưa hồi phục (theo nhịp tim nghỉ / HRV); chụp ảnh body (≥ 28 ngày); tải thư viện hình ("Để sau" 7 ngày); bài nhóm "Khác" hoặc có thể gán nhầm nhóm cơ (BR-06.6; mục sao lưu định kỳ đã bỏ).
+Trang chủ SHALL gom nhắc việc thành thẻ lật ngang có chấm trang (đủ cả trong chuông) theo thứ tự: máy chưa có vai mà có nhiều hồ sơ (quét QR HLV); tuần deload ("Xong deload, bắt đầu chu kỳ mới" đặt lại ngày bắt đầu chu kỳ); cơ thể chưa hồi phục (theo nhịp tim nghỉ / HRV); chụp ảnh body (≥ 28 ngày); tải thư viện hình ("Để sau" 7 ngày); bài nhóm "Khác" hoặc có thể gán nhầm nhóm cơ; không có việc thì không hiện thẻ và ẩn chấm chuông (BR-06.6; mục sao lưu định kỳ và kế hoạch tuần đã bỏ).
 
 #### Scenario: trang-chu.viec.deload
 - **GIVEN** chu kỳ đang ở tuần deload
@@ -60,13 +60,10 @@ Trang chủ SHALL gom nhắc việc thành thẻ lật ngang có chấm trang (�
 - **WHEN** Trang chủ hiện
 - **THEN** không có thẻ Việc cần làm và chuông không có chấm
 
-### Requirement: Việc cần làm trống và kế hoạch đã duyệt
-Khi không có việc, Trang chủ SHALL không hiện thẻ Việc cần làm và ẩn chấm chuông; khi kế hoạch tuần đã duyệt, có thẻ "Tuần … · đã duyệt · n bài lên tạ" với "Xem / sửa kế hoạch" (BR-06.6).
-
-#### Scenario: trang-chu.viec.da-duyet
-- **GIVEN** kế hoạch tuần đã duyệt với 2 bài lên tạ
+#### Scenario: trang-chu.viec.khong-ke-hoach-tuan
+- **GIVEN** hồ sơ có giáo án và buổi tập, đầu tuần mới
 - **WHEN** Trang chủ hiện
-- **THEN** có thẻ "Tuần … · đã duyệt · 2 bài lên tạ" với nút "Xem / sửa kế hoạch"
+- **THEN** không có mục hay bảng "Kế hoạch tuần"
 
 ### Requirement: Thời gian dự kiến
 App SHALL tính thời gian dự kiến = Σ bài [số set × (rep × giây/rep + 5) + (số set − 1) × nghỉ + drop (3 × (10 rep + 10 s)) + khởi động (170 s bài lớn, 60 s bài cô lập) + 60 s chuyển bài] (BR-06.8).

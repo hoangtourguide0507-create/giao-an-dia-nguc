@@ -55,14 +55,6 @@ App SHALL từ chối lưu bài khi thiếu tên, số set ngoài 1–10, rep m�
 - **WHEN** người dùng lưu bài với rep mục tiêu 6 và rep tối thiểu 8
 - **THEN** bài không được lưu và app báo lỗi rep
 
-### Requirement: Lộ trình trong form bài
-Form bài SHALL hiện lộ trình 8 tuần tới theo mức tạ đang tập; có mục tiêu thì báo tuần dự kiến đạt (hoặc "hơn 3 năm") (BR-02.6).
-
-#### Scenario: giao-an.lo-trinh.muc-tieu
-- **GIVEN** bài 40 kg, mục tiêu 50 kg
-- **WHEN** người dùng mở form sửa bài
-- **THEN** form hiện 8 tuần tới và tuần dự kiến đạt 50 kg
-
 ### Requirement: Mức tạ đang tập
 App SHALL ưu tiên mức tạ sửa tay (ghi thời điểm sửa `kgSetAt`) hơn buổi tập cũ hơn; sau mỗi buổi không deload, mức "đang tập" tự cập nhật bằng kg cao nhất của buổi (BR-02.7).
 
@@ -323,3 +315,10 @@ Máy HLV SHALL hiện gợi ý (nhắc mềm, không chặn lưu hay gửi) trê
 - **GIVEN** máy vai HV có giáo án gồm ngày 2 bài
 - **WHEN** Lịch tập hiện
 - **THEN** không có gợi ý giáo án
+
+### Requirement: Khoảng rep trong form bài
+Form bài SHALL luôn có Rep mục tiêu, Rep tối thiểu và Rep tối đa (mặc định 10, 8, 12); rep tối đa lưu không nhỏ hơn rep mục tiêu; app dùng khoảng tối thiểu–tối đa để gợi ý lên tạ.
+
+#### Scenario: giao-an.rep.toi-da-luon-hien
+- **WHEN** người dùng mở form sửa bài
+- **THEN** form có ô Rep tối đa
