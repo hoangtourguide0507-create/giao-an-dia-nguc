@@ -26,4 +26,5 @@ node tests/test_nhom_co_phu.mjs >/dev/null 2>&1 && echo "✓ nhóm cơ chính v�
 node tests/test_quy_tac_giao_an.mjs >/dev/null 2>&1 && echo "✓ gợi ý giáo án theo ngày (giao-an.goi-y)" || { echo "✗ gợi ý giáo án theo ngày (giao-an.goi-y)"; FAIL=1; }
 node tests/test_bang_khoi_luong.mjs >/dev/null 2>&1 && echo "✓ bảng khối lượng của máy (phuong-phap-tap)" || { echo "✗ bảng khối lượng của máy (phuong-phap-tap)"; FAIL=1; }
 node tests/test_may_tap_dong_bo.mjs >/dev/null 2>&1 && echo "✓ máy tập đồng bộ (phuong-phap-tap.dong-bo)" || { echo "✗ máy tập đồng bộ (phuong-phap-tap.dong-bo)"; FAIL=1; }
+node tests/test_tang_theo_rep.mjs >/dev/null 2>&1 && echo "✓ tăng theo rep, gỡ kế hoạch tuần (goi-y-ta.rep)" || { echo "✗ tăng theo rep, gỡ kế hoạch tuần (goi-y-ta.rep)"; FAIL=1; }
 exit $FAIL

@@ -14,73 +14,6 @@ const sug = (A, id) => A.suggest(A.findEx(id));
 
 test.beforeEach(async ({ app }) => { await app.goto(); });
 
-test.describe('tăng theo tuần (mặc định)', () => {
-  test('chưa có lịch sử: buổi đầu tự chọn mức tạ, hoặc bắt đầu từ mức đang tập', async ({ page }) => {
-    let w = world([]);
-    expect(await calc(page, w.st, sug, w.b.id)).toMatchObject({ kind: 'new', label: 'BUỔI ĐẦU', kg: null, reps: [10, 10, 10] });
-    w = world([], { cur: 40 });
-    const g = await calc(page, w.st, sug, w.b.id);
-    expect(g).toMatchObject({ kind: 'start', kg: 40 });
-    expect(g.text).toContain('tuần sau tăng lên 42,5 kg');
-  });
-
-  test('đạt đủ 3×10 tuần trước → TĂNG TẠ đúng 1 nấc máy', async ({ page }) => {
-    const w = world([[7, S([10, 10, 10])]]);
-    expect(await calc(page, w.st, sug, w.b.id)).toMatchObject({ kind: 'up', label: 'TĂNG TẠ', kg: 42.5, prev: 40, reps: [8, 8, 8] });
-  });
-
-  test('đạt đủ rep nhưng chưa qua 6 ngày từ buổi đầu ở mức này → ĐÃ ĐẠT, hẹn ngày tăng', async ({ page }) => {
-    const w = world([[2, S([10, 10, 10])]]);
-    const g = await calc(page, w.st, sug, w.b.id);
-    expect(g).toMatchObject({ kind: 'almost', label: 'ĐÃ ĐẠT', kg: 40, next: 42.5 });
-    expect(g.text).toContain('từ CN 25/10');
-    /* đã tập mức này từ tuần trước thì tăng luôn */
-    const w2 = world([[2, S([10, 10, 10])], [9, S([10, 9, 8])]]);
-    expect(await calc(page, w2.st, sug, w2.b.id)).toMatchObject({ kind: 'up', kg: 42.5 });
-  });
-
-  test('có set hỏng rep (chấm “Hỏng”) → GIỮ thêm 1 buổi dù đủ rep', async ({ page }) => {
-    const w = world([[7, [[40, 10, 'm'], [40, 10, 'h'], [40, 10, 'f']]]]);
-    const g = await calc(page, w.st, sug, w.b.id);
-    expect(g).toMatchObject({ kind: 'hold', failHold: true, kg: 40 });
-    expect(g.text).toContain('hỏng rep');
-  });
-
-  test('tốc độ Thận trọng cần 2 tuần liền đạt; mọi set đều Dễ thì không phải chờ', async ({ page }) => {
-    let w = world([[7, S([10, 10, 10])]], { settings: { pace: 'slow' } });
-    expect(await calc(page, w.st, sug, w.b.id)).toMatchObject({ kind: 'almost', label: 'SẮP TĂNG' });
-    w = world([[7, [[40, 10, 'e'], [40, 11, 'e'], [40, 12, 'e']]]], { settings: { pace: 'slow' } });
-    expect(await calc(page, w.st, sug, w.b.id)).toMatchObject({ kind: 'up', kg: 42.5 });
-    w = world([[7, S([10, 10, 10])], [14, S([10, 10, 10])]], { settings: { pace: 'slow' } });
-    expect(await calc(page, w.st, sug, w.b.id)).toMatchObject({ kind: 'up' });
-  });
-
-  test('chưa đủ rep → GIỮ, mục tiêu mỗi set +1 rep', async ({ page }) => {
-    const w = world([[7, S([10, 9, 8])]]);
-    expect(await calc(page, w.st, sug, w.b.id)).toMatchObject({ kind: 'hold', label: 'GIỮ', kg: 40, reps: [10, 10, 9] });
-  });
-
-  test('3 buổi liền không tiến bộ → GIẢM ~10%; 2 buổi liền dưới rep tối thiểu → GIẢM 1 nấc', async ({ page }) => {
-    let w = world([[2, S([9, 8, 8])], [5, S([9, 9, 8])], [9, S([9, 9, 8])]]);
-    expect(await calc(page, w.st, sug, w.b.id)).toMatchObject({ kind: 'down', kg: 35 });
-    w = world([[2, S([10, 7, 6])], [5, S([12, 9, 7])]]);
-    expect(await calc(page, w.st, sug, w.b.id)).toMatchObject({ kind: 'down', kg: 37.5 });
-  });
-
-  test('mức tạ tự nhập mới hơn buổi tập gần nhất được ưu tiên', async ({ page }) => {
-    const w = world([[7, S([10, 10, 10])]], { cur: 50, kgSetAt: Date.now() });
-    expect(await calc(page, w.st, sug, w.b.id)).toMatchObject({ kind: 'start', kg: 50 });
-    expect(await calc(page, w.st, (A, id) => A.baseKg(A.findEx(id)), w.b.id)).toBe(50);
-  });
-
-  test('tạ đơn ghi kg mỗi tay: lời gợi ý ghi “kg/tay”', async ({ page }) => {
-    const w = world([[7, S([10, 10, 10], 12)]], { ex: { each: true, step: 2 } });
-    const g = await calc(page, w.st, sug, w.b.id);
-    expect(g.kg).toBe(14);
-    expect(g.text).toContain('kg/tay');
-  });
-});
-
 test('tăng theo rep (double progression): đạt rep tối đa 2 buổi liền mới tăng', async ({ page }) => {
   const set = { settings: { progMode: 'double' } };
   let w = world([[2, S([12, 12, 12])], [5, S([12, 12, 12])]], set);
@@ -121,34 +54,6 @@ test.describe('đau & chấn thương', () => {
     const w2 = world([[0, S([10, 10, 10])]], { pains: [pain('Ngực', 2, { resolvedAt: addDays(TODAY, -1) })] });
     expect((await calc(page, w2.st, sug, w2.b.id)).kind).not.toBe('pain');
   });
-});
-
-test('kế hoạch tuần đã duyệt ghi đè mức tạ gợi ý', async ({ page }) => {
-  const base = world([[7, S([10, 10, 10])]]);
-  const plan = id => ({ [MONDAY]: { mode: 'balanced', focus: '', dec: { [id]: 'hold' }, custom: {}, kg: { [id]: 40 }, at: Date.now() } });
-  const w = world([[7, S([10, 10, 10])]], { weekPlans: {} });
-  w.st.weekPlans = plan(w.b.id);
-  const g = await calc(page, w.st, sug, w.b.id);
-  expect(g).toMatchObject({ kind: 'hold', planned: true, kg: 40, label: 'ĐÃ DUYỆT' });
-  expect(g.text).toContain('bạn chọn giữ mức cũ tuần này');
-  w.st.weekPlans[MONDAY].dec[w.b.id] = 'custom'; w.st.weekPlans[MONDAY].kg[w.b.id] = 45;
-  const g2 = await calc(page, w.st, sug, w.b.id);
-  expect(g2).toMatchObject({ kind: 'up', kg: 45, label: 'TĂNG TẠ' });
-  expect(g2.text).toContain('bạn tự chỉnh');
-  expect(base).toBeTruthy();
-});
-
-test('lộ trình 8 tuần: tăng mỗi tuần 1 nấc, có tuần deload, dự kiến ngày đạt mục tiêu', async ({ page }) => {
-  const w = world([], { cur: 40, ex: { targetKg: 50 }, settings: { cycleStart: addDays(TODAY, -2) } });
-  const r = await calc(page, w.st, (A, id) => A.roadmap(A.findEx(id), 8), w.b.id);
-  /* tuần thứ 7 là deload (~90% của 52,5 → 47,5), tuần sau quay lại 52,5 */
-  expect(r.weeks.map(x => x.kg)).toEqual([40, 42.5, 45, 47.5, 50, 52.5, 47.5, 52.5]);
-  expect(r.weeks[6].dl).toBe(true);
-  expect(r.hitWeek).toBe(4);
-  expect(r.hitDate).toBe(addDays(MONDAY, 28));
-  /* chưa có mức tạ thì không có lộ trình */
-  const w2 = world([]);
-  expect(await calc(page, w2.st, (A, id) => A.roadmap(A.findEx(id)), w2.b.id)).toBeNull();
 });
 
 test('set khởi động theo mức tạ làm việc', async ({ page }) => {

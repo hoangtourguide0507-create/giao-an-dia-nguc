@@ -1,7 +1,7 @@
 ---
 type: Data Store
 title: Trạng thái một hồ sơ (state v3)
-description: Đối tượng lưu ở kv state / state:<pid> - giáo án, buổi tập, số đo, ảnh body, đau, kế hoạch tuần, cài đặt, dấu đồng bộ.
+description: Đối tượng lưu ở kv state / state:<pid> - giáo án, buổi tập, số đo, ảnh body, đau, cài đặt, dấu đồng bộ.
 tags: [data, state, migration]
 status: draft
 generated: { by: claude-opus-5-5, at: 2026-12-04T04:30:00Z }
@@ -23,8 +23,6 @@ sources:
 | `bodyPhotos` | `{ id, date, t, u?, pose: 'Trước'\|'Nghiêng'\|'Sau', photoId }[]` | ảnh ở store `photos` |
 | `pains` | `{ id, area, level: 1\|2\|3, since, note, resolvedAt }[]` | [Đau](/domain/dau.md) |
 | `musclePain` | `{ m, at }[]` | báo cơ chưa phục hồi, hết hạn 24 giờ |
-| `weekPlans` | `{ 'YYYY-MM-DD(thứ Hai)': { mode, focus, dec, custom, kg, at } }` | tối đa 12 tuần |
-| `wpSkip` | 'YYYY-MM-DD' | tuần đã "Để sau" |
 | `syncDel` | `{ s: {sessionId: t}, e: {key: t} }` | dấu xoá để đồng bộ |
 | `sync` | `{ sent: {id: rev}, gone, ct: { sent, gone, init }, planDiff? }` | trạng thái gửi theo hồ sơ |
 | `settings` | object | xem dưới |
@@ -34,15 +32,17 @@ dropSet, step, rest (0 = tự động), restV: 2, setup, photos[], currentKg, ta
 each, gid, cues, vid, vlink, slot, mainSince, alts: Exercise[], srcId?, alias?, angle?, hold?,
 hlvNote? (≤ 300), bw?, sec? (≤ 3 nhóm cơ phụ), method? ('may'|'ta-tay'|'khac'), mname? }`.
 
+Khoá đã bỏ: `weekPlans`, `wpSkip` (Kế hoạch tuần, `mig32` xoá).
+
 Trường tuỳ chọn trên hồ sơ (không tăng `v`): `machines` (máy tập của học viên), `machinePick` (máy chọn cho từng bài), `machinePickU`; `planAsk` (HLV: thời điểm học viên nhắc xin giáo án); `settings.ruleSeen` (HLV: chữ ký gợi ý giáo án đã báo, ≤ 20), `settings.askAt` / `askPending` (HV: lời nhắc xin giáo án); `sync.planHold` (HLV: bản gửi đang giữ).
 
-**Session** `{ id, dayId, dayName, date, startedAt, finishedAt, paused, deload, est, focus,
+**Session** `{ id, dayId, dayName, date, startedAt, finishedAt, paused, deload, est, focus? (chỉ buổi cũ),
 reopened, kcalW?, entries: Entry[] }`; **Entry** `{ exId, name, muscle, note, each, sets: [{ kg,
 reps, dr?: 1..3, ef?: 'e'|'m'|'h'|'f' }], wu?: [{kg, reps}] (≤ 6) }`. Trong buổi đang tập set
 có thêm `done`, `m`, `man`; entry có `warm[]`.
 
 **settings** (một phần): `name, height, sex, bodyU, setMin: 10, setMax: 20, deloadEvery: 6,
-cycleStart, progMode, pace, restMode, tempo, formCues, balCap, balSkip, skin, skin22, mig29, mig31,
+cycleStart, progMode ('double'), pace, restMode, tempo, formCues, balCap, balSkip, skin, skin22, mig29, mig31, mig32,
 sets3, warmAll, notify, sfx, haptics, eff, fxOff, animOff, pushServer, nRemind, nDays[], nTime,
 nWeekly, sync`. Khoá dùng chung mọi hồ sơ (`GLOBAL_KEYS`): giao diện, âm thanh/rung/hiệu ứng,
 thông báo, `sync` (khoá máy chủ: `hk` của HLV hoặc `dk`, `i`, `ten` của HV; `map`, `seq`,

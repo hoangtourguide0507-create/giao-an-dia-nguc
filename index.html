@@ -312,16 +312,6 @@ img.thumb{display:block}
 .chart .tip b{font-size:14px}
 .chart .nodata{padding:28px 12px;text-align:center;color:var(--muted);font-size:14px}
 
-/* roadmap */
-.road{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
-.road::-webkit-scrollbar{display:none}
-.road div{flex:0 0 auto;min-width:78px;padding:10px 12px;border-radius:var(--r-sm);background:var(--surface-2);border:1px solid var(--line)}
-.sheet-panel .road div{background:var(--surface-3)}
-.road div.now{border-color:var(--gold);background:var(--gold-soft)}
-.road div.dl{border-style:dashed;border-color:var(--line-2)}
-.road span{display:block;font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap}
-.road b{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
-.road div.hit b{color:var(--up)}
 .eta{font-size:13.5px;color:var(--fg-2);margin:10px 0 0}
 .eta b{color:var(--fg)}
 
@@ -519,7 +509,7 @@ html,body{overscroll-behavior-y:none;overflow-x:hidden;max-width:100%}
 @supports (overflow:clip){html,body{overflow-x:clip}}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 *{touch-action:manipulation}
-.hscroll,.chips,.road,.bp-strip,.tbl-wrap{overscroll-behavior-x:contain}
+.hscroll,.chips,.bp-strip,.tbl-wrap{overscroll-behavior-x:contain}
 main,#view{max-width:100%;overflow-x:clip}
 img,svg,canvas,video{max-width:100%}
 .rest-t{display:inline-block;transform-origin:left center}
@@ -544,7 +534,7 @@ img,svg,canvas,video{max-width:100%}
 @media (max-width:360px){.stepper button{width:28px}.sethead,.setrow{grid-template-columns:18px 1fr 1fr 44px;gap:6px}.check{width:44px}}
 
 /* display face */
-.h1,.sh-title,.kpi .k,.tile .tv,.target .tv,.elapsed,.rest-t,.li .big,.road b,.vrow .vv,.exr-kg b,.hero li b,.weeknav .wl,.setno{font-family:var(--font-d)}
+.h1,.sh-title,.kpi .k,.tile .tv,.target .tv,.elapsed,.rest-t,.li .big,.vrow .vv,.exr-kg b,.hero li b,.weeknav .wl,.setno{font-family:var(--font-d)}
 /* guide */
 details.guide{margin-top:12px;font-size:13.5px;color:var(--fg-2);background:var(--surface-2);border-radius:var(--r-sm);padding:10px 12px}
 details.guide summary{color:var(--gold);font-weight:600}
@@ -577,7 +567,7 @@ details.guide b{color:var(--fg)}
 /* ===== v16 ===== */
 /* khoá trượt ngang toàn app: chỉ cho cuộn dọc, riêng các dải cuộn ngang được vuốt ngang */
 html,body,main,#view,.sheet,.sheet-panel,.sheet-bg{touch-action:pan-y}
-.hscroll,.chips,.road,.bp-strip,.tbl-wrap,.qpick.scroll{touch-action:pan-x pan-y}
+.hscroll,.chips,.bp-strip,.tbl-wrap,.qpick.scroll{touch-action:pan-x pan-y}
 .sheet,.sheet-panel{overflow-x:hidden;overscroll-behavior-x:none}
 .sheet-panel>*,.formgrid>*,.f,.inp{min-width:0;max-width:100%}
 .inp,select.inp,textarea.inp{box-sizing:border-box}
@@ -1057,39 +1047,10 @@ details.rdyc>summary .t{flex:1;min-width:0;font-size:14px}
 details.rdyc>summary .t b{display:block}
 details.rdyc[open]>summary .chev{transform:rotate(90deg)}
 details.rdyc .rrows{padding:0 14px 14px}
-/* v22: kế hoạch tuần */
-.wpstep{display:flex;align-items:center;gap:8px;margin:20px 0 10px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
-.wpstep i{font-style:normal;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--gold);color:var(--gold-ink);font-size:12px}
-.wpsum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.wpsum div{background:var(--surface-2);border-radius:12px;padding:10px}
-.wpsum b{display:block;font-family:var(--font-d);font-size:22px;font-weight:800;line-height:1.1}
-.wpsum span{font-size:11.5px;color:var(--fg-2)}
-.wpnote{margin-top:10px;font-size:13px;color:var(--fg-2);line-height:1.5}
-.wpnote b{color:var(--fg)}
-.wpmode{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.wpmode button{border:1.5px solid var(--line-2);background:var(--surface-2);color:var(--fg);border-radius:14px;padding:12px 8px;font:inherit;font-weight:700;font-size:13.5px;display:flex;flex-direction:column;align-items:center;gap:4px}
-.wpmode button span{font-size:11px;font-weight:500;color:var(--fg-2)}
-.wpmode button[aria-pressed="true"]{border-color:var(--gold);background:var(--gold-soft);color:var(--gold)}
-.wpfocus{margin-top:10px}
-.wpday{margin-top:14px;font-size:12.5px;font-weight:800;color:var(--fg-2);text-transform:uppercase;letter-spacing:.05em}
-.wprow{padding:11px 0;border-top:1px solid var(--line)}
-.wprow:first-of-type{border-top:0}
-.wprow .top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.wprow .nm{font-weight:700;font-size:14.5px;min-width:0}
-.wprow .kg{font-family:var(--font-d);font-weight:800;font-size:18px;white-space:nowrap}
-.wprow .kg s{opacity:.5;font-weight:600;font-size:14px;margin-right:4px}
-.wprow .why{font-size:12px;color:var(--fg-2);margin-top:2px}
-.wprow .ctl{display:flex;gap:6px;margin-top:8px;align-items:center}
-.wprow .ctl button{border:1px solid var(--line-2);background:var(--surface-2);color:var(--fg-2);border-radius:var(--pill);padding:6px 12px;font:inherit;font-size:12.5px;font-weight:700}
-.wprow .ctl button[aria-pressed="true"]{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
-.wprow .ctl .stp{display:flex;align-items:center;gap:4px;margin-left:auto}
-.wprow .ctl .stp button{width:32px;height:32px;padding:0;border-radius:10px;font-size:16px}
-.wprow .ctl .stp b{min-width:56px;text-align:center;font-family:var(--font-d);font-size:16px}
-.wprow.up .kg{color:var(--up)} .wprow.down .kg{color:var(--down)}
+/* khối thu gọn (details) dùng chung */
 .wpkeep{margin-top:12px}
 .wpkeep summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--fg-2);padding:6px 0}
 .wpkeep .ln{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;border-top:1px dashed var(--line)}
-.wpchip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:var(--pill);background:var(--gold-soft);color:var(--gold);margin-top:8px}
 .coachcard{border-color:rgb(var(--acc-rgb) / .45)}
 .coachcard h3{display:flex;align-items:center;gap:8px}
 .coachcard h3 .ico{width:20px;height:20px;color:var(--gold)}
@@ -1623,10 +1584,6 @@ function painOf(ex) {
 const painCount = p => allEx().filter(x => painHits(x.ex, p)).length;
 const restMode = () => REST_MODES[state.settings.restMode] || REST_MODES.std;
 const restOf = ex => ex && ex.rest > 0 ? ex.rest : restMode().rest[ex && ex.type] || 90;
-const PACE = {
-  slow: { label: 'Thận trọng', rate: {}, need: 2, desc: 'Gợi ý lên 1 nấc tạ sau 2 tuần liền đạt đủ set × rep mục tiêu.' },
-  std:  { label: 'Chuẩn', rate: {}, need: 1, desc: 'Gợi ý lên 1 nấc tạ mỗi khi đạt đủ set × rep mục tiêu.' },
-};
 const LIB2 = [["Đẩy ngực dốc lên (Incline press)","Ngực trên","upper","Barbell_Incline_Bench_Press_-_Medium_Grip","Ngực"],["Đẩy ngực dốc lên tạ đơn (Incline dumbbell press)","Ngực trên","upper","Incline_Dumbbell_Press","Ngực"],["Đẩy ngực dốc lên máy Smith (Smith incline press)","Ngực trên","upper","Smith_Machine_Incline_Bench_Press","Ngực"],["Đẩy ngực dốc lên máy (Incline chest press machine)","Ngực trên","upper","Leverage_Incline_Chest_Press","Ngực"],["Đẩy cáp dốc lên (Incline cable press)","Ngực trên","upper","Incline_Cable_Chest_Press","Ngực"],["Ép ngực dốc lên tạ đơn (Incline dumbbell fly)","Ngực trên","iso","Incline_Dumbbell_Flyes","Ngực"],["Ép cáp dốc lên (Incline cable fly)","Ngực trên","iso","Incline_Cable_Flye","Ngực"],["Ép cáp từ dưới lên (Low-to-high cable fly)","Ngực trên","iso","Low_Cable_Crossover","Ngực"],["Hít đất chân cao (Feet-elevated push-up)","Ngực trên","upper","Push-Ups_With_Feet_Elevated","Ngực"],["Đẩy ngực tạ đòn (Bench press)","Ngực giữa","upper","Barbell_Bench_Press_-_Medium_Grip","Ngực"],["Đẩy ngực tạ đơn (Dumbbell press)","Ngực giữa","upper","Dumbbell_Bench_Press","Ngực"],["Đẩy ngực máy (Chest press)","Ngực giữa","upper","Leverage_Chest_Press","Ngực"],["Đẩy ngực máy Smith (Smith bench press)","Ngực giữa","upper","Smith_Machine_Bench_Press","Ngực"],["Đẩy cáp đứng (Standing cable chest press)","Ngực giữa","upper","Standing_Cable_Chest_Press","Ngực"],["Hít đất (Push-up)","Ngực giữa","upper","Pushups","Ngực"],["Ép ngực máy (Pec deck)","Ngực giữa","iso","Butterfly","Ngực"],["Ép cáp (Cable fly)","Ngực giữa","iso","Cable_Crossover","Ngực"],["Ép ngực tạ đơn (Dumbbell fly)","Ngực giữa","iso","Dumbbell_Flyes","Ngực"],["Xà kép (Dips)","Ngực dưới","upper","Dips_-_Chest_Version","Ngực"],["Xà kép máy hỗ trợ (Assisted dip machine)","Ngực dưới","upper","Dips_-_Chest_Version","Ngực"],["Đẩy ngực dốc xuống tạ đòn (Decline bench press)","Ngực dưới","upper","Decline_Barbell_Bench_Press","Ngực"],["Đẩy ngực dốc xuống tạ đơn (Decline dumbbell press)","Ngực dưới","upper","Decline_Dumbbell_Bench_Press","Ngực"],["Đẩy ngực dốc xuống máy (Decline chest press machine)","Ngực dưới","upper","Leverage_Decline_Chest_Press","Ngực"],["Ép cáp từ trên xuống (High-to-low cable fly)","Ngực dưới","iso","Cable_Crossover","Ngực"],["Ép ngực dốc xuống tạ đơn (Decline dumbbell fly)","Ngực dưới","iso","Decline_Dumbbell_Flyes","Ngực"],["Đẩy vai tạ đòn (Overhead press)","Vai trước","upper","Barbell_Shoulder_Press","Vai"],["Đẩy vai tạ đơn (Dumbbell shoulder press)","Vai trước","upper","Dumbbell_Shoulder_Press","Vai"],["Đẩy vai máy (Machine shoulder press)","Vai trước","upper","Machine_Shoulder_Military_Press","Vai"],["Đẩy vai máy Smith (Smith shoulder press)","Vai trước","upper","Smith_Machine_Overhead_Shoulder_Press","Vai"],["Đẩy vai Arnold (Arnold press)","Vai trước","upper","Arnold_Dumbbell_Press","Vai"],["Nâng vai trước (Front raise)","Vai trước","iso","Front_Dumbbell_Raise","Vai"],["Nâng vai trước cáp (Cable front raise)","Vai trước","iso","Front_Cable_Raise","Vai"],["Nâng vai trước bánh tạ (Plate front raise)","Vai trước","iso","Front_Plate_Raise","Vai"],["Nâng vai ngang (Lateral raise)","Vai giữa","iso","Side_Lateral_Raise","Vai"],["Nâng vai ngang cáp (Cable lateral raise)","Vai giữa","iso","Cable_Seated_Lateral_Raise","Vai"],["Nâng vai ngang máy (Machine lateral raise)","Vai giữa","iso","Side_Lateral_Raise","Vai"],["Nâng vai ngang nằm nghiêng (Lying lateral raise)","Vai giữa","iso","Lying_One-Arm_Lateral_Raise","Vai"],["Nâng vai ngang ghế dốc (Incline lateral raise)","Vai giữa","iso","One-Arm_Incline_Lateral_Raise","Vai"],["Kéo cáp dọc thân (Upright row)","Vai giữa","iso","Upright_Cable_Row","Vai"],["Bay vai sau (Rear delt fly)","Vai sau","iso","Reverse_Flyes","Vai"],["Bay vai sau máy (Reverse pec deck)","Vai sau","iso","Reverse_Machine_Flyes","Vai"],["Bay vai sau cáp (Cable rear delt fly)","Vai sau","iso","Cable_Rear_Delt_Fly","Vai"],["Kéo cáp mặt (Face pull)","Vai sau","iso","Face_Pull","Vai"],["Chèo vai sau tạ đòn (Rear delt row)","Vai sau","iso","Barbell_Rear_Delt_Row","Vai"],["Chèo cáp vai sau (Cable rear delt row)","Vai sau","iso","Cable_Rope_Rear-Delt_Rows","Vai"],["Kéo giãn dây kháng lực (Band pull-apart)","Vai sau","iso","Band_Pull_Apart","Vai"],["Kéo xô (Lat pulldown)","Xô","upper","Wide-Grip_Lat_Pulldown","Lưng"],["Kéo xô tay hẹp (Close-grip pulldown)","Xô","upper","Close-Grip_Front_Lat_Pulldown","Lưng"],["Kéo xô tay ngược (Underhand pulldown)","Xô","upper","Underhand_Cable_Pulldowns","Lưng"],["Kéo xô máy (Machine pulldown)","Xô","upper","Wide-Grip_Lat_Pulldown","Lưng"],["Kéo xô 1 tay cáp (Single-arm cable pulldown)","Xô","upper","","Lưng"],["Hít xà (Pull-up)","Xô","upper","Pullups","Lưng"],["Hít xà máy hỗ trợ (Assisted pull-up)","Xô","upper","Band_Assisted_Pull-Up","Lưng"],["Kéo xô tay thẳng (Straight-arm pulldown)","Xô","iso","Straight-Arm_Pulldown","Lưng"],["Pullover tạ đơn (Dumbbell pullover)","Xô","iso","Bent-Arm_Dumbbell_Pullover","Lưng"],["Chèo tạ đơn (Dumbbell row)","Xô","upper","One-Arm_Dumbbell_Row","Lưng"],["Chèo cáp 1 tay (Single-arm cable row)","Xô","upper","Seated_One-arm_Cable_Pulley_Rows","Lưng"],["Chèo cáp ngồi (Seated cable row)","Lưng giữa","upper","Seated_Cable_Rows","Lưng"],["Chèo tạ đòn (Barbell row)","Lưng giữa","upper","Bent_Over_Barbell_Row","Lưng"],["Chèo T-bar (T-bar row)","Lưng giữa","upper","T-Bar_Row_with_Handle","Lưng"],["Chèo máy (Machine row)","Lưng giữa","upper","Leverage_Iso_Row","Lưng"],["Chèo ngực tì ghế (Chest-supported row)","Lưng giữa","upper","Lying_T-Bar_Row","Lưng"],["Chèo tạ đơn ghế dốc (Incline dumbbell row)","Lưng giữa","upper","Dumbbell_Incline_Row","Lưng"],["Chèo máy Smith (Smith row)","Lưng giữa","upper","Smith_Machine_Bent_Over_Row","Lưng"],["Chèo người ngược (Inverted row)","Lưng giữa","upper","Inverted_Row","Lưng"],["Nhún vai tạ đơn (Dumbbell shrug)","Cầu vai","iso","Dumbbell_Shrug","Lưng"],["Nhún vai tạ đòn (Barbell shrug)","Cầu vai","iso","Barbell_Shrug","Lưng"],["Nhún vai máy (Machine shrug)","Cầu vai","iso","Leverage_Shrug","Lưng"],["Nhún vai cáp (Cable shrug)","Cầu vai","iso","Cable_Shrugs","Lưng"],["Nhún vai máy Smith (Smith shrug)","Cầu vai","iso","Smith_Machine_Behind_the_Back_Shrug","Lưng"],["Deadlift","Lưng dưới","lower","Barbell_Deadlift","Lưng"],["Rack pull","Lưng dưới","lower","Rack_Pulls","Lưng"],["Good morning","Lưng dưới","lower","Stiff_Leg_Barbell_Good_Morning","Lưng"],["Duỗi lưng (Back extension)","Lưng dưới","iso","Hyperextensions_Back_Extensions","Lưng"],["Superman","Lưng dưới","iso","Superman","Lưng"],["Cuốn tạ đòn (Barbell curl)","Bắp tay trước","iso","Barbell_Curl","Tay trước"],["Cuốn tạ EZ (EZ-bar curl)","Bắp tay trước","iso","EZ-Bar_Curl","Tay trước"],["Cuốn tạ đơn (Dumbbell curl)","Bắp tay trước","iso","Dumbbell_Bicep_Curl","Tay trước"],["Cuốn tạ đơn xen kẽ (Alternating curl)","Bắp tay trước","iso","Dumbbell_Alternate_Bicep_Curl","Tay trước"],["Cuốn ghế dốc (Preacher curl)","Bắp tay trước","iso","Preacher_Curl","Tay trước"],["Cuốn máy (Machine curl)","Bắp tay trước","iso","Machine_Bicep_Curl","Tay trước"],["Cuốn cáp (Cable curl)","Bắp tay trước","iso","Standing_Biceps_Cable_Curl","Tay trước"],["Cuốn ghế nghiêng (Incline dumbbell curl)","Bắp tay trước","iso","Incline_Dumbbell_Curl","Tay trước"],["Cuốn tập trung (Concentration curl)","Bắp tay trước","iso","Concentration_Curls","Tay trước"],["Cuốn cáp qua đầu (Overhead cable curl)","Bắp tay trước","iso","Overhead_Cable_Curl","Tay trước"],["Cuốn spider (Spider curl)","Bắp tay trước","iso","Spider_Curl","Tay trước"],["Cuốn búa (Hammer curl)","Cơ cánh tay","iso","Hammer_Curls","Tay trước"],["Cuốn búa dây cáp (Rope hammer curl)","Cơ cánh tay","iso","Cable_Hammer_Curls_-_Rope_Attachment","Tay trước"],["Cuốn búa chéo người (Cross-body hammer curl)","Cơ cánh tay","iso","Cross_Body_Hammer_Curl","Tay trước"],["Cuốn tay ngược (Reverse curl)","Cơ cánh tay","iso","Reverse_Barbell_Curl","Tay trước"],["Kéo cáp qua đầu (Overhead extension)","Tay sau đầu dài","iso","Cable_Rope_Overhead_Triceps_Extension","Tay sau"],["Duỗi tay sau qua đầu tạ đơn (Overhead dumbbell extension)","Tay sau đầu dài","iso","Standing_Dumbbell_Triceps_Extension","Tay sau"],["Skull crusher","Tay sau đầu dài","iso","EZ-Bar_Skullcrusher","Tay sau"],["Duỗi tay sau nằm tạ đơn (Lying dumbbell extension)","Tay sau đầu dài","iso","Lying_Dumbbell_Tricep_Extension","Tay sau"],["Duỗi tay sau máy (Machine triceps extension)","Tay sau đầu dài","iso","Machine_Triceps_Extension","Tay sau"],["Đẩy cáp tay sau (Triceps pushdown)","Tay sau đầu ngoài","iso","Triceps_Pushdown","Tay sau"],["Đẩy cáp tay sau dây (Rope pushdown)","Tay sau đầu ngoài","iso","Triceps_Pushdown_-_Rope_Attachment","Tay sau"],["Đẩy cáp tay ngược (Reverse-grip pushdown)","Tay sau đầu ngoài","iso","Reverse_Grip_Triceps_Pushdown","Tay sau"],["Đẩy cáp 1 tay (Single-arm pushdown)","Tay sau đầu ngoài","iso","Cable_One_Arm_Tricep_Extension","Tay sau"],["Đá tay sau tạ đơn (Triceps kickback)","Tay sau đầu ngoài","iso","Tricep_Dumbbell_Kickback","Tay sau"],["Đẩy ngực tay hẹp (Close-grip bench)","Tay sau đầu ngoài","upper","Close-Grip_Barbell_Bench_Press","Tay sau"],["Xà kép thẳng người (Triceps dip)","Tay sau đầu ngoài","upper","Dips_-_Triceps_Version","Tay sau"],["Máy xà kép ngồi (Seated dip machine)","Tay sau đầu ngoài","upper","Dips_-_Triceps_Version","Tay sau"],["Chống ghế (Bench dip)","Tay sau đầu ngoài","upper","Bench_Dips","Tay sau"],["Cuốn cổ tay (Wrist curl)","Cẳng tay","iso","Palms-Up_Barbell_Wrist_Curl_Over_A_Bench","Cẳng tay"],["Cuốn cổ tay ngược (Reverse wrist curl)","Cẳng tay","iso","Palms-Down_Wrist_Curl_Over_A_Bench","Cẳng tay"],["Đi bộ cầm tạ (Farmer walk)","Cẳng tay","iso","Farmers_Walk","Cẳng tay"],["Squat","Đùi trước","lower","Barbell_Full_Squat","Đùi trước"],["Front squat","Đùi trước","lower","Front_Barbell_Squat","Đùi trước"],["Squat máy Smith (Smith squat)","Đùi trước","lower","Smith_Machine_Squat","Đùi trước"],["Hack squat","Đùi trước","lower","Hack_Squat","Đùi trước"],["Goblet squat","Đùi trước","lower","Goblet_Squat","Đùi trước"],["Pendulum squat","Đùi trước","lower","","Đùi trước"],["Belt squat","Đùi trước","lower","","Đùi trước"],["Đạp đùi (Leg press)","Đùi trước","lower","Leg_Press","Đùi trước"],["Đạp đùi chân hẹp (Narrow-stance leg press)","Đùi trước","lower","Narrow_Stance_Leg_Press","Đùi trước"],["Đá đùi (Leg extension)","Đùi trước","iso","Leg_Extensions","Đùi trước"],["Đá đùi 1 chân (Single-leg extension)","Đùi trước","iso","Single-Leg_Leg_Extension","Đùi trước"],["Bulgarian split squat","Đùi trước","lower","Split_Squat_with_Dumbbells","Đùi trước"],["Chùng chân (Lunge)","Đùi trước","lower","Dumbbell_Lunges","Đùi trước"],["Chùng chân đi bộ (Walking lunge)","Đùi trước","lower","Bodyweight_Walking_Lunge","Đùi trước"],["Bước lên bục (Step-up)","Đùi trước","lower","Dumbbell_Step_Ups","Đùi trước"],["Sissy squat","Đùi trước","iso","","Đùi trước"],["Romanian deadlift","Đùi sau","lower","Romanian_Deadlift","Đùi sau"],["Romanian deadlift tạ đơn (Dumbbell RDL)","Đùi sau","lower","Stiff-Legged_Dumbbell_Deadlift","Đùi sau"],["Deadlift chân thẳng (Stiff-leg deadlift)","Đùi sau","lower","Stiff-Legged_Barbell_Deadlift","Đùi sau"],["Móc đùi nằm (Lying leg curl)","Đùi sau","iso","Lying_Leg_Curls","Đùi sau"],["Móc đùi ngồi (Seated leg curl)","Đùi sau","iso","Seated_Leg_Curl","Đùi sau"],["Móc đùi đứng 1 chân (Standing leg curl)","Đùi sau","iso","Standing_Leg_Curl","Đùi sau"],["Nordic curl","Đùi sau","iso","Natural_Glute_Ham_Raise","Đùi sau"],["Móc đùi bóng (Ball leg curl)","Đùi sau","iso","Ball_Leg_Curl","Đùi sau"],["Máy khép đùi (Inner thigh / Hip adduction)","Đùi trong","iso","Thigh_Adductor","Đùi trong"],["Khép đùi cáp (Cable hip adduction)","Đùi trong","iso","Band_Hip_Adductions","Đùi trong"],["Squat sumo (Sumo squat)","Đùi trong","lower","Plie_Dumbbell_Squat","Đùi trong"],["Deadlift sumo (Sumo deadlift)","Đùi trong","lower","Sumo_Deadlift","Đùi trong"],["Copenhagen plank","Đùi trong","iso","","Đùi trong"],["Máy dạng đùi (Outer thigh / Hip abduction)","Đùi ngoài","iso","Thigh_Abductor","Mông"],["Máy dạng hông (Hip abduction)","Đùi ngoài","iso","Thigh_Abductor","Mông"],["Dạng chân cáp (Cable hip abduction)","Đùi ngoài","iso","Cable_Hip_Adduction","Mông"],["Đi ngang dây kháng lực (Banded lateral walk)","Đùi ngoài","iso","Monster_Walk","Mông"],["Nâng chân nằm nghiêng (Side-lying leg raise)","Đùi ngoài","iso","Side_Leg_Raises","Mông"],["Hip thrust","Mông lớn","lower","Barbell_Hip_Thrust","Mông"],["Máy hip thrust (Hip thrust machine)","Mông lớn","lower","Barbell_Hip_Thrust","Mông"],["Cầu mông (Glute bridge)","Mông lớn","lower","Barbell_Glute_Bridge","Mông"],["Đá mông cáp (Cable kickback)","Mông lớn","iso","One-Legged_Cable_Kickback","Mông"],["Đá mông máy (Glute kickback machine)","Mông lớn","iso","Glute_Kickback","Mông"],["Kéo cáp qua háng (Cable pull-through)","Mông lớn","lower","Pull_Through","Mông"],["Chùng chân lùi (Reverse lunge)","Mông lớn","lower","Dumbbell_Rear_Lunge","Mông"],["Nhón bắp chân đứng (Standing calf raise)","Bắp chân","iso","Standing_Calf_Raises","Bắp chân"],["Nhón bắp chân máy đạp đùi (Leg press calf raise)","Bắp chân","iso","Calf_Press_On_The_Leg_Press_Machine","Bắp chân"],["Nhón bắp chân máy Smith (Smith calf raise)","Bắp chân","iso","Smith_Machine_Calf_Raise","Bắp chân"],["Nhón bắp chân tạ đơn (Dumbbell calf raise)","Bắp chân","iso","Standing_Dumbbell_Calf_Raise","Bắp chân"],["Nhón bắp chân kiểu lừa (Donkey calf raise)","Bắp chân","iso","Donkey_Calf_Raises","Bắp chân"],["Nhón bắp chân ngồi (Seated calf raise)","Cơ dép","iso","Seated_Calf_Raise","Bắp chân"],["Nhón ngồi tạ đơn 1 chân (Seated one-leg calf raise)","Cơ dép","iso","Dumbbell_Seated_One-Leg_Calf_Raise","Bắp chân"],["Gập bụng cáp (Cable crunch)","Bụng thẳng","iso","Cable_Crunch","Bụng"],["Gập bụng máy (Ab crunch machine)","Bụng thẳng","iso","Ab_Crunch_Machine","Bụng"],["Gập bụng (Crunch)","Bụng thẳng","iso","Crunches","Bụng"],["Gập bụng ghế dốc (Decline crunch)","Bụng thẳng","iso","Decline_Crunch","Bụng"],["Nâng chân treo (Hanging leg raise)","Bụng thẳng","iso","Hanging_Leg_Raise","Bụng"],["Nâng gối ghế chống (Captain's chair knee raise)","Bụng thẳng","iso","Knee_Hip_Raise_On_Parallel_Bars","Bụng"],["Nâng chân nằm (Lying leg raise)","Bụng thẳng","iso","Flat_Bench_Lying_Leg_Raise","Bụng"],["Lăn bánh xe bụng (Ab wheel rollout)","Bụng thẳng","iso","Ab_Roller","Bụng"],["Xoay thân cáp (Cable woodchop)","Bụng chéo","iso","Standing_Cable_Wood_Chop","Bụng"],["Russian twist","Bụng chéo","iso","Russian_Twist","Bụng"],["Gập người nghiêng tạ đơn (Dumbbell side bend)","Bụng chéo","iso","Dumbbell_Side_Bend","Bụng"],["Plank nghiêng (Side plank)","Bụng chéo","iso","Side_Bridge","Bụng"],["Gập bụng chéo (Oblique crunch)","Bụng chéo","iso","Oblique_Crunches","Bụng"],["Pallof press","Core","iso","Pallof_Press","Bụng"],["Plank","Core","iso","Plank","Bụng"],["Dead bug","Core","iso","Dead_Bug","Bụng"],["Bird dog","Core","iso","","Bụng"],["Đi bộ vali 1 tay (Suitcase carry)","Core","iso","","Bụng"]];
 const LIB = LIB2.map(x => [x[0], x[4], x[2]]);
 const SAMPLE = [
@@ -1718,7 +1675,7 @@ function syncCardHtml() {
   return `<div class="card set-card sync ${onServer ? 'ok' : ''}" id="sync"><div class="sync-h"><span class="sync-dot"></span><h3>${onServer ? 'Đã đồng bộ với server' : 'Lưu trên máy này'}</h3></div></div>`;
 }
 const freshState = () => ({ v: 3, days: [], sessions: [], body: [], bodyPhotos: [], active: null,
-  settings: { name: '', height: null, setMin: 10, setMax: 20, deloadEvery: 6, cycleStart: null, progMode: 'linear', pace: 'std', restMode: 'std', tempo: 3, skin: 'amber', notify: false, sfx: true, haptics: true, eff: true, fxOff: false, animOff: false } });
+  settings: { name: '', height: null, setMin: 10, setMax: 20, deloadEvery: 6, cycleStart: null, progMode: 'double', pace: 'std', restMode: 'std', tempo: 3, skin: 'amber', notify: false, sfx: true, haptics: true, eff: true, fxOff: false, animOff: false } });
 let state = freshState();
 let profiles = { active: 'p1', list: [{ id: 'p1', name: 'Tôi', color: 0 }] };
 const PCOLORS = ['#d9b45b', '#6ea8ff', '#ff86b4', '#5fdc9b', '#c79bff', '#ffa45c'];
@@ -1746,8 +1703,7 @@ function loadState(s) {
   if (!Array.isArray(state.bodyPhotos)) state.bodyPhotos = [];
   if (!Array.isArray(state.pains)) state.pains = [];
   if (!Array.isArray(state.musclePain)) state.musclePain = [];   /* báo cơ chưa phục hồi, [{ m, at }] */
-  if (!state.weekPlans || typeof state.weekPlans !== 'object') state.weekPlans = {};
-  sets3(state); warmAll(state); mig29(state); mig31(state);
+  sets3(state); warmAll(state); mig29(state); mig31(state); mig32(state);
   /* chỉ còn Hổ Phách và Đen Tuyền; lần đầu chuyển mọi người sang Hổ Phách */
   /* VD-32: hồ sơ trống (người mới) giữ nguyên lựa chọn; chỉ dữ liệu cũ có sẵn mới bị chuyển */
   const fresh22 = !(s.settings && s.settings.skin22) && !state.days.length && !state.sessions.length;
@@ -1834,14 +1790,9 @@ function cycleInfo() {
   }
   return { week: Math.floor(daysBetween(st, ymd()) / 7) + 1, every: state.settings.deloadEvery || 6 };
 }
-const weekKey = () => weekDaysOf(0)[0];
-const wpCur = () => { const p = (state.weekPlans || {})[weekKey()]; return p && p.at ? p : null; };
 const isDeloadCycle = () => { const c = cycleInfo(); return !!c && c.week > c.every; };
-const isDeload = () => { if (ui.wpDraft) return ui.wpDraft.mode === 'deload'; const p = wpCur(); if (p) return p.mode === 'deload'; return isDeloadCycle(); };
-const focusOf = () => { const p = ui.wpDraft || wpCur(); return p && p.mode === 'focus' ? p.focus : ''; };
-const FOCUS_GROUPS = { 'Ngực': ['Ngực'], 'Lưng': ['Lưng'], 'Vai': ['Vai'], 'Chân': ['Đùi trước', 'Đùi sau', 'Đùi trong', 'Mông', 'Bắp chân'], 'Tay': ['Tay trước', 'Tay sau', 'Cẳng tay'] };
-const inFocus = (m, f) => !!f && (FOCUS_GROUPS[f] || [f]).includes(m);
-function setsFor(ex) { return ex.sets; } /* luôn đúng số set của bài (mặc định 3), không tự thêm/bớt theo trọng tâm hay tuần giảm tải */
+const isDeload = isDeloadCycle;
+function setsFor(ex) { return ex.sets; } /* luôn đúng số set của bài (mặc định 3), không tự thêm/bớt theo tuần giảm tải */
 
 /* ---------- gợi ý mức tạ ---------- */
 function suggestBase(ex) {
@@ -1853,23 +1804,18 @@ function suggestBase(ex) {
   const fill = r => Array(ex.sets).fill(r);
   if (!H.length || manualOverride(ex, H)) {
     if (ex.currentKg != null) return { kind: 'start', label: 'BẮT ĐẦU', kg: ex.currentKg, reps: fill(tgt),
-      text: `Tập ở <strong>${fmt(ex.currentKg)} kg</strong>, mục tiêu ${ex.sets}×${tgt}. Đạt đủ là tuần sau tăng lên ${fmt(rnd(ex, ex.currentKg + incFor(ex, ex.currentKg)))} kg.` };
+      text: `Tập ở <strong>${fmt(ex.currentKg)} kg</strong>, mỗi set ${ex.repMin}–${ex.repMax} rep. Mọi set đạt ${ex.repMax} rep 2 buổi liền thì lên ${fmt(rnd(ex, ex.currentKg + incFor(ex, ex.currentKg)))} kg.` };
     return { kind: 'new', label: 'BUỔI ĐẦU', kg: null, reps: fill(tgt),
       text: `Chọn mức tạ làm được <strong>${tgt} rep</strong> mà vẫn còn dư 2–3 rep, hoặc điền “Mức tạ đang tập” trong Giáo án.` };
   }
   const W = wt(H[0]);
   if (isDeload()) { const kg = rnd(ex, W * 0.9); return { kind: 'deload', label: 'DELOAD', kg, base: W, reps: fill(tgt),
     text: `Tuần deload: <strong>${fmt(kg)} kg</strong>, vẫn giữ nguyên số set. Tuần sau quay lại ${fmt(W)} kg.` }; }
-  return state.settings.progMode === 'double' ? suggestDouble(ex, H, W) : suggestLinear(ex, H, W);
+  return suggestDouble(ex, H, W);   /* tăng theo rep là cách duy nhất; không lên tạ theo lịch tuần */
 }
 function holdOf(ex, g) { if (!ex || !ex.hold || g.kind !== 'up' || !(g.prev > 0)) return g; return { ...g, kind: 'hold', label: 'GIỮ', kg: g.prev, reps: Array.from({ length: ex.sets }, () => ex.repTarget), hlvHold: true, text: `HLV khoá mức tạ bài này: giữ <strong>${fmt(g.prev)} kg</strong>, không tự lên tạ.` }; }
 function suggestRaw(ex) { const g = holdOf(ex, suggestP(ex)); return ex && ex.each ? { ...g, text: String(g.text).replace(/ kg\b(?!\/)/g, ' kg/tay') } : g; }
-function suggest(ex) {
-  const g = suggestRaw(ex), p = ui.wpDraft ? null : wpCur(); if (!p || !ex || !p.kg || p.kg[ex.id] == null || g.skip || g.hlvHold) return g;
-  const k = p.kg[ex.id], dec = (p.dec || {})[ex.id];
-  const kind = g.kind === 'up' && dec === 'hold' ? 'hold' : g.kind;
-  return { ...g, kind, kg: k, planned: true, label: kind === 'up' ? 'TĂNG TẠ' : g.kind === 'deload' ? 'DELOAD' : 'ĐÃ DUYỆT', text: `Kế hoạch tuần đã duyệt: <strong>${fmt(k)}${U(ex)}</strong>${dec === 'hold' && g.kind === 'up' ? ' (bạn chọn giữ mức cũ tuần này)' : dec === 'custom' ? ' (bạn tự chỉnh)' : ''}. ` + String(g.text) };
-}
+function suggest(ex) { return suggestRaw(ex); }
 function suggestP(ex) {
   const sg = suggestBase(ex), pi = painOf(ex); if (!pi) return sg;
   const p = pi.p, area = esc(p.area.toLowerCase()), st = ex.step > 0 ? ex.step : 1, ref = sg.kind === 'deload' && sg.base > 0 ? sg.base : sg.kg, low = ref > 0 ? floorKg(ex, ref * 0.8) : sg.kg; /* deload + đau lấy mức giảm thấp hơn = min(90%, 80%) của mức gốc = 80% mức gốc, không nhân dồn 0,9×0,8 */
@@ -1880,39 +1826,12 @@ function suggestP(ex) {
   return { ...sg, kind: 'pain', label: 'ĐAU NHẸ', kg: low, pain: p,
     text: `Đang đau nhẹ ${area}: giảm khoảng 20%${low > 0 ? ` còn <strong>${fmt(low)} kg</strong>` : ''}, chỉ tập trong biên độ không đau. Đau tăng quá 3/10 thì dừng bài.` };
 }
-function suggestLinear(ex, H, W) {
-  const [a, b, c] = H, tgt = ex.repTarget || 10, fill = r => Array(ex.sets).fill(r);
-  const ok = h => h.sets.filter(s => (s.kg || 0) >= W && s.reps >= tgt).length >= ex.sets;
-  const low = h => h.sets.some(s => (s.kg || 0) >= W && s.reps < ex.repMin);
-  const need = (PACE[state.settings.pace] || PACE.std).need;
-  const nextKg = rnd(ex, W + incFor(ex, W));
-  /* có set hỏng rep thì giữ thêm 1 buổi; mọi set đều dễ thì không phải chờ buổi thứ 2 */
-  const wsA = a.sets.filter(x => !x.dr), failA = wsA.some(x => x.ef === 'f'), easyA = wsA.length > 0 && wsA.every(x => x.ef === 'e');
-  if (ok(a) && failA) return { kind: 'hold', label: 'GIỮ', kg: W, reps: fill(tgt), failHold: true, text: `Đủ ${ex.sets}×${tgt} ở ${fmt(W)} kg nhưng có set <strong>hỏng rep</strong>. Giữ mức này thêm 1 buổi cho chắc rồi mới lên ${fmt(nextKg)} kg.` };
-  if (ok(a) && (need === 1 || easyA || (b && wt(b) === W && ok(b)))) {
-    let first = a; for (const h of H) { if (wt(h) === W) first = h; else break; }
-    const gate = addDays(first.date, 6);
-    if (ymd() >= gate) return { kind: 'up', label: 'TĂNG TẠ', kg: nextKg, prev: W, reps: fill(Math.max(ex.repMin, tgt - 2)),
-      text: `Tuần trước đạt đủ ${ex.sets}×${tgt} ở ${fmt(W)} kg. Tuần này lên <strong>${fmt(nextKg)} kg</strong> (+${fmt(nextKg - W)}); rep tụt 1–2 là bình thường.` };
-    return { kind: 'almost', label: 'ĐÃ ĐẠT', kg: W, next: nextKg, reps: fill(tgt),
-      text: `Đã đạt đủ rep ở ${fmt(W)} kg. Mỗi tuần chỉ tăng một lần: từ ${DOW[parseYmd(gate).getDay()]} ${dm(gate)} lên <strong>${fmt(nextKg)} kg</strong>.` };
-  }
-  if (ok(a)) return { kind: 'almost', label: 'SẮP TĂNG', kg: W, next: nextKg, reps: fill(tgt), text: `Đạt đủ rep 1 tuần. Đạt thêm 1 tuần ở <strong>${fmt(W)} kg</strong> là lên ${fmt(nextKg)} kg (tốc độ Thận trọng).` };
-  if (c && wt(b) === W && wt(c) === W && !ok(b) && !ok(c) && repsAt(a, W) <= repsAt(c, W)) {
-    const kg = rnd(ex, W * 0.9);
-    return { kind: 'down', label: 'GIẢM', kg, reps: fill(tgt), text: `3 buổi liền chưa tiến bộ ở ${fmt(W)} kg. Giảm khoảng 10% còn <strong>${fmt(kg)} kg</strong>, tăng dần lại, hoặc đổi biến thể bài.` };
-  }
-  if (low(a) && b && wt(b) === W && low(b)) {
-    const kg = downKg(ex, W);
-    return { kind: 'down', label: 'GIẢM', kg, reps: fill(tgt), text: `2 buổi liền có set dưới ${ex.repMin} rep. Giảm 1 nấc còn <strong>${fmt(kg)} kg</strong> để giữ form chuẩn.` };
-  }
-  const reps = Array.from({ length: ex.sets }, (_, i) => Math.min(tgt, ((a.sets[i] || a.sets[a.sets.length - 1]).reps || ex.repMin) + 1));
-  return { kind: 'hold', label: 'GIỮ', kg: W, reps, text: `Giữ <strong>${fmt(W)} kg</strong>, cố đạt đủ ${ex.sets}×${tgt}. Đạt là tuần sau lên ${fmt(nextKg)} kg.` };
-}
 function suggestDouble(ex, H, W) {
   const [a, b, c] = H, fill = r => Array(ex.sets).fill(r);
   const top = h => h.sets.filter(s => (s.kg || 0) >= W && s.reps >= ex.repMax).length >= ex.sets;
   const low = h => h.sets.some(s => (s.kg || 0) >= W && s.reps < ex.repMin);
+  /* đủ rep tối đa nhưng có set chấm Hỏng thì giữ thêm 1 buổi */
+  if (top(a) && a.sets.some(x => !x.dr && x.ef === 'f')) return { kind: 'hold', label: 'GIỮ', kg: W, reps: fill(ex.repMax), failHold: true, text: `Đủ ${ex.repMax} rep mọi set ở ${fmt(W)} kg nhưng có set <strong>hỏng rep</strong>. Giữ mức này thêm 1 buổi cho chắc rồi mới tính lên tạ.` };
   if (top(a) && b && wt(b) === W && top(b)) { const kg = rnd(ex, W + incFor(ex, W));
     return { kind: 'up', label: 'TĂNG TẠ', kg, prev: W, reps: fill(ex.repMin), text: `Đạt ${ex.repMax} rep mọi set trong 2 buổi liên tiếp. Lên <strong>${fmt(kg)} kg</strong>; rep tụt về khoảng ${ex.repMin} là bình thường.` }; }
   if (top(a)) return { kind: 'almost', label: 'SẮP TĂNG', kg: W, reps: fill(ex.repMax), text: `Đã đạt ${ex.repMax} rep mọi set. Giữ <strong>${fmt(W)} kg</strong> thêm 1 buổi; đạt lại là tăng tạ.` };
@@ -1922,33 +1841,6 @@ function suggestDouble(ex, H, W) {
     return { kind: 'down', label: 'GIẢM', kg, reps: fill(ex.repMin), text: `2 buổi liền có set dưới ${ex.repMin} rep. Giảm 1 nấc còn <strong>${fmt(kg)} kg</strong>.` }; }
   const reps = Array.from({ length: ex.sets }, (_, i) => Math.min(ex.repMax, ((a.sets[i] || a.sets[a.sets.length - 1]).reps || ex.repMin) + 1));
   return { kind: 'hold', label: 'GIỮ', kg: W, reps, text: `Giữ <strong>${fmt(W)} kg</strong>, cố thêm 1 rep mỗi set (mục tiêu ${ex.repMax}).` };
-}
-/* lộ trình các tuần tới, giả định tuần nào cũng đạt đủ rep */
-function roadmap(ex, weeks = 8) {
-  if (isBw(ex) || loadMode(ex) === 'assist' || baseKg(ex) === 0) return null;   /* BR-45, BR-46: tự trọng lên nấc/rep, máy trợ lực giảm dần — không có lộ trình kg */
-  const sg = suggest(ex);
-  const base0 = sg.kind === 'deload' ? baseKg(ex) : sg.kg; if (base0 == null) return null;
-  const pace = PACE[state.settings.pace] || PACE.std;
-  const every = state.settings.deloadEvery || 6; const c = cycleInfo(); const w0 = c ? c.week : 1;
-  const mon = weekDaysOf(0)[0];
-  let base = base0, streak = sg.kind === 'almost' ? pace.need - 1 : 0, hitWeek = null;
-  const out = [];
-  const dl0 = sg.kind === 'deload';
-  const isDl = i => i === 0 ? dl0 : dl0 ? i % (every + 1) === 0 : ((w0 + i - 1) % (every + 1)) + 1 === every + 1;
-  for (let i = 0; i < 156; i++) {
-    const dl = isDl(i);
-    let kg;
-    if (i === 0) kg = dl0 ? sg.kg : base;
-    else if (dl) kg = rnd(ex, base * 0.9);
-    else {
-      if (!isDl(i - 1)) { streak++; if (streak >= pace.need) { base = rnd(ex, base + incFor(ex, base)); streak = 0; } }
-      kg = base;
-    }
-    if (ex.targetKg && hitWeek == null && !dl && kg >= ex.targetKg) hitWeek = i;
-    if (i < weeks) out.push({ i, kg, dl, date: addDays(mon, i * 7) });
-    if (i >= weeks - 1 && (!ex.targetKg || hitWeek != null)) break;
-  }
-  return { weeks: out, hitWeek, hitDate: hitWeek != null ? addDays(mon, hitWeek * 7) : null };
 }
 
 /* ---------- trạng thái giao diện ---------- */
@@ -2182,13 +2074,6 @@ function bodyPhotoBanner() {
   if (n < 28) return '';
   return `<div class="banner"><span class="bi">${ICON.cam}</span><div><b>Đến lúc chụp ảnh body tháng này</b><p>Đã ${n} ngày kể từ lần chụp trước. Chụp lại để so sánh trước và sau.</p><button class="btn sm" data-act="tab" data-tab="photos">Mở mục Ảnh</button></div></div>`;
 }
-function wpBanner() {
-  if (!state.days.length) return '';
-  const p = wpCur();
-  if (!p) return `<div class="banner"><span class="bi">${ICON.cal}</span><div><b>Kế hoạch tuần ${dm(weekKey())} chưa duyệt</b><p>Xem tổng kết tuần trước, chọn trọng tâm tuần này và duyệt mức tạ từng bài.</p><button class="btn sm gold" data-act="wp-open">Lập kế hoạch tuần</button></div></div>`;
-  const ups = Object.keys(p.kg || {}).filter(id => { const ex = findEx(id); return ex && baseKg(ex) != null && p.kg[id] > baseKg(ex); }).length;
-  return `<div class="restcard"><span class="bi">${ICON.cal}</span><div><b>${p.mode === 'focus' ? `Tuần ưu tiên ${esc(p.focus)}` : p.mode === 'deload' ? 'Tuần deload' : 'Tuần cân bằng'} · đã duyệt</b>${ups ? `${ups} bài lên tạ tuần này. ` : ''}Mức tạ trong buổi tập lấy theo kế hoạch đã duyệt.<div class="row"><button class="btn sm" data-act="wp-open">Xem / sửa kế hoạch</button></div></div></div>`;
-}
 function painBanner() {
   const A = activePains(); if (!A.length) return '';
   const serious = A.some(p => p.level >= 3 || daysBetween(p.since, ymd()) >= 14);
@@ -2199,7 +2084,6 @@ function viewToday() { return state.active ? viewSession(state.active) : viewHom
 function todoItems() {
   const out = [];
   if (hubRole() === '' && multi()) out.push(`<div class="banner"><span class="bi">${ICON.users}</span><div><b>Máy này có ${profiles.list.length} hồ sơ</b><p>Quét mã QR HLV để làm HLV và quản lý học viên. Các hồ sơ đã có vẫn được giữ trên máy.</p><div class="row"><button class="btn sm gold" data-act="qr-scan">Quét mã QR</button></div></div></div>`);
-  const wp = wpBanner(); if (wp && wp.includes('class="banner')) out.push(wp);
   for (const h of [deloadBanner(), recoveryHint(), bodyPhotoBanner(), packBanner()]) if (h) out.push(h);
   { const L = musFixList(), nO = L.filter(x => x.ex.muscle === 'Khác').length, nS = L.length - nO;   /* BR-49.4 */
     if (L.length) out.push(`<div class="banner"><span class="bi">?</span><div><b>${nO ? 'Có bài đang để nhóm cơ “Khác”' : `${nS} bài có thể gán nhầm nhóm cơ`}</b><p>${nO ? 'Các bài này không được tính độ hồi phục.' : 'Nhóm cơ sai thì độ hồi phục và gợi ý buổi tập cũng sai.'}${nO && nS ? ` Thêm ${nS} bài có thể gán nhầm nhóm cơ.` : ''} Gán đúng nhóm cơ để gợi ý buổi tập chính xác.</p><button class="btn sm gold" data-act="other-open">${nO ? 'Gán nhóm cơ' : 'Kiểm tra nhóm cơ'}</button></div></div>`); }
@@ -2990,7 +2874,7 @@ function syncActive(opt) {
     if (ex && so && so.isMain && so.day === day && !a.entries.some(en => { const s2 = slotOf(en.exId); return s2 && s2.main === ex; })) { a.entries.push(makeEntry(ex)); ch = true; } }
   // thứ tự theo giáo án
   if (day) {
-    const pos = en => { const so = slotOf(en.exId), f = a.focus; return (f && inFocus(en.muscle, f) ? 0 : 1000) + (so && so.day === day ? so.idx : 999); };
+    const pos = en => { const so = slotOf(en.exId); return so && so.day === day ? so.idx : 999; };
     const before = a.entries.map(e => e.exId).join();
     a.entries = a.entries.map((en, k) => ({ en, k })).sort((x, y) => pos(x.en) - pos(y.en) || x.k - y.k).map(x => x.en);
     if (a.entries.map(e => e.exId).join() !== before) ch = true;
@@ -3182,14 +3066,7 @@ function startSession(dayId, exIds) {
   if (!exs.length) { toast(d ? 'Ngày này chưa có bài tập. Thêm bài trong Giáo án.' : 'Chọn ít nhất một bài'); return; }
   let run = exs, skipped = 0;
   if (!exIds) { const sk = exs.filter(e => suggest(e).skip); if (sk.length === exs.length) { toast('Mọi bài của ngày này đều dồn lực vào chỗ đang đau. Chọn buổi khác hoặc “Tự chọn bài”.'); return; } run = exs.filter(e => !sk.includes(e)); skipped = sk.length; }
-  const fo = focusOf();
-  if (fo && d) {
-    const fx = run.filter(e => inFocus(e.muscle, fo));
-    if (fx.length && fx.length < 3) { const have = new Set(run.map(e => e.id)); const pool = [...fx.flatMap(e => e.alts || []), ...allExFull().map(x => x.ex).filter(e => inFocus(e.muscle, fo))].filter(e => !have.has(e.id));
-      const pick = pool.sort((a, b) => (lastDone(a) || '0000').localeCompare(lastDone(b) || '0000'))[0]; if (pick) run = [...run, pick]; }
-    run = [...run.filter(e => inFocus(e.muscle, fo)), ...run.filter(e => !inFocus(e.muscle, fo))];
-  }
-  state.active = { id: uid(), dayId: d ? d.id : 'custom', dayName: d ? d.name : autoName(run), date: ymd(), startedAt: Date.now(), deload: isDeload(), est: dayEst(run), focus: fo || '', entries: run.map(makeEntry) };
+  state.active = { id: uid(), dayId: d ? d.id : 'custom', dayName: d ? d.name : autoName(run), date: ymd(), startedAt: Date.now(), deload: isDeload(), est: dayEst(run), entries: run.map(makeEntry) };
   ui.pick = null; closeSheet(); save(); ui.tab = 'today'; render();
   if (skipped) toast(`Đã bỏ ${skipped} bài liên quan chỗ đau. Muốn tập vẫn thêm lại được bằng “+ Thêm bài”.`);
 }
@@ -3703,7 +3580,7 @@ function viewPlan() {
   const ws = weekDaysOf(0);
   const wsS = state.sessions.filter(x => x.date >= ws[0] && x.date <= ws[6]);
   h += `<div class="card wkcard"><div class="wkc-h"><b>Tuần ${dm(ws[0])} – ${dm(ws[6])}</b><span class="badge ${wsS.length ? 'up' : 'new'}">${wsS.length} buổi</span></div>${dotsHtml(ws, wsS)}
-    <p class="note-line">${esc(nm)} · ${state.days.length} ngày tập · ${allX.length} bài · ${nSets} set mỗi vòng${allExFull().length - allX.length ? ` · ${allExFull().length - allX.length} bài thay thế` : ''}</p></div>` + wpBanner();
+    <p class="note-line">${esc(nm)} · ${state.days.length} ngày tập · ${allX.length} bài · ${nSets} set mỗi vòng${allExFull().length - allX.length ? ` · ${allExFull().length - allX.length} bài thay thế` : ''}</p></div>`;
   const nOther = allExFull().filter(x => x.ex.muscle === 'Khác').length;
   if (nOther) h += `<div class="banner"><span class="bi">?</span><div><b>${nOther} bài chưa có nhóm cơ (đang để “Khác”)</b><p>App không tính được độ hồi phục cho các bài này. Gán nhóm cơ để gợi ý buổi tập chính xác hơn.</p><button class="btn sm gold" data-act="other-open">Gán nhóm cơ</button></div></div>`;
   else { const nSus = musFixList().length; if (nSus) h += `<div class="banner"><span class="bi">?</span><div><b>${nSus} bài có thể gán nhầm nhóm cơ</b><p>Bài tự đặt tên mà nhóm cơ đang gán khác với nhóm app đoán ra. Nhóm cơ sai thì độ hồi phục và gợi ý buổi tập cũng sai.</p><button class="btn sm gold" data-act="other-open">Kiểm tra nhóm cơ</button></div></div>`; }   /* BR-49.4 */
@@ -3880,7 +3757,6 @@ function exSheet() {
   const d = ui.draft; if (d.nameOrig === undefined) d.nameOrig = d.isNew ? '' : d.name;
   ui.nb = ui.nb || {}; if (!ui.nb.z) ui.nb.z = d.zone || (d.name ? zoneOf(d) : '') || '';
   const opt = (arr, v) => arr.map(([val, lab]) => `<option value="${esc(val)}" ${val === v ? 'selected' : ''}>${esc(lab)}</option>`).join('');
-  const dbl = state.settings.progMode === 'double';
   const hasHist = !d.isNew && workHistory(d).length > 0;
   const am = d.altOf ? findEx(d.altOf) : null;
   openSheet(`<h3 class="sh-title">${d.isNew ? (am ? 'Thêm bài thay thế' : 'Thêm bài tập') : am ? 'Sửa bài thay thế' : 'Sửa bài tập'}</h3>${am ? `<p class="sh-text">Thay thế cho <b>${esc(shortName(am.name))}</b>${slotName(am) ? ` · ô ${esc(slotName(am))}` : ''}. Mỗi bài có mức tạ và lịch sử riêng.</p>` : ''}
@@ -3902,7 +3778,7 @@ function exSheet() {
       <label class="f"><span>Mục tiêu <span class="unit u-kg">${d.each ? 'kg/tay' : 'kg'}</span></span><input class="inp kg" id="f-tgt" inputmode="decimal" value="${fmtIn(d.targetKg)}" placeholder="Tuỳ chọn"></label>
       <input type="hidden" id="f-step" value="${fmtIn(d.step)}">
       ${hasHist ? `<p class="fhint full">Ô “Đang tập” tự cập nhật sau mỗi buổi. Sửa tay nếu bạn đã tập mức khác ở ngoài app.</p>` : ''}
-    </div><div id="f-road" style="margin-top:12px"></div></div>
+    </div></div>
     ${histLocked() && !d.isNew ? exLstHtml(d) : ''}
     ${hubRole() === 'hlv' ? `<div class="fsec"><span class="eyebrow">Giáo án của HLV</span><div class="formgrid">
       <label class="toggle full"><span>Khoá mức tạ<br><span class="fhint">Học viên giữ mức này, app không tự lên tạ bài này.</span></span><input type="checkbox" id="f-hold" ${d.hold ? 'checked' : ''}></label>
@@ -3911,8 +3787,7 @@ function exSheet() {
       <label class="f">Số set<input class="inp" id="f-sets" inputmode="numeric" value="${d.sets}"></label>
       <label class="f">Rep mục tiêu<input class="inp" id="f-rtgt" inputmode="numeric" value="${d.repTarget}"></label>
       <label class="f">Rep tối thiểu<input class="inp" id="f-rmin" inputmode="numeric" value="${d.repMin}"></label>
-      ${dbl ? `<label class="f">Rep tối đa<input class="inp" id="f-rmax" inputmode="numeric" value="${d.repMax}"></label><label class="f full">Nghỉ giữa set<select class="inp" id="f-rest">${restOpts(d.rest, d.type)}</select></label>`
-            : `<label class="f">Nghỉ giữa set<select class="inp" id="f-rest">${restOpts(d.rest, d.type)}</select></label>`}
+      <label class="f">Rep tối đa<input class="inp" id="f-rmax" inputmode="numeric" value="${d.repMax}"></label><label class="f full">Nghỉ giữa set<select class="inp" id="f-rest">${restOpts(d.rest, d.type)}</select></label>
       <label class="f full"><span>Kiểu bài <span class="unit">tự chọn theo bài · quyết định giờ nghỉ</span></span><select class="inp" id="f-type">${opt(Object.entries(TYPES).map(([k, t]) => [k, t.label]), d.type)}</select></label>
       <label class="toggle full">Có drop set (thêm 3 set giảm tạ dần × 10 rep)<input type="checkbox" id="f-drop" ${d.dropSet ? 'checked' : ''}></label>
       <label class="toggle full"><span>Gợi ý set khởi động<br><span class="fhint">Bài đầu của nhóm cơ: khởi động đủ bậc. Các bài sau cùng nhóm: 1 set nhẹ làm quen máy</span></span><input type="checkbox" id="f-warm" ${d.warmup ? 'checked' : ''}></label>
@@ -3926,7 +3801,7 @@ function exSheet() {
       <label class="f full" style="margin-top:12px">Cách chỉnh máy<textarea class="inp" id="f-setup" placeholder="Ví dụ: ghế nấc 4, đệm đùi nấc 3, tay cầm rộng">${esc(d.setup)}</textarea></label></div>
     <div class="sh-actions"><button class="btn gold big" data-act="save-ex">Lưu bài tập</button>
       ${d.isNew ? '' : '<button class="btn ghost danger" data-act="del-ex">Xoá bài tập</button>'}<button class="btn ghost" data-act="cancel-ex">Huỷ</button></div>`);
-  hydratePhotos($('#sheet-body')); draftRoad(); balPrev();
+  hydratePhotos($('#sheet-body')); balPrev();
 }
 function readDraft() {
   const d = ui.draft; const v = id => $(id) ? $(id).value : null;
@@ -3936,23 +3811,6 @@ function readDraft() {
   d.step = num(v('#f-step')); d.rest = +v('#f-rest'); d.dropSet = $('#f-drop').checked; d.warmup = $('#f-warm').checked; d.setup = (v('#f-setup') || '').trim();
   d.method = v('#f-method') || undefined; d.mname = (v('#f-mname') || '').trim(); d.curIn = num(v('#f-cur')); d.targetKg = num(v('#f-tgt')); if ($('#f-slot')) d.slot = v('#f-slot'); if ($('#f-each')) d.each = $('#f-each').checked;
   if ($('#f-hold')) { d.hold = $('#f-hold').checked; d.hlvNote = (v('#f-hlvnote') || '').trim(); }
-}
-function roadHtml(ex, r) {
-  if (!r) return '';
-  let h = `<div class="road">${r.weeks.map(w => `<div class="${w.i === 0 ? 'now' : ''} ${w.dl ? 'dl' : ''} ${ex.targetKg && w.kg >= ex.targetKg && !w.dl ? 'hit' : ''}"><span>${w.i === 0 ? 'Tuần này' : w.i === 1 ? 'Tuần sau' : 'Tuần ' + dm(w.date)}${w.dl ? ' · deload' : ''}</span><b>${fmt(w.kg)}</b></div>`).join('')}</div>`;
-  if (ex.targetKg) h += `<p class="eta">${r.hitWeek == null ? `Mục tiêu <b>${fmt(ex.targetKg)} kg</b> cần hơn 3 năm theo tốc độ hiện tại. Thử đặt mục tiêu gần hơn.` : r.hitWeek === 0 ? `Bạn đã ở mức mục tiêu <b>${fmt(ex.targetKg)} kg</b>. Đặt mục tiêu mới nhé.` : `Dự kiến đạt <b>${fmt(ex.targetKg)} kg</b> sau khoảng <b>${r.hitWeek} tuần</b> (tuần ${dm(r.hitDate)}), nếu tuần nào cũng đạt đủ rep.`}</p>`;
-  else h += `<p class="eta">Lộ trình giả định tuần nào cũng đạt đủ ${ex.sets}×${ex.repTarget}. Tuần nào chưa đạt thì app giữ mức tạ.</p>`;
-  return h;
-}
-function draftRoad() {
-  const box = $('#f-road'); if (!box || !ui.draft) return;
-  readDraft();
-  const d = ui.draft;
-  if (isBw(d)) { box.innerHTML = ''; return; }
-  if (d.curIn == null || !(d.step > 0)) { box.innerHTML = '<p class="eta">Điền mức tạ đang tập để xem lộ trình tăng tạ các tuần tới.</p>'; return; }
-  const changed = d.isNew || d.curIn !== baseKg(d);
-  const tmp = { ...d, id: d.isNew ? '__draft' : d.id, currentKg: d.curIn, kgSetAt: changed ? Date.now() : d.kgSetAt, sets: d.sets || 3, repTarget: d.repTarget || 10, repMin: d.repMin || 8 };
-  box.innerHTML = roadHtml(tmp, roadmap(tmp, 8));
 }
 async function compressImage(file) {
   const url = URL.createObjectURL(file);
@@ -4180,7 +4038,7 @@ function viewProgressList(mode, P) {
   let h = `<section class="sec"><div class="sec-head"><h3 class="h">Từng bài</h3><button class="link" data-act="allex">Tất cả ${rows.length} bài ›</button></div>`;
   if (best.length) h += `<div class="small muted" style="margin:0 0 8px;font-weight:700">Tiến bộ nhiều nhất · ${lab}</div><div class="list">${best.map(x => exRowHtml(x, lab)).join('')}</div>`;
   if (stall.length) h += `<div class="small muted" style="margin:16px 0 8px;font-weight:700">Đang chững · cần chú ý</div><div class="list">${stall.slice(0, 4).map(x => exRowHtml(x, lab)).join('')}</div>`;
-  if (!best.length && !stall.length) h += `<div class="empty" style="padding:18px">Chưa có thay đổi mức tạ trong ${mode === 'month' ? 'tháng' : '4 tuần'} này. Mức tạ tuần tới duyệt ở Kế hoạch tuần (tab Tập).</div>`;
+  if (!best.length && !stall.length) h += `<div class="empty" style="padding:18px">Chưa có thay đổi mức tạ trong ${mode === 'month' ? 'tháng' : '4 tuần'} này. App gợi ý lên tạ khi mọi set đạt rep tối đa 2 buổi liền.</div>`;
   return h + `</section>`;
 }
 function allExSheet(q) {
@@ -4195,7 +4053,7 @@ function progressSheet() {
   const ex = findEx(ui.progEx); if (!ex) return;
   const H = exHistory(ex.id), sg = suggest(ex);
   let h = `<h3 class="sh-title">${esc(ex.name)}</h3><p class="sh-text"><span class="badge ${sg.kind}">${SG_TAG[sg.kind] || sg.label}</span> ${sg.text}</p>
-    <div class="eyebrow" style="margin-bottom:10px">Lộ trình tăng tạ 8 tuần tới</div>${roadHtml(ex, roadmap(ex, 8)) || '<p class="eta">Điền mức tạ đang tập trong Giáo án để xem lộ trình.</p>'}
+    ${ex.targetKg ? `<p class="eta">Mục tiêu <b>${kgTxt(ex.targetKg, ex)}</b>.</p>` : ''}
     <div class="chips" style="margin-top:18px">${[['kg', 'Mức tạ'], ['e1', '1RM ước tính'], ['vol', 'Khối lượng']].map(([k, l]) => `<button type="button" data-act="pm" data-k="${k}" aria-pressed="${ui.pm === k}">${l}</button>`).join('')}</div>
     <div class="chart" id="prog-chart"></div>`;
   if (H.length) { h += `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Ngày</th><th>Các set (kg×rep)</th><th>Drop</th></tr></thead><tbody>`;
@@ -4589,8 +4447,10 @@ function sets3(st) { if (!st || !st.settings || st.settings.sets3) return st; fo
 function warmAll(st) { if (!st || !st.settings || st.settings.warmAll) return st; for (const d of st.days || []) for (const e of d.exercises || []) { e.warmup = true; for (const a2 of e.alts || []) a2.warmup = true; } st.settings.warmAll = 1; return st; }
 /* BR-33.5 (mig31): buổi cũ của học viên (về từ máy chủ, chưa có exId) được gắn lại bài và ngày theo giáo án hiện có */
 function mig31(st) { if (!st || !st.settings || st.settings.mig31) return st; if ((st.sessions || []).some(s => (s.entries || []).some(en => !en.exId))) st.sessions = st.sessions.map(s => mapSession(st.days || [], s)); st.settings.mig31 = true; return st; }
-function mig29(st) { if (!st || !st.settings || st.settings.mig29) return st; if (st.settings.pace === 'slow') st.settings.pace = 'std'; if (st.settings.progMode === 'double') st.settings.progMode = 'linear'; st.settings.mig29 = 1; return st; } /* giao diện không còn chỗ chọn Thận trọng / Tăng theo rep → dữ liệu cũ về mặc định, một lần */
-function normState(raw) { return raw ? mig31(mig29(warmAll(sets3({ ...freshState(), ...raw, pains: raw.pains || [], settings: { ...freshState().settings, ...(raw.settings || {}) } })))) : null; }
+function mig29(st) { if (!st || !st.settings || st.settings.mig29) return st; if (st.settings.pace === 'slow') st.settings.pace = 'std'; st.settings.mig29 = 1; return st; } /* giao diện không còn chỗ chọn Thận trọng → dữ liệu cũ về mặc định, một lần */
+/* mig32: bỏ Kế hoạch tuần và tăng theo tuần — mọi hồ sơ dùng tăng theo rep; xoá kế hoạch tuần đã lưu, một lần */
+function mig32(st) { if (!st || !st.settings || st.settings.mig32) return st; st.settings.progMode = 'double'; delete st.weekPlans; delete st.wpSkip; st.settings.mig32 = 1; return st; }
+function normState(raw) { return raw ? mig32(mig31(mig29(warmAll(sets3({ ...freshState(), ...raw, pains: raw.pains || [], settings: { ...freshState().settings, ...(raw.settings || {}) } }))))) : null; }
 function coachData(st) {
   return withState(st, () => {
     const today = ymd(), S = state.sessions, from7 = addDays(today, -6), mon = today.slice(0, 7);
@@ -4646,8 +4506,7 @@ function coachRich(st) {
     const mon = weekDaysOf(0)[0], wk8 = Array.from({ length: 8 }, (_, i) => { const a = addDays(mon, (i - 7) * 7), b = addDays(a, 6); return S.filter(x => x.date >= a && x.date <= b).reduce((v, x) => v + sessStats(x).vol, 0); });
     const s28 = S.filter(x => x.date >= addDays(today, -27));
     const rot = state.days.reduce((a, d) => a + d.exercises.filter(rotDue).length, 0);
-    const wp = (state.weekPlans || {})[weekKey()];
-    return { ...base, d14, wk8, up28: upCount(s28), vol7: base.vol7, rot, wpOk: !!(wp && wp.at), wpMode: wp && wp.at ? (wp.mode === 'focus' ? 'ưu tiên ' + wp.focus : wp.mode === 'deload' ? 'deload' : 'cân bằng') : '' };
+    return { ...base, d14, wk8, up28: upCount(s28), vol7: base.vol7, rot };
   });
 }
 function viewTeam() {
@@ -4659,7 +4518,7 @@ function viewTeam() {
   const today = ymd();
   h += `<section class="hero glow chero tix"><div class="eyebrow">${ICON.users} HLV · ${studentsOf().length} học viên</div>
     <span class="big">${T.n7 ? `Cả đội ${T.n7} buổi / 7 ngày` : 'Cả đội chưa tập tuần này'}</span><div class="sub">${T.warn ? `${T.warn} người cần bạn để ý hôm nay` : 'Mọi người đang tập đều'}</div>
-    <div class="pst"><div><span class="k">${fmt(T.vol7 / 1000, 1)}</span><span class="l">tấn tạ 7 ngày</span></div><div><span class="k">${rows.reduce((a, r) => a + r.c.up28, 0)}</span><span class="l">bài đã lên tạ · 4 tuần</span></div><div><span class="k">${rows.filter(r => r.c.wpOk).length}/${rows.length}</span><span class="l">đã duyệt kế hoạch tuần</span></div><div><span class="k">${rows.reduce((a, r) => a + r.c.nMonth, 0)}</span><span class="l">buổi tháng này</span></div></div>
+    <div class="pst"><div><span class="k">${fmt(T.vol7 / 1000, 1)}</span><span class="l">tấn tạ 7 ngày</span></div><div><span class="k">${rows.reduce((a, r) => a + r.c.up28, 0)}</span><span class="l">bài đã lên tạ · 4 tuần</span></div><div><span class="k">${T.ups}</span><span class="l">bài nên lên tạ</span></div><div><span class="k">${rows.reduce((a, r) => a + r.c.nMonth, 0)}</span><span class="l">buổi tháng này</span></div></div>
     <div class="act14">${rows.map(r => `<div class="r" style="--pc:${col(r.p)}"><span class="av">${esc(initials(r.p.name))}</span><div class="cells">${r.c.d14.map((n, k) => `<i class="${n ? 'on' : ''} ${k === 13 ? 'td' : ''}" style="--k:${k}"></i>`).join('')}</div></div>`).join('')}
       <div class="lg"><span>${dm(addDays(today, -13))}</span><span>14 ngày qua</span><span>hôm nay</span></div></div></section>`;
   // việc cần làm
@@ -4674,10 +4533,9 @@ function viewTeam() {
     if (planAskOpen(r.p.id, c)) todo.push(['gold', '✉', `${nm} đang chờ giáo án`, 'Học viên đã nhắc · mở hồ sơ để soạn và gửi giáo án', r.p.id]);   /* xin@hv */
     if (c.pains.length) todo.push(['red', '⚠', `${nm} đang đau ${c.pains.map(x => esc(x.area.toLowerCase())).join(', ')}`, 'App đã tự giảm tạ / bỏ bài liên quan', r.p.id]);
     if (c.rot) todo.push(['gold', '⟳', `${nm}: ${c.rot} ô bài nên đổi`, 'Đã giữ bài chính hơn 6 tuần', r.p.id]);
-    if (!c.wpOk && c.nDays && c.total) todo.push(['gold', '✎', `Duyệt kế hoạch tuần cho ${nm}`, 'Chọn trọng tâm và mức tạ tuần này', r.p.id, 'plan']);
   }
   h += `<div class="sec-head" style="margin-top:6px"><h3 class="h">Việc cần làm</h3><span class="chip">${todo.length}</span></div>`;
-  h += todo.length ? todo.slice(0, 8).map(([k, ic, t, sub, id, act]) => `<button type="button" class="todo" data-act="${act === 'plan' ? 'coach-plan' : act === 'rule' ? 'rule-open' : act === 'rule-ask' ? 'rule-ask' : 'switch-profile'}" data-id="${id}"><span class="ti ${k}">${ic}</span><span style="min-width:0"><b>${t}</b><span class="s">${sub}</span></span><span class="go">›</span></button>`).join('')
+  h += todo.length ? todo.slice(0, 8).map(([k, ic, t, sub, id, act]) => `<button type="button" class="todo" data-act="${act === 'rule' ? 'rule-open' : act === 'rule-ask' ? 'rule-ask' : 'switch-profile'}" data-id="${id}"><span class="ti ${k}">${ic}</span><span style="min-width:0"><b>${t}</b><span class="s">${sub}</span></span><span class="go">›</span></button>`).join('')
     : '<div class="empty" style="padding:16px">Không có gì cần xử lý. Đội đang tập tốt.</div>';
   // bảng xếp hạng
   const lb = ui.lb || 'vol', val = c => lb === 'n7' ? c.n7 : lb === 'vol' ? c.vol7 : c.up28;
@@ -4692,7 +4550,7 @@ function viewTeam() {
     const goal = p.goal || 5, pct = Math.min(1, c.n7 / goal), mxw = Math.max(1, ...c.wk8);
     const pill = c.active ? '<span class="spill live"><span class="livedot"></span>ĐANG TẬP</span>' : c.pains.length ? '<span class="spill warn">ĐANG ĐAU</span>' : c.gap == null ? '<span class="spill ok">CHƯA TẬP</span>' : c.gap >= 4 ? `<span class="spill warn">${c.gap} NGÀY NGHỈ</span>` : '<span class="spill ok">ĐỀU ĐẶN</span>';
     h += `<div class="tcard" style="--pc:${pc}"><div class="tt"><div class="ring"><svg viewBox="0 0 62 62"><circle class="bg" cx="31" cy="31" r="26"/><circle class="fg" cx="31" cy="31" r="26" style="stroke-dashoffset:${(163.4 * (1 - pct)).toFixed(1)}"/></svg><span class="in">${esc(initials(p.name))}</span></div>
-      <div style="min-width:0;flex:1"><div class="nm">${esc(p.name)}${pill}</div>${c.wpOk ? `<span class="wpchip">Tuần này: ${esc(c.wpMode)}</span><br>` : ''}<button type="button" class="gl" data-act="goal" data-id="${p.id}">${c.n7}/${goal} buổi trong 7 ngày · đổi mục tiêu</button></div></div>
+      <div style="min-width:0;flex:1"><div class="nm">${esc(p.name)}${pill}</div><button type="button" class="gl" data-act="goal" data-id="${p.id}">${c.n7}/${goal} buổi trong 7 ngày · đổi mục tiêu</button></div></div>
       <div class="wk8">${c.wk8.map((v, k) => `<i class="${k === 7 ? 'cur' : ''}" style="height:${Math.max(4, v / mxw * 100)}%;--k:${k}"></i>`).join('')}</div><div class="wk8l"><span>8 tuần trước</span><span>tấn tạ mỗi tuần</span><span>tuần này</span></div>
       <div class="tinfo"><div><b>${c.total}</b><span>tổng buổi · tháng này ${c.nMonth}</span></div><div><b>${c.w ? fmt(c.w.weight) + ' kg' : '—'}</b><span>${c.w ? 'cân nặng · ' + dm(c.w.date) : 'chưa nhập cân nặng'}</span></div>
         <div><b style="${c.ups.length ? 'color:var(--up)' : ''}">${c.ups.length}</b><span>bài cần lên tạ</span></div><div><b>${c.up28}</b><span>bài đã lên tạ · 4 tuần</span></div></div>
@@ -4700,54 +4558,6 @@ function viewTeam() {
       <div class="tact"><button class="btn gold" data-act="switch-profile" data-id="${p.id}">Mở hồ sơ</button><button class="btn" data-act="hub-card-show" data-id="${p.id}">Thẻ QR</button></div></div>`;
   }
   return h + `</section>`;
-}
-function wpBuild() {
-  // tính đề xuất thô (không áp kế hoạch cũ) cho mọi bài chính
-  const D = ui.wpDraft, out = [];
-  for (const d of state.days) for (const ex of d.exercises) {
-    const g = suggestRaw(ex), b = baseKg(ex);
-    out.push({ d, ex, g, b, sets: setsFor(ex), need: b != null && g.kg != null && g.kg !== b });
-  }
-  return out;
-}
-function wpKg(r) { const D = ui.wpDraft, dec = D.dec[r.ex.id]; return dec === 'hold' ? r.b : dec === 'custom' ? D.custom[r.ex.id] : r.g.kg; }
-function weekPlanSheet() {
-  const mon = weekKey(), days = weekDaysOf(0), prev = weekDaysOf(-1), P = periodStats(prev[0], prev[6]);
-  if (!ui.wpDraft) { const ex0 = (state.weekPlans || {})[mon]; ui.wpDraft = ex0 && ex0.at ? { mode: ex0.mode, focus: ex0.focus || 'Ngực', dec: { ...(ex0.dec || {}) }, custom: { ...(ex0.custom || {}) } } : { mode: isDeloadCycle() ? 'deload' : 'balanced', focus: 'Ngực', dec: {}, custom: {} }; }
-  const D = ui.wpDraft, rows = wpBuild(), need = rows.filter(r => r.need), keep = rows.filter(r => !r.need);
-  const lo = state.settings.setMin || 10, low = MUSCLES.filter(m => state.days.some(d => d.exercises.some(e => e.muscle === m)) && (P.per[m] || 0) < lo);
-  const stall = allEx().filter(x => suggestRaw(x.ex).kind === 'down');
-  const fgs = Object.keys(FOCUS_GROUPS).filter(f => state.days.some(d => d.exercises.some(e => inFocus(e.muscle, f))));
-  const fdays = D.mode === 'focus' ? state.days.filter(d => d.exercises.some(e => inFocus(e.muscle, D.focus))) : [];
-  let h = `<h3 class="sh-title">Kế hoạch tuần ${dm(days[0])} – ${dm(days[6])}</h3><p class="sh-text">${esc(curProf().name)} · mục tiêu ${(curProf().goal || 5)} buổi. Duyệt một lần, cả tuần vào tập là có sẵn mức tạ.</p>
-    <div class="wpstep"><i>1</i>Tuần trước</div>
-    <div class="wpsum"><div><b>${P.ss.length}</b><span>buổi tập</span></div><div><b>${P.sets}</b><span>set</span></div><div><b>${fmt(P.vol / 1000, 1)}</b><span>tấn tạ</span></div></div>
-    <div class="wpnote">${P.ups ? `▲ <b>${P.ups} bài</b> đã lên tạ. ` : ''}${stall.length ? `▼ <b>${stall.length} bài</b> đang chững: ${stall.slice(0, 3).map(x => esc(shortName(x.ex.name))).join(', ')}. ` : ''}${low.length ? `Nhóm cơ còn thiếu set: <b>${low.slice(0, 5).map(esc).join(', ')}</b>.` : P.ss.length ? 'Các nhóm cơ đều đủ set.' : 'Tuần trước chưa có buổi nào.'}</div>
-    <div class="wpstep"><i>2</i>Trọng tâm tuần này</div>
-    <div class="wpmode">${[['balanced', 'Cân bằng', 'như giáo án'], ['focus', 'Ưu tiên', 'dồn 1 nhóm cơ'], ['deload', 'Deload', 'giảm tạ, hồi phục']].map(([k, l, sub]) => `<button type="button" data-act="wp-mode" data-k="${k}" aria-pressed="${D.mode === k}">${l}<span>${sub}</span></button>`).join('')}</div>
-    ${D.mode === 'focus' ? `<div class="qpick wpfocus">${fgs.map(f => `<button type="button" data-act="wp-focus" data-k="${f}" aria-pressed="${D.focus === f}">${f}</button>`).join('')}</div>
-      <div class="wpnote">Kiểu ưu tiên dân thể hình thi đấu hay dùng cho nhóm cơ yếu, chỉ áp dụng tuần này:<br>• Bài <b>${esc(D.focus)}</b> luôn tập <b>đầu buổi</b>, lúc còn khỏe.<br>• Ngày nào có dưới 3 bài ${esc(D.focus.toLowerCase())}, app thêm 1 bài lâu chưa tập từ kho để đổi góc.<br>• Mọi bài giữ nguyên số set như giáo án (không thêm hay bớt set).<br>${fdays.length ? `Áp dụng cho: <b>${fdays.map(d => esc(d.name)).join(', ')}</b>.` : `<span style="color:var(--down)">Giáo án chưa có bài ${esc(D.focus.toLowerCase())} nào.</span>`}</div>`
-    : D.mode === 'deload' ? `<div class="wpnote">Tuần nhẹ: tạ ~90%, giữ nguyên số set. Cơ, khớp và hệ thần kinh hồi phục để các tuần sau tăng tạ tiếp.${isDeloadCycle() ? ' <b>Đã đủ 6 tuần, nên deload tuần này.</b>' : ''}</div>`
-    : `<div class="wpnote">Tập đều theo giáo án, tạ tăng theo tiến độ từng bài.${isDeloadCycle() ? ' <b style="color:var(--gold)">Gợi ý: đã đủ 6 tuần, nên chọn Deload.</b>' : ''}</div>`}
-    <div class="wpstep"><i>3</i>Duyệt mức tạ · ${need.length} bài thay đổi</div>`;
-  if (!need.length) h += `<div class="wpnote">Tuần này không bài nào đổi mức tạ, cứ giữ và cố tập đủ rep.</div>`;
-  for (const d of state.days) {
-    const rs = need.filter(r => r.d === d); if (!rs.length) continue;
-    h += `<div class="wpday">${esc(d.name)}</div>`;
-    for (const r of rs) { const dec = D.dec[r.ex.id] || 'ok', k = wpKg(r), cls = k > r.b ? 'up' : k < r.b ? 'down' : '', u = U(r.ex);
-      h += `<div class="wprow ${cls}"><div class="top"><span class="nm">${esc(shortName(r.ex.name))}</span><span class="kg">${k !== r.b ? `<s>${fmt(r.b)}</s>` : ''}${fmt(k)}<small style="font-size:11px">${u}</small></span></div>
-        <div class="why">${r.sets}×${r.ex.repTarget || 10} · ${r.g.kind === 'up' ? 'tuần trước đạt đủ rep' : r.g.kind === 'down' ? 'chững nhiều buổi, giảm để lấy lại form' : r.g.kind === 'deload' ? 'tuần deload' : r.g.kind === 'pain' ? 'đang đau, giảm tạ' : esc(r.g.label.toLowerCase())}</div>
-        <div class="ctl"><button type="button" data-act="wp-dec" data-id="${r.ex.id}" data-v="ok" aria-pressed="${dec === 'ok'}">✓ Theo</button><button type="button" data-act="wp-dec" data-id="${r.ex.id}" data-v="hold" aria-pressed="${dec === 'hold'}">Giữ ${fmt(r.b)}</button>
-          <span class="stp"><button type="button" data-act="wp-step" data-id="${r.ex.id}" data-d="-1" aria-label="Giảm">−</button><b>${dec === 'custom' ? fmt(k) : 'Tự chỉnh'}</b><button type="button" data-act="wp-step" data-id="${r.ex.id}" data-d="1" aria-label="Tăng">+</button></span></div></div>`; }
-  }
-  if (keep.length) h += `<details class="wpkeep"><summary>${keep.length} bài giữ nguyên mức tạ</summary>${keep.map(r => `<div class="ln"><span>${esc(shortName(r.ex.name))}</span><span>${r.b != null ? kgTxt(r.b, r.ex) + (r.g.kind === 'level' ? ' · nên lên bài khó hơn' : '') : 'chưa có mức tạ'}${setsFor(r.ex) !== r.ex.sets && r.g.kind !== 'deload' ? ` · ${setsFor(r.ex)} set` : ''}</span></div>`).join('')}</details>`;
-  h += `<div class="sh-actions"><button class="btn gold big" data-act="wp-approve">${ICON.check} Duyệt kế hoạch tuần</button><button class="btn ghost" data-act="wp-later">Để sau</button></div>`;
-  const y = $('#sheet').hidden ? 0 : $('#sheet-body').scrollTop; openSheet(h); if (y) $('#sheet-body').scrollTop = y;
-}
-function maybeWeekPlan() {
-  const mon = weekKey();
-  if (state.active || !state.days.length || !state.sessions.length || wpCur() || state.wpSkip === mon || !$('#sheet').hidden) return;
-  setTimeout(() => { if ($('#sheet').hidden && !state.active) { ui.wpDraft = null; weekPlanSheet(); } }, 700);
 }
 /* ===== Đồng bộ kết quả bằng mã QR (không cần máy chủ) ===== */
 /* chia dữ liệu thành nhiều mã QR nhỏ: ~320 ký tự/mã, mức sửa lỗi L để mã thưa, camera đọc được từ xa */
@@ -6371,22 +6181,7 @@ const handlers = {
   'pm': t => { ui.pm = t.dataset.k; const y = $('#sheet-body').scrollTop; progressSheet(); $('#sheet-body').scrollTop = y; },
   'tempo': t => { state.settings.tempo = +t.dataset.k; save(); render(true); },
   'coach': () => coachSheet(),
-  'wp-open': () => { ui.wpDraft = null; weekPlanSheet(); },
-  'wp-mode': t => { ui.wpDraft.mode = t.dataset.k; weekPlanSheet(); },
-  'wp-focus': t => { ui.wpDraft.focus = t.dataset.k; weekPlanSheet(); },
-  'wp-dec': t => { ui.wpDraft.dec[t.dataset.id] = t.dataset.v; weekPlanSheet(); },
-  'wp-step': t => { const D = ui.wpDraft, id = t.dataset.id, ex = findEx(id); const r = wpBuild().find(x => x.ex.id === id); if (!r) return;
-    const cur = D.dec[id] === 'custom' ? D.custom[id] : wpKg(r); { const R = rungsOf(ex); D.custom[id] = R ? (+t.dataset.d > 0 ? nextRung(R, cur ?? 0) : prevRung(R, cur ?? 0)) : Math.max(0, r2((cur ?? 0) + +t.dataset.d * (ex.step > 0 ? ex.step : 1))); } D.dec[id] = 'custom'; weekPlanSheet(); },
-  'wp-approve': () => {
-    const D = ui.wpDraft, rows = wpBuild(), kg = {};
-    for (const r of rows) { const k = wpKg(r); if (k != null) kg[r.ex.id] = k; }
-    const mon = weekKey(); state.weekPlans = state.weekPlans || {};
-    state.weekPlans[mon] = { mode: D.mode, focus: D.mode === 'focus' ? D.focus : '', dec: { ...D.dec }, custom: { ...D.custom }, kg, at: Date.now() };
-    const ks = Object.keys(state.weekPlans).sort(); while (ks.length > 12) delete state.weekPlans[ks.shift()];
-    ui.wpDraft = null; save(); closeSheet(); render(true); toast(D.mode === 'focus' ? `Đã duyệt · tuần ưu tiên ${D.focus}` : D.mode === 'deload' ? 'Đã duyệt · tuần deload' : 'Đã duyệt kế hoạch tuần'); 
-  },
-  'wp-later': () => { state.wpSkip = weekKey(); ui.wpDraft = null; save(); closeSheet(); render(true); },
-  'coach-plan': async t => { await switchProfile(t.dataset.id); ui.tab = 'today'; render(); ui.wpDraft = null; weekPlanSheet(); },
+
   'qr-scan': () => qrScanSheet(),
   'ask-plan': () => hubAskPlan(),
     'day-sheet': t => daySheet(t.dataset.d),
@@ -6501,7 +6296,7 @@ const handlers = {
   'confirm-ok': () => { const f = pendingConfirm; pendingConfirm = null; closeSheet(); f && f(); },
   'sheet-x': () => handlers['close-sheet'](),
   'alarm-x': () => handlers['alarm-ok'](),
-  'close-sheet': () => { clearInterval(ui.qrT); qrStop(); if (ui.draft) { handlers['cancel-ex'](); return; } if (ui.wpDraft) { ui.wpDraft = null; if (!wpCur()) state.wpSkip = weekKey(); } closeSheet(); }
+  'close-sheet': () => { clearInterval(ui.qrT); qrStop(); if (ui.draft) { handlers['cancel-ex'](); return; } closeSheet(); }
 };
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-act]'); if (!t || t.disabled) return;
@@ -6516,7 +6311,6 @@ document.addEventListener('input', e => {
   if (t.id === 'lib-q') { clearTimeout(libSheet.t); libSheet.t = setTimeout(() => { const pos = t.selectionStart; ui.libQ = t.value; libSheet(); const n = $('#lib-q'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (er) {} } }, 250); return; }
   if (t.id === 'allex-q') { clearTimeout(allExSheet.t); allExSheet.t = setTimeout(() => { const v = t.value, pos = t.selectionStart; allExSheet(v); const n = $('#allex-q'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (er) {} } }, 250); return; }
   if (t.id === 'cmp-range') { setCompare(+t.value); return; }
-  if (ui.draft && ['f-cur', 'f-tgt', 'f-step', 'f-sets', 'f-rtgt', 'f-rmin'].includes(t.id)) draftRoad();
   if (ui.draft && ['f-name', 'f-sets'].includes(t.id)) { angRefresh(); balPrev(); }
   if (!b) return;
   if (b === 'set' && state.active) { const set = getSet(+t.dataset.e, t.dataset.s); if (set) { set[t.dataset.f] = num(t.value); if (t.dataset.f === 'kg' || t.dataset.f === 'reps') set.man = 1; if (t.dataset.f === 'kg') { refreshWarm(+t.dataset.e); const en2 = state.active.entries[+t.dataset.e]; if (isDrop(set)) set.m = 1; else if (syncDrops(en2)) en2.sets.forEach((d, k) => { if (d.dr) { const ip = $(`input[data-bind="set"][data-e="${t.dataset.e}"][data-s="${k}"][data-f="kg"]`); if (ip) ip.value = fmtIn(d.kg); } }); } save(); } }
@@ -6534,7 +6328,7 @@ document.addEventListener('change', async e => {
   if (t.id === 'f-name' && ui.draft && ui.draft.isNew) {
     const lib = LIB.find(l => l[0] === t.value.trim());
     if (!lib && $('#f-zone') && !$('#f-zone').value) { const g = guessZone(t.value); if (g) $('#f-zone').value = g; }
-    if (lib) { if ($('#f-zone')) $('#f-zone').value = LIBZ[lib[0]] || ''; $('#f-type').value = lib[2]; $('#f-warm').checked = true; $('#f-step').value = fmtIn(TYPES[lib[2]].step); $('#f-rest').innerHTML = restOpts(0, lib[2]); draftRoad(); }
+    if (lib) { if ($('#f-zone')) $('#f-zone').value = LIBZ[lib[0]] || ''; $('#f-type').value = lib[2]; $('#f-warm').checked = true; $('#f-step').value = fmtIn(TYPES[lib[2]].step); $('#f-rest').innerHTML = restOpts(0, lib[2]); }
     if ($('#f-each')) { const db = /tạ đơn|dumbbell/i.test(t.value); $('#f-each').checked = db; $$('.u-kg').forEach(x => x.textContent = db ? 'kg/tay' : 'kg'); if (db) $('#f-step').value = fmtIn(2); }
   }
   if (ui.draft && ['f-zone', 'f-type', 'f-name'].includes(t.id)) { angRefresh(); balPrev(); }
@@ -6544,7 +6338,7 @@ document.addEventListener('change', async e => {
     state.machinePick = pk; state.machinePickU = Date.now(); save(); const ex = findEx(id); if (ex) kgSheet(ex); toast(t.value ? 'Đã chọn máy cho bài' : 'Đã bỏ chọn máy'); return;
   }
   if (t.id === 'f-method' && ui.draft && ui.draft.isNew && t.value === 'ta-tay' && $('#f-step')) $('#f-step').value = fmtIn(2.5);
-  if (t.id === 'f-type' && ui.draft) { const ty = TYPES[t.value]; { const cur = +$('#f-rest').value; $('#f-rest').innerHTML = restOpts(cur, t.value); } if (ui.draft.isNew) { $('#f-step').value = fmtIn(ty.step); } draftRoad(); }
+  if (t.id === 'f-type' && ui.draft) { const ty = TYPES[t.value]; { const cur = +$('#f-rest').value; $('#f-rest').innerHTML = restOpts(cur, t.value); } if (ui.draft.isNew) { $('#f-step').value = fmtIn(ty.step); } }
   if (t.dataset && t.dataset.bind === 'cmp') { ui['cmp' + t.dataset.k] = t.value; render(true); }
   if ((t.id === 'f-photo-cam' || t.id === 'f-photo-lib') && ui.draft) {
     const files = [...t.files].slice(0, 6); if (!files.length) return; readDraft();
@@ -6617,7 +6411,6 @@ async function purgeStored() {
   if (!pm) { profiles.list[0].name = (state.settings.name || '').trim() || 'Tôi'; LDB.put('kv', 'profiles', clone(profiles)); }
   render();
   LDB.get('kv', 'exdbPack').then(p => { ui.pack = p || false; if (ui.tab === 'today' || ui.tab === 'more') render(true); }).catch(() => { ui.pack = false; });
-  if (!location.hash.startsWith('#nhap=')) maybeWeekPlan();
       setTimeout(() => { hubSync(); hubSubscribe(); }, 1600); window.addEventListener('online', () => hubSync());
   setInterval(() => { if (document.visibilityState === 'visible') hubSync(); }, 20000);
   setTimeout(() => pushRegister(), 3000);
@@ -6630,7 +6423,7 @@ async function purgeStored() {
   if (h.startsWith('#nhap=')) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} toast(OLD_CODE); }
   if ('serviceWorker' in navigator && location.protocol === 'https:' && document.documentElement.dataset.pwa === '1') { navigator.serviceWorker.register('sw.js').catch(() => {}); }
 })();
-window.__sota = { sessKcal, weekPlanLoad, neglected, comparePeriod, strengthCompare, mapSession, planDiff, dayOverview, planFromHistory, suggest, sessQuality, roadmap, exHistory, baseKg, warmSets, recommend, muscleLoad, switchProfile, findEx, slotOf, autoGid, guideSheet, exdbMatch, get ui() { return ui; }, get state() { return state; }, get profiles() { return profiles; } };
+window.__sota = { sessKcal, weekPlanLoad, neglected, comparePeriod, strengthCompare, mapSession, planDiff, dayOverview, planFromHistory, suggest, sessQuality, exHistory, baseKg, warmSets, recommend, muscleLoad, switchProfile, findEx, slotOf, autoGid, guideSheet, exdbMatch, get ui() { return ui; }, get state() { return state; }, get profiles() { return profiles; } };
 })();
 </script>
 </body>

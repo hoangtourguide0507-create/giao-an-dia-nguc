@@ -25,6 +25,7 @@ Bundle OKF v0.2. Hành vi kiểm thử được ở `/openspec/specs/`; tài li�
 * [0008 Máy chưa có vai bám giáo án HLV, không tự soạn giáo án](decisions/0008-may-chua-vai-bam-giao-an-hlv.md) - Chỉ máy HLV soạn giáo án; máy HV và máy chưa vai chỉ nhận giáo án HLV gửi.
 * [0009 Gợi ý giáo án theo đối chiếu y khoa, không theo luật cứng](decisions/0009-goi-y-giao-an-theo-doi-chieu-y-khoa.md) - Số bài mỗi ngày và số bài cùng nhóm cơ chính chỉ là nhắc mềm 3 / 8 / 4.
 * [0010 Bảng khối lượng theo máy tập của học viên](decisions/0010-bang-khoi-luong-may-tap.md) - Học viên khai báo máy và bảng khối lượng; gợi ý tạ bám bảng cố định.
+* [0011 Bỏ Kế hoạch tuần, lên tạ theo rep thay vì theo tuần](decisions/0011-bo-ke-hoach-tuan-tang-theo-rep.md) - Gỡ Kế hoạch tuần và lộ trình 8 tuần; tăng theo rep là cách gợi ý lên tạ duy nhất.
 
 # Domain
 
@@ -35,7 +36,7 @@ Bundle OKF v0.2. Hành vi kiểm thử được ở `/openspec/specs/`; tài li�
 * [Đau và chấn thương](domain/dau.md) - Bản ghi đau theo 9 vùng cơ thể và 3 mức, ảnh hưởng gợi ý tạ và bài trong buổi.
 * [Đồng bộ](domain/dong-bo.md) - Cơ chế gửi và kéo dữ liệu giữa máy và máy chủ Cloudflare của HLV - lúc nào chạy, gộp thế nào, lỗi xử lý ra sao.
 * [Giáo án](domain/giao-an.md) - Tập hợp ngày tập của một hồ sơ; mỗi ngày gồm các bài chính và bài thay thế.
-* [Gợi ý mức tạ](domain/goi-y-ta.md) - Cách app chọn mức kg (và nhãn) cho từng bài mỗi buổi từ lịch sử, chu kỳ, đau, kế hoạch tuần và khoá HLV.
+* [Gợi ý mức tạ](domain/goi-y-ta.md) - Cách app chọn mức kg (và nhãn) cho từng bài mỗi buổi từ lịch sử, khoảng rep, chu kỳ, đau và khoá HLV.
 * [Hồ sơ HLV](domain/ho-so-hlv.md) - Hồ sơ tự tập của HLV, id cố định sl:tu-tap trên máy và trên máy chủ, đồng bộ giữa các máy HLV.
 * [Hồ sơ người tập](domain/ho-so.md) - Một người tập trên máy với dữ liệu riêng; máy có tối đa 8 hồ sơ, cài đặt dùng chung.
 * [Độ hồi phục nhóm cơ](domain/hoi-phuc.md) - Mức sẵn sàng của từng nhóm cơ tính từ lần tập gần nhất có ≥ 2 set, cần 72 giờ (nhóm lớn) hoặc 48 giờ.
@@ -51,7 +52,7 @@ Bundle OKF v0.2. Hành vi kiểm thử được ở `/openspec/specs/`; tài li�
 
 * [IndexedDB so-ta và localStorage](data/indexeddb.md) - Kho dữ liệu trên máy - IndexedDB so-ta v1 với store kv (hồ sơ, trạng thái) và photos (ảnh, hình, video); localStorage chỉ giữ giao diện.
 * [Máy chủ đồng bộ (SQLite của Durable Object)](data/may-chu-rec.md) - Bảng tv, tb, rec, meta, img, chal, pk trong push-server/src/sync.js và các loại bản ghi plan@hlv, buoi, do@hv, anh@hv, ho-so@hv, dau@hv, ten@hlv.
-* [Trạng thái một hồ sơ (state v3)](data/state-ho-so.md) - Đối tượng lưu ở kv state / state:<pid> - giáo án, buổi tập, số đo, ảnh body, đau, kế hoạch tuần, cài đặt, dấu đồng bộ.
+* [Trạng thái một hồ sơ (state v3)](data/state-ho-so.md) - Đối tượng lưu ở kv state / state:<pid> - giáo án, buổi tập, số đo, ảnh body, đau, cài đặt, dấu đồng bộ.
 * [Thư viện hình minh hoạ (Free Exercise DB, gói GAP1)](data/thu-vien-hinh.md) - Hình minh hoạ 2 tư thế cho ~873 bài, tải lẻ từ GitHub hoặc theo 2 gói exdb-1.bin, exdb-2.bin, lưu ở store photos.
 
 # UI

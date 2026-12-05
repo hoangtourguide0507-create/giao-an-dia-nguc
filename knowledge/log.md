@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-05
+
+- remove-ke-hoach-tuan: gỡ Kế hoạch tuần (bảng tự mở, banner, Ưu tiên nhóm cơ, việc duyệt ở Phòng HLV) và lộ trình 8 tuần; gợi ý lên tạ chỉ theo tăng theo rep (8–12, 2 buổi liền đạt rep tối đa, set Hỏng giữ thêm 1 buổi), bỏ cổng 6 ngày; `mig32`. Quyết định 0011. Test Playwright còn lại: VD-37.
+
 ## 2026-12-04
 
 - add-phuong-phap-tap-va-bang-khoi-luong: bài có phương pháp tập (máy / tạ tay / khác); học viên thêm máy với bảng khối lượng cố định hoặc tự do và chọn cho bài; gợi ý tăng, khởi động, +/− trong buổi bám bảng; nấc tạ đơn bài mới 2,5 kg; đồng bộ `may@hv`, `may-chon@hv`. Triển khai Worker trước khi đẩy `main`. Quyết định 0010.

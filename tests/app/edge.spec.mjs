@@ -56,23 +56,6 @@ test('kéo xuống làm mới khi không dùng tài khoản; kéo khi đang mở
   await expect(app.toast()).toBeHidden();
 });
 
-test('tuần ưu tiên: tạ đơn và bài thay thế dùng kế hoạch; bài chưa có mức tạ không cần duyệt', async ({ app }) => {
-  const P = basicPlan();
-  P.row.currentKg = null;
-  const ss = [session(P.back, addDays(MONDAY, -6), [[P.lat, [[45, 10], [45, 10], [45, 10]]], [P.curl, [[10, 12], [10, 12], [10, 12]]]])];
-  await app.seed({ state: state({ days: P.days, sessions: ss }) });
-  await app.click('wp-open');
-  await expect(app.sheet()).toContainText('bài giữ nguyên mức tạ');
-  await app.sheet().locator('details.wpkeep summary').click();
-  await expect(app.sheet().locator('details.wpkeep')).toContainText('chưa có mức tạ');
-  await app.sheet().locator(`[data-act="wp-step"][data-id="${P.curl.id}"][data-d="-1"]`).click();
-  await expect(app.sheet().locator('.wprow', { hasText: 'Cuốn tạ đơn' })).toContainText('kg/tay');
-  await app.click('wp-approve');
-  const plan = (await app.state()).weekPlans[MONDAY];
-  expect(plan.kg[P.curl.id]).toBe(10);
-  expect(plan.kg[P.row.id]).toBeUndefined();
-});
-
 test('chip gợi ý trong buổi: tuần giảm tải, đang đau; thẻ bài chưa tới: không tạ / chưa có mức tạ', async ({ app }) => {
   const P = basicPlan();
   const dips = ex('Xà kép (Dips)', { currentKg: 0 }), cable = ex('Ép cáp (Cable fly)', { type: 'iso', currentKg: null });
