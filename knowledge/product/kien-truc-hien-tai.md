@@ -32,13 +32,13 @@ sources:
 
 Tiện ích (`$`, `esc`, `uid`, `fmt`, `e1rm`) → dữ liệu nền (`MUSCLES`, `TYPES`, `LIB2`, `SAMPLE`,
 `BW`, `TPLS`) → lưu trữ (`LDB`, `loadState`, `migrateEx`, `save` trễ 300 ms, `flush`) → truy vấn
-(`exHistory`, `baseKg`) → chu kỳ & gợi ý (`cycleInfo`, `suggest*`, `incFor`, `roadmap`) → giao
+(`exHistory`, `baseKg`) → chu kỳ & gợi ý (`cycleInfo`, `suggest*`, `incFor`) → giao
 diện chung (`render`, `SKINS`, `renderNav`, `renderHeader`) → hồi phục (`muscleLoad`, `recOf`,
 `recommend`) → Trang chủ & buổi tập (`viewHome`, `viewSession`, `warmSets`, `dropKgs`,
 `adjustLaterSets`, `restNext`) → nghỉ & thông báo (`startRest`, `notifyRestEnd`, `schedulePush`,
 `pushRegister`) → Lịch tập (`viewPlan`, `dayBalance`, `neglected`) → Tiến độ (`periodStats`,
 `strengthCompare`, `sessStats`, `sessKcal`) → Cơ thể (`viewBody`) → Tài khoản (`viewMore`) →
-người tập & HLV (`viewTeam`, `weekPlanSheet`) → đồng bộ (`hubSync`, `hubFlush`, `hubPull`,
+người tập & HLV (`viewTeam`) → đồng bộ (`hubSync`, `hubFlush`, `hubPull`,
 `hubApplyPlan`, `syncMerge`, `cleanPkg`, `ctApply`) → sheet/toast → bảng `handlers` (uỷ quyền
 `data-act`) → khởi động. `window.__sota` lộ hàm thuần cho test (VD-30).
 
@@ -53,7 +53,7 @@ người tập & HLV (`viewTeam`, `weekPlanSheet`) → đồng bộ (`hubSync`, 
 # Luồng chính
 
 1. Khởi động: mở IndexedDB → nạp hồ sơ → `loadState` (chuyển đổi dữ liệu cũ) → `render` → sau
-   1,6 s `hubSync` → `pushRegSoon` → tự mở kế hoạch tuần → đăng ký service worker (chỉ https).
+   1,6 s `hubSync` → `pushRegSoon` → đăng ký service worker (chỉ https).
 2. Buổi tập: `startSession` → set ✓ → `startRest` → `finishSummary` → `saveSession` →
    `finishFx` → `hubFlushSoon` — [Buổi tập](/domain/buoi-tap.md).
 3. Đồng bộ: `hubSync` mỗi 20 giây khi app hiện, khi mở app, `online`, quay lại app —

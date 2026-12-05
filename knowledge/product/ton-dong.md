@@ -12,7 +12,7 @@ sources:
 
 # Cách dùng
 
-Mã `VD-xx` giữ nguyên để tra cứu; vấn đề mới đánh số tiếp **VD-37**. Xử lý một vấn đề = một
+Mã `VD-xx` giữ nguyên để tra cứu; vấn đề mới đánh số tiếp **VD-38**. Xử lý một vấn đề = một
 OpenSpec change (lane fix hoặc feature); xong thì chuyển dòng sang mục "Đã xử lý" và ghi
 `log.md`. Lịch sử các dòng ✅/⚪ cũ ở [VAN-DE-VA-CHIEN-LUOC.md](../../docs/VAN-DE-VA-CHIEN-LUOC.md) (lưu trữ).
 
@@ -28,10 +28,10 @@ OpenSpec change (lane fix hoặc feature); xong thì chuyển dòng sang mục "
 | VD-21 | Cao | Một file `index.html` ~6.400 dòng, JS trong 1 IIFE, dòng rất dài; khó review, dễ xung đột | Giữ theo [Quyết định 0001](/decisions/0001-giu-kien-truc-mot-file.md); muốn tách module ES thì làm change riêng, có quyết định mới |
 | VD-22 | Vừa | Chưa có CI (không có `.github/`) | Nay có hook post-merge chạy `bash tests/chay.sh` trên máy; CI từ xa vẫn chưa có |
 | VD-27 | Thấp | Dữ liệu chỉ ở IndexedDB; Safari có thể xoá nếu lâu không mở và chưa cài PWA (máy HV/HLV đã có bản trên máy chủ) | Nhắc cài PWA; `storage.persist()` đã gọi |
-| VD-28 | Thấp | Bảng kế hoạch tuần tự bật mỗi đầu tuần, có thể phiền | Thêm tuỳ chọn tắt tự bật |
 | VD-29 | Thấp | Chưa kiểm tra khả năng tiếp cận (trình đọc màn hình, tương phản, hiệu ứng thẻ vé) | Thêm kiểm tra a11y tự động (axe) |
 | VD-30 | Thấp | `window.__sota` lộ trạng thái và hàm nội bộ (API kiểm thử) | Giữ, ghi rõ là API kiểm thử |
 | VD-36 | Thấp | Test `hub.spec.mjs` "học viên xoá buổi" chờ tới 45 giây; chạy cả bộ song song vượt 30 giây | Rút chu kỳ khi test hoặc tăng timeout riêng |
+| VD-37 | Vừa | Change `remove-ke-hoach-tuan` làm trên cloud nên chưa sửa test Playwright còn nhắc Kế hoạch tuần / lộ trình / `progMode: 'linear'`: `home`, `profiles`, `progress`, `plan`, `suggest` (deload gọi `roadmap`, mở đầu `world()`), `settings` (mig29), `giaoan-hlv`, `misc` (`weekPlans`), `tests/helpers/data.mjs` | Trên local: sửa các test đó theo spec `goi-y-ta.rep.*`, `trang-chu.viec.khong-ke-hoach-tuan`, `hlv.phong.khong-duyet-ke-hoach`, `tien-do.bai.khong-lo-trinh`, rồi chạy `npx playwright test` các file đó |
 
 Hết hiệu lực vì tính năng đã gỡ (không chuyển thành việc): VD-09, VD-13, VD-14, VD-25, VD-34
 (sao lưu file, đồng bộ claude.ai, Drive/Apps Script). VD-24 để trống.
