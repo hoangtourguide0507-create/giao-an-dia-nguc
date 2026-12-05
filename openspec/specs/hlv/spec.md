@@ -6,12 +6,17 @@ Tính năng của máy HLV với học viên: Phòng HLV, thẻ học viên, gi�
 ## Requirements
 
 ### Requirement: Phòng HLV
-Máy HLV SHALL có Phòng HLV ở đầu Trang chủ gồm: tổng quan cả đội (buổi/tấn tạ 7 ngày, bài đã lên tạ 4 tuần, số người đã duyệt kế hoạch tuần, người cần để ý), lưới hoạt động 14 ngày; Việc cần làm (học viên đang tập · chưa tập buổi nào (mở Thẻ QR) · ≥ 4 ngày chưa tập · đang đau · ô bài nên đổi · chưa duyệt kế hoạch tuần (mở thẳng kế hoạch)); hồ sơ HLV không nằm trong Phòng HLV (BR-12.5).
+Máy HLV SHALL có Phòng HLV ở đầu Trang chủ gồm: tổng quan cả đội (buổi/tấn tạ 7 ngày, bài đã lên tạ 4 tuần, số bài nên lên tạ, người cần để ý), lưới hoạt động 14 ngày; Việc cần làm (học viên đang tập · chưa tập buổi nào (mở Thẻ QR) · ≥ 4 ngày chưa tập · đang đau · ô bài nên đổi); hồ sơ HLV không nằm trong Phòng HLV (BR-12.5; mục duyệt kế hoạch tuần đã bỏ).
 
 #### Scenario: hlv.phong.chua-tap-mo-qr
 - **GIVEN** học viên "An" chưa tập buổi nào
 - **WHEN** HLV chạm mục "An chưa tập buổi nào" trong Việc cần làm
 - **THEN** sheet Thẻ QR của "An" mở
+
+#### Scenario: hlv.phong.khong-duyet-ke-hoach
+- **GIVEN** học viên "An" đã tập trong tuần
+- **WHEN** Phòng HLV hiện
+- **THEN** không có mục "Duyệt kế hoạch tuần cho An" và tổng quan có ô "bài nên lên tạ"
 
 ### Requirement: Bảng xếp hạng và thẻ học viên
 Phòng HLV SHALL có Bảng xếp hạng khi có từ 4 học viên (tấn tạ 7 ngày / lên tạ 4 tuần / buổi 7 ngày) và thẻ học viên (vòng mục tiêu buổi/7 ngày đổi được 3→6, biểu đồ tấn tạ 8 tuần, chỉ số, lần cuối kèm nhãn chất lượng buổi, Mở hồ sơ, Thẻ QR) (BR-12.5, BR-32.5).
